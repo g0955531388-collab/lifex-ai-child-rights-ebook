@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="دليل اليافعين: من وعي الذات إلى قيادة المستقبل — AlrohAcademy999 / Lifex-AI Global Health Network">
+<title>دليل اليافعين: من وعي الذات إلى قيادة المستقبل | AlrohAcademy999</title>
+
+<!-- استدعاء مكتبة html2canvas لالتقاط لقطات الشاشة -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root{
+ --navy:#071827;--blue:#0b4968;--gold:#d6a437;--teal:#11a892;--cream:#f7f3ea;
+ --ink:#182533;--muted:#5d6975;--card:#fff;--line:#e5e9ee;--shadow:0 18px 50px rgba(7,24,39,.10);
+ --max:1180px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f4f7fa,#eef3f6);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.95}
+body.dark{--cream:#101923;--ink:#edf3f7;--muted:#b9c5cf;--card:#17232e;--line:#2b3b48;background:#0b1219}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,#d9ae45,#f1d17a,#d9ae45);color:#101820;border-bottom:2px solid #9b741f;overflow:hidden;white-space:nowrap;font-weight:800}
+.marquee{display:inline-block;padding:9px 0;min-width:100%;animation:scroll 32s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.nav{position:sticky;top:41px;z-index:900;background:rgba(7,24,39,.96);backdrop-filter:blur(12px);color:#fff}
+.navin{max-width:var(--max);margin:auto;display:flex;gap:8px;align-items:center;padding:9px 16px;overflow:auto}
+.nav button,.nav a{border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;border-radius:10px;padding:8px 11px;cursor:pointer;text-decoration:none;white-space:nowrap;font-weight:700}
+.nav button:hover,.nav a:hover{background:rgba(255,255,255,.1)}
+.hero{background:radial-gradient(circle at 20% 20%,#1a6689 0,#0b4968 38%,#071827 100%);color:#fff;padding:74px 20px 64px;text-align:center;border-bottom:5px solid var(--gold)}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);padding:7px 16px;border-radius:999px;font-weight:800}
+.hero h1{font-size:clamp(2rem,5vw,4rem);margin:20px auto 8px;max-width:1000px;line-height:1.25}
+.hero h2{color:#ffe7a0;font-size:clamp(1rem,2.4vw,1.35rem);font-weight:600;margin:0 auto 22px;max-width:900px}
+.credits{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.credits span{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14)}
+.wrap{max-width:var(--max);margin:36px auto;padding:0 16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:28px}
+.tool{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;box-shadow:0 7px 20px rgba(0,0,0,.05)}
+.tool label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.tool input,.tool select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;padding-top:12px;border-top:1px dashed var(--line)}
+.actions button{padding:6px 12px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:0.85rem;cursor:pointer}
+.actions button.secondary{background:var(--gold);color:#17202a}
+.actions button:hover{opacity:0.9}
+.progress{height:6px;background:#dce4ea;border-radius:9px;overflow:hidden;margin-top:10px}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:28px}
+.toc h2{margin-top:0;color:var(--blue)}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.toc a{display:block;padding:9px 11px;border-radius:9px;text-decoration:none;color:var(--ink);background:rgba(11,73,104,.06);border-right:4px solid var(--gold)}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin:22px 0;box-shadow:var(--shadow);scroll-margin-top:105px;position:relative}
+.chapter.feature{background:linear-gradient(135deg,#0b4968,#07364e);color:#fff;border-color:#0b4968}
+.chapter.feature .muted,.chapter.feature .en{color:#e4eef4}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:900;letter-spacing:.2px}
+.chapter h2{margin:5px 0 15px;font-size:clamp(1.35rem,2.7vw,2rem);color:var(--blue)}
+.feature h2{color:#fff}
+.chapter h3{color:var(--teal);margin-bottom:8px}
+.chapter p{margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.panel{border:1px solid var(--line);border-radius:15px;padding:17px;background:rgba(255,255,255,.35)}
+body.dark .panel{background:rgba(255,255,255,.025)}
+.quote{margin:17px 0;padding:15px 18px;border-right:5px solid var(--gold);background:rgba(214,164,55,.10);border-radius:0 12px 12px 0;font-weight:800}
+ul{padding-right:22px}.check li{margin:7px 0}.check li::marker{color:var(--teal)}
+.en{direction:ltr;text-align:left;color:#53616d;border-top:1px dashed var(--line);margin-top:20px;padding-top:14px;font-size:.94rem}
+.en[hidden]{display:none}
+.verse{background:rgba(17,168,146,.08);border:1px solid rgba(17,168,146,.25);padding:15px;border-radius:14px;font-weight:700}
+.tablewrap{overflow:auto}.rights{width:100%;border-collapse:collapse;min-width:650px}.rights th,.rights td{border:1px solid var(--line);padding:11px;vertical-align:top}.rights th{background:rgba(11,73,104,.09)}
+.sources{font-size:.9rem;color:var(--muted)}.sources a{color:var(--blue)}
+.footer{background:#07101a;color:#dbe6ed;padding:45px 20px;margin-top:60px;text-align:center;border-top:4px solid var(--gold)}
+.footer strong{color:#f1cf72}.note{font-size:.86rem;color:var(--muted)}
+.no-print{}
+@media print{
+ .topbar,.nav,.tools,.toc,.no-print{display:none!important}.chapter{box-shadow:none;break-inside:avoid}.en{display:block!important}.hero{padding:35px}.footer{margin-top:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" aria-label="شريط الحقوق">
+  <div class="marquee">دليل اليافعين | AlrohAcademy999 | Lifex-AI Global Health Network | الكاتبة والمرشدة: رباب محمود الحايك | إشراف وتقديم: غازي سليم بكفلاوي | جميع الحقوق محفوظة © 2026</div>
+</div>
+
+<nav class="nav no-print">
+<div class="navin">
+<a href="#top">الرئيسية</a><a href="#toc">الفهرس</a><a href="#supervisor-intro">كلمات التقديم</a><a href="#rights">خريطة المهارات</a><a href="#sources">المراجع</a>
+<button onclick="toggleGlobalLang()">🌐 ترجمة عامة</button>
+<button onclick="speakGlobal()">🔊 قراءة الكل</button>
+<button onclick="stopSpeak()">⏹ إيقاف</button>
+<button onclick="toggleDark()">◐ مظهر</button>
+<button onclick="window.print()">🖨 طباعة</button>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="badge">إصدار توعوي وتطويري — 2026</div>
+<h1>دليل اليافعين:<br>من وعي الذات إلى قيادة المستقبل</h1>
+<h2>رحلة في اكتشاف الهوية، إدارة الانفعالات، بناء المهارات الرقمية، التفكير النقدي، والتخطيط للنجاح</h2>
+<div class="credits">
+<span>الكاتبة والمرشدة: <strong>رباب محمود الحايك</strong></span>
+<span>إشراف وتقديم: <strong>غازي سليم بكفلاوي</strong></span>
+<span>AlrohAcademy999</span>
+<span>Lifex-AI Global Health Network</span>
+</div>
+</header>
+
+<main class="wrap">
+<section class="tools no-print">
+<div class="tool"><label>حجم الخط</label><input type="range" min="85" max="125" value="100" oninput="setFont(this.value)"></div>
+<div class="tool"><label>سرعة القراءة الصوتية</label><input type="range" min=".6" max="1.8" step=".1" value="1" id="globalRate" oninput="rate=this.value"></div>
+<div class="tool"><label>البحث داخل الدليل</label><input id="search" placeholder="اكتب كلمة..." oninput="filterChapters(this.value)"></div>
+<div class="tool"><label>الصوت</label><select id="voiceSelect"><option>جاري تحميل الأصوات...</option></select></div>
+</section>
+
+<section class="toc" id="toc">
+<h2>فهرس الدليل</h2>
+<div class="tocgrid">
+<a href="#supervisor-intro">تقديم المشرف والكاتبة</a>
+<a href="#intro">المقدمة والمنهج</a>
+<a href="#ch1">1. من أنت؟ فهم الهوية والشخصية</a>
+<a href="#ch2">2. قطار العواطف: كيف تدير انفعالاتك؟</a>
+<a href="#ch3">3. عقلية النمو والتعلم المستمر</a>
+<a href="#ch4">4. فن اتخاذ القرار وحل المشكلات</a>
+<a href="#ch5">5. العلاقات الاجتماعية وصنع الصداقات الحقيقية</a>
+<a href="#ch6">6. التنمر والضغط الاجتماعي: كيف تواجههما؟</a>
+<a href="#ch7">7. الذكاء الرقمي والأمان على الإنترنت</a>
+<a href="#ch8">8. الذكاء الاصطناعي: صديقك الذكي أم بديل عقلك؟</a>
+<a href="#ch9">9. إدارة الوقت والطاقة الشخصية</a>
+<a href="#ch10">10. المال والادخار: أساس الاستقلال</a>
+<a href="#ch11">11. الصحة البدنية والنوم والتغذية</a>
+<a href="#ch12">12. الصحة النفسية وطلب المساعدة</a>
+<a href="#ch13">13. التفكير النقدي وكشف الأخبار الزائفة</a>
+<a href="#ch14">14. الشغف والهوايات وبناء المهارات</a>
+<a href="#ch15">15. الأسرة وحوار الأجيال</a>
+<a href="#ch16">16. الإخفاق كخطوة نحو النجاح</a>
+<a href="#ch17">17. المشاركة المجتمعية وبصمتك الخاصة</a>
+<a href="#ch18">18. نحو المستقبل: خطوتك الأولى كرائد</a>
+<a href="#stories-part1">قصص الجيل: أنا حين بدأت أتغير</a>
+<a href="#stories-part2">جسدي، نفسي، والمرآة</a>
+<a href="#stories-part3">الصداقة: حين أحبهم وأخاف منهم</a>
+<a href="#stories-part4">أهلي: بين الحب وسوء الفهم</a>
+<a href="#stories-part5">المدرسة: ضغط، خوف، وأحلام</a>
+<a href="#stories-part6">الهوية الرقمية: أنا على الشاشة</a>
+<a href="#stories-part7">الحب الأول والقلب</a>
+<a href="#stories-part8">الخوف، القلق، والاكتئاب الخفيف</a>
+<a href="#stories-part9">الطموح وصناعة المستقبل</a>
+<a href="#stories-part10">كيف أساعد نفسي وأطلب المساعدة</a>
+<a href="#rights">خريطة المهارات</a>
+<a href="#conclusion">الخاتمة والميثاق الشخصي</a>
+<a href="#sources">المراجع والتوثيق</a>
+</div>
+</section>
+
+<!-- تقديم المشرف والكاتبة -->
+<section class="chapter feature" id="supervisor-intro">
+<div class="kicker">✦ البداية الحقيقية</div>
+<h2>تقديم المشرف والكاتبة</h2>
+<h3>تقديم المشرف — بقلم الأستاذ غازي سليم بكفلاوي</h3>
+<p>يا أبنائي وبناتي… هذا الكتاب ليس درسًا، ولا محاضرة، ولا نصائح جاهزة. إنه أصواتكم أنتم… أصوات خرجت من يومياتكم، من غرفكم، من مدارسكم، من هواتفكم، من قلوبكم.</p>
+<p>طلبتُ من المرشدة رباب أن تكتب كتابًا لا يشبه الكبار، بل يشبهكم أنتم… جيلٌ يتغيّر بسرعة، يحلم بسرعة، ويخاف بسرعة، ويكبر بسرعة. هذا الكتاب هو يوميات جيل كامل… جيل لليافعين… عماد المستقبل.</p>
+
+<h3 style="margin-top:20px;">مقدمة الكاتبة — بقلم رباب محمود الحايك</h3>
+<p>حين بدأتُ العمل على هذا الكتاب، أدركت أن اليافعين لا يريدون من يخبرهم كيف يعيشون… بل يريدون من يفهم كيف يعيشون.</p>
+<p>لذلك لم أكتب نصائح، بل كتبت قصصهم… قصصًا حقيقية الملامح، بأسماء مستعارة، لكن بمشاعر حقيقية. كل فصل هنا هو نافذة على قلب يافع… وكل قصة هي خطوة نحو فهم الذات.</p>
+<div class="actions no-print">
+  <button onclick="speakSection('supervisor-intro')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('supervisor-intro', 'تقديم_المشرف_والكاتبة')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المقدمة والمنهج -->
+<section class="chapter" id="intro">
+<div class="kicker">✦ البوصلة</div><h2>المقدمة والمنهج</h2>
+<p>مرحلة اليافعين ليست مجرد فترة عبور مزعجة بين الطفولة والنضج، بل هي ورشة العمل الكبرى التي يُصاغ فيها عقلك، وتتبلور فيها شخصيتك، وترسم ملامح مستقبلك. في هذا الدليل، لا نخاطبك باعتبارك طفلاً يتلقى الأوامر، ولا باعتبارك بالغاً مفترضاً أنه يملك كل الإجابات، بل بوصفك مفكراً شاباً يصنع قراراته بوعي.</p>
+<p>نعتمد في هذا الكتاب على المزج بين العلوم العصبية الحديثة، وعلم النفس التنموي، والتوجيه العملي المباشر، دون أحكام مسبقة أو إملاءات فارغة. هدفنا ليس جعلك نسخة مطابقة لغيرك، بل مساعدتك لتكون أفضل نسخة ممكنة من ذاتك.</p>
+<div class="quote">القاعدة المركزية: عقلك في مرحلة بناء مذهلة، وكل خيار تصنعه اليوم يترك أثراً عميقاً في بنية دماغك ومهاراتك غداً.</div>
+<p class="note">هذا الدليل أداة توعوية وتطويرية، ولا يُغني عن استشارة المختصين في مجالات الصحة النفسية أو الطبية أو المهنية عند الحاجة.</p>
+<div class="en" hidden>Adolescence is not an awkward bridge, but a vital workshop where your identity, brain structure, and future are shaped. This guide treats you as a young thinker building a conscious life, grounded in developmental science and practical wisdom.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('intro')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('intro')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('intro', 'المقدمة_والمنهج')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 1 -->
+<section class="chapter" id="ch1">
+<div class="kicker">01 — الهوية</div><h2>من أنت؟ فهم الهوية والشخصية</h2>
+<div class="grid2">
+<div class="panel"><h3>لغز الهوية</h3><p>من الطبيعي أن تسأل نفسك مراراً: "من أنا حقاً؟" وماذا أريد من الحياة؟ الهوية ليست قالبًا جاهزًا ترتديه، بل هي لوحة ترسمها ببطء من خلال تجاربك، واهتماماتك، وقيمك التي تدافع عنها.</p></div>
+<div class="panel"><h3>الاستقلال الفكري</h3><p>البحث عن الهوية يعني التحرر التدريجي من التقليد الأعمى للآخرين (سواء الأهل أو الأصدقاء) نحو بناء قناعات نابعة من التفكير والبحث والتجربة المسؤولة.</p></div>
+</div>
+<ul class="check"><li>حدد قيمك الأساسية (كالصدق، العدل، الإبداع، الأمانة).</li><li>لا تقارن بدايتك بنهايات الآخرين على وسائل التواصل الاجتماعي.</li><li>امنح نفسك الحق في تغيير رأيك عندما تتعلم شيئاً جديداً.</li></ul>
+<div class="en" hidden>Identity discovery is a lifelong journey that starts intensely in adolescence. It involves moving away from blind conformity toward personal values, authentic interests, and independent thought.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch1')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch1')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch1', 'الفصل_الأول')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 2 -->
+<section class="chapter" id="ch2">
+<div class="kicker">02 — الانفعالات</div><h2>قطار العواطف: كيف تدير انفعالاتك؟</h2>
+<p>هل تشعر أحياناً أن مشاعرك تشتعل كالنار في هشيم، أو أن حزناً عميقاً يغمرك دون سبب واضح؟ هذا ليس خللاً فيك؛ بل نتيجة طبيعية لتطور الدماغ في هذه المرحلة، حيث تكون مراكز الانفعال أسرع بكثير من مراكز السيطرة والتخطيط المنطقي.</p>
+<div class="verse">التحكم في الانفعالات لا يعني كبتها أو إنكارها، بل فهم رسالتها وتوجيه طاقتها بذكاء قبل أن تقودك هي إلى قرارات متسرعة.</div>
+<ul class="check"><li>توقف لمدة خمس ثوانٍ وتنفس بعمق قبل الرد في لحظات الغضب.</li><li>اكتب مشاعرك في دفتر خاص لتفريغ شحنتها التوترية.</li><li>تذكر أن المشاعر ضيوف عابرة؛ تأتي وتذهب ولا ينبغي أن تتخذ قرارات مصيرية وأنت تحت تأثيرها العاطفي الحاد.</li></ul>
+<div class="en" hidden>Emotional intensity during adolescence is driven by brain development, where emotional centers mature faster than executive control centers. Managing emotions means pausing, breathing, and processing before reacting impulsively.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch2')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch2')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch2', 'الفصل_الثاني')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 3 -->
+<section class="chapter" id="ch3">
+<div class="kicker">03 — عقلية النمو</div><h2>عقلية النمو والتعلم المستمر</h2>
+<p>هناك فرق هائل بين من يظن أن الذكاء والمهارات مواهب ثابتة لا تتغير (عقلية جامدة)، ومن يؤمن أن القدرات تتطور بالتدريب والمثابرة والخطأ (عقلية نمو). النجاح الحقيقي ليس وليد الصدفة، بل هو نتاج تكرار المحاولة والتعلم من الفشل.</p>
+<div class="grid2">
+<div class="panel"><h3>العقلية الثابتة</h3><p>"أنا فاشل في الرياضيات ولن أتحسن أبداً"، "إذا لم أنجح من المرة الأولى فهذا يعني أنني غبي".</p></div>
+<div class="panel"><h3>عقلية النمو</h3><p>"أنا لست بارعاً في هذا *بعد*، ولكني أستطيع تطوير نفسي بالتدريب والمجهود المناسب".</p></div>
+</div>
+<div class="en" hidden>Growth mindset is the belief that abilities and intelligence can be developed through dedication, hard work, and learning from mistakes. Mistakes are proof that your brain is stretching and growing.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch3')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch3')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch3', 'الفصل_الثالث')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 4 -->
+<section class="chapter" id="ch4">
+<div class="kicker">04 — اتخاذ القرار</div><h2>فن اتخاذ القرار وحل المشكلات</h2>
+<p>الحياة سلسلة من الخيارات. القرار الجيد لا يعتمد على الحظ أو رمي العملة المعدنية، بل على خطوات منهجية تدرس العواقب المحتملة قبل الإقدام على الفعل.</p>
+<ul class="check"><li>حدد المشكلة بدقة ولا تتهرب منها.</li><li>اطرح عدة حلول بديلة مهما كانت تبدو غريبة في البداية.</li><li>وازن بين الإيجابيات والسلبيات لكل خيار على المدى القريب والبعيد.</li><li>استشر شخصاً تثق بخبرته وحكمته، ثم تحمل مسؤولية قرارك بشجاعة.</li></ul>
+<div class="en" hidden>Decision-making is a skill that improves with structure: define the problem, brainstorm solutions, weigh short- and long-term consequences, consult trusted mentors, and take responsibility for the outcome.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch4')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch4')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch4', 'الفصل_الرابع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 5 -->
+<section class="chapter" id="ch5">
+<div class="kicker">05 — العلاقات</div><h2>العلاقات الاجتماعية وصنع الصداقات الحقيقية</h2>
+<p>الصداقة الحقيقية هي التي تمنحك الأمان والتحفيز والاحترام المتبادل، لا تلك التي تقيدك أو تجبرك على فعل ما لا ترضاه لنفسك مجاراةً للآخرين.</p>
+<div class="grid2">
+<div class="panel"><h3>الصديق الحقيقي</h3><p>يدعمك في نجاحك، ينصحك بصدق وبدون إهانة، ويقف بجانبك في أوقات الشدة، ويحترم حدودك الشخصية.</p></div>
+<div class="panel"><h3>العلاقات السامة</h3><p>تقوم على الابتزاز العاطفي، السخرية المستمرة، التنمر الخفي، أو دفعك نحو سلوكيات خطرة لإثبات انتمائك.</p></div>
+</div>
+<div class="en" hidden>True friendships offer psychological safety, mutual respect, and encouragement. Toxic relationships involve emotional manipulation, pressure, or constant judgment. Choose quality over quantity in your social circle.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch5')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch5')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch5', 'الفصل_الخامس')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 6 -->
+<section class="chapter feature" id="ch6">
+<div class="kicker">06 — الأمان</div><h2>التنمر والضغط الاجتماعي: كيف تواجههما؟</h2>
+<p>التنمر (سواء اللفظي أو الجسدي أو الرقمي) ليس خطأ الضحية أبداً، بل هو سلوك يعكس ضعف المسيء وافتقاره للأخلاق. والضغط الاجتماعي للقيام بأشياء مرفوضة هو اختبار حقيقي لمدى تمسكك بمبادئك.</p>
+<p>لا تخف من قول "لا" بوضوح وحزم. وتذكر دائماً أن اللجوء إلى شخص بالغ موثوق أو مرشد أو معلم ليس "وشاية"، بل هو خطوة شجاعة لحماية نفسك ومنع الأذى.</p>
+<div class="en" hidden>Bullying and peer pressure are major challenges. Saying 'no' with confidence is a superpower. Seeking help from trusted adults or authorities is an act of courage, not weakness.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch6')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch6')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch6', 'الفصل_السادس')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 7 -->
+<section class="chapter" id="ch7">
+<div class="kicker">07 — الذكاء الرقمي</div><h2>الذكاء الرقمي والأمان على الإنترنت</h2>
+<p>الإنترنت عالم مذهل للتعلم والإبداع، لكنه يخبئ مخاطر مثل الاحتيال، سرقة الهوية، الابتزاز الإلكتروني، وإدمان الشاشات. حماية نفسك تبدأ بوعيك الرقمي.</p>
+<ul class="check"><li>لا تنشر أبداً صورك الشخصية أو معلوماتك الحساسة لغرباء.</li><li>استخدم كلمات مرور قوية ومختلفة لكل حساب مع المصادقة الثنائية.</li><li>إذا تعرضت لأي ابتزاز أو تهديد، لا تغلق الهاتف خوفاً، بل احفظ الأدلة وأخبر أهلك أو جهة مختصة فوراً.</li><li>حدد أوقاتاً واضحة لإنهاء استخدام الهاتف قبل النوم لضمان راحة عقلك وجسدك.</li></ul>
+<div class="en" hidden>Digital intelligence means balancing the benefits of the internet with safety practices: strong privacy settings, avoiding sharing sensitive personal data, recognizing online grooming or bullying, and keeping offline boundaries.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch7')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch7')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch7', 'الفصل_السابع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 8 -->
+<section class="chapter" id="ch8">
+<div class="kicker">08 — الذكاء الاصطناعي</div><h2>الذكاء الاصطناعي: صديقك الذكي أم بديل عقلك؟</h2>
+<p>تعيش عصراً تثور فيه أدوات الذكاء الاصطناعي بسرعة هائلة. هذه الأدوات مصممة لتكون مساعداً خارقاً يختصر لك الوقت ويُلهم أفكارك، لا لتلغي تفكيرك النقدي أو تقوم بالواجبات نيابة عنك.</p>
+<div class="quote">استخدم الذكاء الاصطناعي لتوسيع مداركك، وفهم الأفكار المعقدة، والتدرب على المهارات، ولا تجعله صندوقاً أسود يفكر نيابة عنك بالكامل.</div>
+<div class="en" hidden>Artificial intelligence is a powerful cognitive multiplier. Use it to learn, brainstorm, and solve complex problems, but never let it replace your own critical thinking, creativity, and intellectual integrity.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch8')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch8')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch8', 'الفصل_الثامن')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 9 -->
+<section class="chapter" id="ch9">
+<div class="kicker">09 — إدارة الوقت</div><h2>إدارة الوقت والطاقة الشخصية</h2>
+<p>الوقت هو المورد الوحيد الذي إن ذهب لا يعود. السر ليس في حشو كل دقيقة بمهام شاقة، بل في معرفة الأولويات وتوزيع طاقتك بذكاء بين الدراسة، الهوايات، العائلة، والراحة.</p>
+<ul class="check"><li>استخدم قاعدة الأولوية: ابدأ بالأهم فالصعب ثم الممتع.</li><li>قسّم المهام الكبيرة إلى أجزاء صغيرة لكي لا تشعر بالتوتر.</li><li>خذ استراحات قصيرة ومنتظمة لتجديد نشاط عقلك (مثل تقنية بومودورو).</li></ul>
+<div class="en" hidden>Time management is really energy and priority management. Break big tasks down, protect time for rest, and focus on high-impact priorities rather than superficial busyness.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch9')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch9')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch9', 'الفصل_التاسع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 10 -->
+<section class="chapter" id="ch10">
+<div class="kicker">10 — المال</div><h2>المال والادخار: أساس الاستقلال</h2>
+<p>الوعي المالي مهارة لا تُدرس غالباً في المدارس، لكنها أساسية لحياتك المستقبلية. فهم كيفية جني المال، إدارته، الادخار، وتجنب الديون الاستهلاكية يمنحك حريتك واستقلاليتك.</p>
+<div class="grid2">
+<div class="panel"><h3>قاعدة الادخار الذكي</h3><p>لا تنفق كل ما تحصل عليه. اقتطع نسبة ثابتة للادخار أو الاستثمار في مهاراتك قبل إنفاق الباقي على الكماليات.</p></div>
+<div class="panel"><h3>الحاجة مقابل الرغبة</h3><p>اسأل نفسك قبل أي شراء: هل هذا شيء أحتاجه حقاً لعيشي أو دراستي، أم هي رغبة عابرة ستزول بعد أيام؟</p></div>
+</div>
+<div class="en" hidden>Financial literacy is crucial for future independence. Learn the difference between needs and wants, practice saving a portion of any income, and avoid unnecessary consumer debt.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch10')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch10')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch10', 'الفصل_العاشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 11 -->
+<section class="chapter" id="ch11">
+<div class="kicker">11 — الصحة البدنية</div><h2>الصحة البدنية: النوم، التغذية، والحركة</h2>
+<p>جسدك هو المركبة الوحيدة التي سترافقك طوال رحلة حياتك. إهماله بالنوم المتقطع، الأغذية الفقيرة بالعناصر، والخمول الرقمي ينعكس فوراً على مزاجك وقدرتك على التركيز.</p>
+<ul class="check"><li>امنح جسمك 8 إلى 10 ساعات من النوم المنتظم ليلاً لنمو الدماغ والجسم.</li><li>تناول طعاماً متوازناً واشرب كميات كافية من الماء.</li><li>مارس الرياضة أو المشي بانتظام لتفريغ طاقات التوتر وتحسين حالتك المزاجية.</li></ul>
+<div class="en" hidden>Physical health underpins mental performance and emotional stability. Prioritize quality sleep, balanced nutrition, hydration, and regular physical activity to keep your brain and body sharp.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch11')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch11')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch11', 'الفصل_الحادي_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 12 -->
+<section class="chapter feature" id="ch12">
+<div class="kicker">12 — الصحة النفسية</div><h2>الصحة النفسية وطلب المساعدة</h2>
+<p>تماماً كما تصاب بالزكام أو التعب البدني، قد يمر عقلك بفترات إجهاد أو قلق أو حزن مستمر. الصحة النفسية ليست رفاهية، وطلب المساعدة من مختص أو شخص بالغ تثق به ليس علامة ضعف، بل هو دليل قوة ووعي عالٍ.</p>
+<p>إذا شعرْتَ أن الأفكار السلبية تسيطر عليك، أو أن الحياة فقدت طعمها، تحدث فوراً ولا تبقَ وحدك في العزلة.</p>
+<div class="en" hidden>Mental health matters just as much as physical health. Experiencing stress, anxiety, or low mood is normal, but persisting distress requires support. Asking for professional help is a sign of profound strength.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch12')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch12')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch12', 'الفصل_الثاني_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 13 -->
+<section class="chapter" id="ch13">
+<div class="kicker">13 — التفكير النقدي</div><h2>التفكير النقدي وكشف الأخبار الزائفة</h2>
+<p>في عصر تدفق المعلومات الهائل عبر منصات التواصل، أصبحت عقولنا هدفاً لحملات التضليل والإشاعات والعناوين المخادعة المصممة لإثارة الغضب أو الخوف السريع.</p>
+<ul class="check"><li>لا تصدق كل ما تبصر وتسمع؛ تحرى المصدر ودقق في الحقائق.</li><li>اطرح الأسئلة دائماً: من كتب هذا؟ ولماذا؟ وما هو الدليل؟</li><li>تجنب مشاركة الأخبار المثيرة قبل التأكد من صحتها من مصادر موثوقة.</li></ul>
+<div class="en" hidden>Critical thinking is your defense shield against misinformation, clickbait, and manipulation. Always question the source, check facts, and look for reliable evidence before accepting claims as truth.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch13')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch13')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch13', 'الفصل_الثالث_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 14 -->
+<section class="chapter" id="ch14">
+<div class="kicker">14 — الشغف والمهارات</div><h2>الشغف، الهوايات، وبناء المهارات</h2>
+<p>الشغف الحقيقي لا يُولد جاهزاً، بل يُصنع بالتجربة والفضول. جرب العزف، الرسم، البرمجة، الكتابة، التصميم، أو الرياضة حتى تجد ما يوقد شغفك ويهب حياتك متعة الإنجاز.</p>
+<div class="verse">المهارات التي تتعلمها اليوم (كاللغات، البرمجة، التواصل الفعال، الحل الابتكاري للمشكلات) هي رأس مالك الحقيقي في عالم يغير أدواته باستمرار.</div>
+<div class="en" hidden>Passion is discovered through curiosity and experimentation. Explore hobbies, learn new hard and soft skills (like coding, languages, or communication), and build competencies that empower your future.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch14')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch14')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch14', 'الفصل_الرابع_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 15 -->
+<section class="chapter" id="ch15">
+<div class="kicker">15 — الأسرة</div><h2>الأسرة وحوار الأجيال</h2>
+<p>كثيراً ما تشعر أن أهلك لا يفهمون تفكيرك أو عالمك الرقمي السريع. وفي المقابل، قد يشعر الأهل بالقلق عليك خوفاً من المجهول. الجسر الوحيد بين الفجوتين هو الحوار الهادئ والاحترام المتبادل.</p>
+<ul class="check"><li>تحدث بوضوح عن مشاعرك واحتياجاتك بدلاً من الصمت أو الغضب.</li><li>استمع لوجهة نظرهم وتجاربهم السابقة بعين العقل، فحتى لو اختلفت معهم، فخلف أخطائهم حرص عليك.</li></ul>
+<div class="en" hidden>Generational gaps and misunderstandings with parents are common. Building a bridge requires calm dialogue, active listening, and acknowledging that care often underlies adult anxiety.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch15')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch15')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch15', 'الفصل_الخامس_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 16 -->
+<section class="chapter" id="ch16">
+<div class="kicker">16 — الإخفاق</div><h2>الإخفاق كخطوة نحو النجاح</h2>
+<p>لا يوجد ناجح عظيم لم يتذوق طعم الفشل المتكرر. الرسوب في اختبار، أو الخسارة في مسابقة، أو الفشل في مشروع ليس نهاية المطاف؛ بل هو درس مجاني يخبرك كيف تحسن أداءك في المرة القادمة.</p>
+<div class="quote">الفشل الحقيقي الوحيد هو الاستسلام والتوقف عن المحاولة. أما الخطأ فهو مجرد دليل على أنك تحاول وتتحرك للأمام.</div>
+<div class="en" hidden>Failure is not the opposite of success; it is a fundamental part of it. Every setback is data that teaches you how to iterate, adapt, and grow stronger.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch16')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch16')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch16', 'الفصل_السادس_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 17 -->
+<section class="chapter" id="ch17">
+<div class="kicker">17 — المجتمع</div><h2>المشاركة المجتمعية وبصمتك الخاصة</h2>
+<p>أنت لست كائناً معزولاً عن مجتمعك وعالمك. التطوع في المبادرات الإنسانية، مساعدة المحتاجين، الحفاظ على البيئة، ونشر الوعي كلها طرق تمنح حياتك معنى أعمق وتجعلك جزءاً من التغيير الإيجابي.</p>
+<div class="en" hidden>Community engagement gives life deeper meaning. Volunteering, helping others, protecting the environment, and contributing positively to society build empathy and lasting personal fulfillment.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch17')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch17')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch17', 'الفصل_السابع_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 18 -->
+<section class="chapter" id="ch18">
+<div class="kicker">18 — المستقبل</div><h2>نحو المستقبل: خطوتك الأولى كرائد</h2>
+<p>المستقبل ليس مكاناً تذهب إليه، بل هو مكان تصنعه بيدك اليوم. احلم كبيراً، ضع خططاً واقعية، ابدأ بخطوات صغيرة ثابتة، ولا تدع الشكوك تقف عائقاً أمام طموحاتك الكبرى.</p>
+<div class="grid2">
+<div class="panel"><h3>اليوم</h3><p>تعلم مهارة جديدة، نظّم وقتك، واعتن بصحتك وعقلك.</p></div>
+<div class="panel"><h3>الغد</h3><p>كن قائداً لمستقبلك، صانعاً لقيمك، ومؤثراً إيجابياً في محيطك.</p></div>
+</div>
+<div class="en" hidden>The future is shaped by the choices you make today. Dream big, plan realistically, take consistent small steps, and lead your own life with purpose, courage, and integrity.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch18')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch18')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch18', 'الفصل_الثامن_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء الأول -->
+<section class="chapter" id="stories-part1">
+<div class="kicker">✦ قصص الجيل — الجزء الأول</div>
+<h2>أنا… حين بدأت أتغيّر</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>1) سليم – 14 سنة: صوتي تغيّر قبل أن أفهم نفسي</h3>
+<p>كنتُ أستيقظ كل صباح وأتساءل: هل هذا صوتي؟ هل أنا من يتكلم؟ كان صوتي يتبدّل مثل موج البحر… يرتفع فجأة، ثم ينخفض فجأة، ثم ينكسر في منتصف كلمة. ضحك أصدقائي… ضحكتُ معهم… لكنني كنتُ خائفًا. لم أفهم جسدي، ولا نفسي، ولا غضبي السريع، ولا شعوري بأنني أريد أن أكون رجلًا… بينما ما زلت طفلًا في كثير من الأشياء. في إحدى الليالي، جلستُ وحدي وقلت لنفسي: “ربما لا يجب أن أفهم كل شيء الآن… ربما يكفي أن أقبل أنني أتغيّر.” ومنذ تلك الليلة، بدأت أتصالح مع صوتي… ومع نفسي.</p>
+<p class="note">(تعليق رباب: تغيّر الصوت هو بداية تغيّر النفس أيضًا.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>2) ليان – 13 سنة: لم أعد أشبه الطفلة التي كنتها</h3>
+<p>كنتُ أحب الضحك بلا سبب… أركض في البيت… أغني… أرقص… أرتدي ألوانًا كثيرة. ثم فجأة… تغيّر كل شيء. صرتُ أبكي بسرعة، وأغضب بسرعة، وأخاف بسرعة، وأفكر كثيرًا… كثيرًا جدًا. كنتُ أنظر إلى صوري القديمة وأقول: “أين ذهبت تلك الطفلة؟” وفي يوم ما، قالت لي أمي: “لم تختفِ الطفلة يا ليان… هي فقط تكبر.” تلك الجملة أنقذتني. فهمتُ أنني لا أفقد نفسي… بل أجد نفسي.</p>
+<p class="note">(تعليق رباب: بداية الوعي العاطفي مرحلة جميلة رغم ارتباكها.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>3) جاد – 15 سنة: غضبي السريع… هل أنا طبيعي؟</h3>
+<p>كنتُ أغضب من كل شيء: من كلمة، من نظرة، من تعليق، من مزحة، من صمت. كنتُ أشعر أن العالم ضدي… وأن الجميع يريدون استفزازي. وفي يوم ما، ضربتُ الباب بقوة… فانكسر المقبض. جلستُ على الأرض أبكي… لا لأن الباب انكسر، بل لأنني أنا الذي انكسر. جاء أبي وجلس بجانبي دون أن يصرخ. قال لي: “الغضب ليس عيبًا… العيب أن تتركه يقودك.” تلك الليلة كانت بداية فهمي لنفسي.</p>
+<p class="note">(تعليق رباب: الغضب رسالة، لا مشكلة.)</p>
+</div>
+
+<div class="panel">
+<h3>4) نور – 12 سنة: أبكي بلا سبب… وأضحك بلا سبب</h3>
+<p>كنتُ أضحك فجأة… ثم أبكي فجأة… ثم أضحك وأنا أبكي… ولا أعرف لماذا. كنتُ أخاف أنني “غريبة”… حتى قالت لي معلمتي: “أنتِ فقط تكبرين… والمشاعر تكبر معك.” تلك الجملة جعلتني أبتسم… وأبكي… لكن هذه المرة كنتُ أفهم لماذا.</p>
+<p class="note">(تعليق رباب: التقلّبات العاطفية طبيعية جدًا.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part1')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part1', 'قصص_الجيل_1')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء الثاني -->
+<section class="chapter" id="stories-part2">
+<div class="kicker">✦ قصص الجيل — الجزء الثاني</div>
+<h2>جسدي… ونفسي… والمرآة</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>5) مجد – 17 سنة: كرهت المرآة ثم تصالحت معها</h3>
+<p>كنتُ أنظر إلى المرآة وأرى شخصًا لا يعجبني. أنفي كبير… شعري غريب… وجهي ليس كما أريد. كنتُ أقرن نفسي بكل شاب أراه على الإنترنت… وأخسر المقارنة دائمًا. وفي يوم ما، قالت لي أختي الصغيرة: “أحب وجهك… يشبهك.” تلك الجملة كانت أجمل من كل المجاملات، لأنها قالت الحقيقة: وجهي يشبهني… وليس مطلوبًا منه أن يشبه أحدًا آخر.</p>
+<p class="note">(تعليق رباب: المقارنة تقتل الثقة.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>6) تالا – 14 سنة: أسرار جسدي التي أخافتني</h3>
+<p>بدأ جسدي يتغيّر… أشياء جديدة تحدث… أشياء لا أعرفها… أشياء تخيفني. كنتُ أخجل أن أسأل… وأخاف أن أبحث… وأرتبك حين أرى أي تغيير. وفي يوم ما، قالت لي أمي: “جسدك لا يخونك… جسدك ينضج.” تلك الجملة جعلتني أتنفّس بعمق… وأشعر أنني لست وحدي.</p>
+<p class="note">(تعليق رباب: التغيّرات الجسدية تحتاج احتواء لا صمتًا.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>7) يوسف – 16 سنة: الطول، العضلات، والمقارنات القاتلة</h3>
+<p>كنتُ أقف مع أصدقائي… أرى أنني أقصر منهم… أضعف منهم… أقل منهم. كنتُ أشعر أنني “ناقص”… حتى قال لي مدرّب الرياضة: “القوة ليست عضلات فقط… القوة قرار.” ومنذ ذلك اليوم، بدأت أتمرّن… لا لأصبح مثلهم، بل لأصبح أفضل نسخة مني.</p>
+<p class="note">(تعليق رباب: القوة تبدأ من الداخل.)</p>
+</div>
+
+<div class="panel">
+<h3>8) رنا – 15 سنة: لماذا أشعر أنني مختلفة عن الجميع؟</h3>
+<p>كنتُ أشعر أنني غريبة… لا أشبه صديقاتي… لا أحب ما يحببن… ولا أفكر كما يفكرن. كنتُ أظن أنني “خاطئة”… حتى قالت لي معلمتي: “الاختلاف ليس خطأ… الاختلاف هدية.” ومنذ ذلك اليوم، بدأت أحبّ نفسي أكثر.</p>
+<p class="note">(تعليق رباب: الاختلاف بداية الشخصية.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part2')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part2', 'قصص_الجيل_2')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء الثالث -->
+<section class="chapter" id="stories-part3">
+<div class="kicker">✦ قصص الجيل — الجزء الثالث</div>
+<h2>الصداقة… حين أحبّهم وأخاف منهم</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>9) سيف – 18 سنة: خسرت صديقي… فخسرت جزءًا مني</h3>
+<p>كان صديقي الأقرب، أخي الذي لم تلده أمي، الذي يعرف أسراري، ويعرف ضحكتي، ويعرف حزني قبل أن أتكلم. ثم حدث خلاف صغير… صغير جدًا… لكنّه كبر مثل كرة ثلج. كبر لأننا لم نتكلّم، كبر لأننا خفنا أن نعتذر، كبر لأننا ظننا أن الصمت قوة. ابتعدنا… أيامًا… أسابيع… شهورًا. كنتُ أراه في المدرسة، يمشي بجانب أصدقائه، وأشعر أن جزءًا مني يمشي معه. وفي يوم ما، رأيته يجلس وحده… اقتربت منه… جلسنا بصمت طويل… ثم قال: “اشتقت لك.” لم أجب… لكن قلبي أجاب.</p>
+<p class="note">(تعليق رباب: الصداقة الحقيقية لا تنتهي… بل تتعثّر ثم تعود.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>10) هيا – 13 سنة: صديقتي التي كانت تجرحني وتقول إنها تمزح</h3>
+<p>كانت صديقتي الأقرب، لكن مزاحها كان مثل سكين صغيرة… لا تقتل، لكن تجرح. كانت تقول: “أمزح فقط.” لكن المزاح كان يترك أثرًا… أثرًا لا يُرى، لكن يُشعر. كنتُ أضحك معها، لكنني كنتُ أبكي وحدي. وفي يوم ما، كتبتُ لها رسالة قصيرة: “مزاحك يؤلمني.” لم أكن أعرف كيف سترد… لكنها ردّت بجملة واحدة: “لم أكن أعرف… سامحيني.” ومنذ ذلك اليوم، تغيّر كل شيء.</p>
+<p class="note">(تعليق رباب: التعبير عن الألم هو بداية الشفاء.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>11) رامي – 17 سنة: رفاق السوء… وكيف نجوت منهم</h3>
+<p>كانوا أصدقائي… أو هكذا كنتُ أظن. كانوا يحبون المغامرات، لكن مغامراتهم كانت تجرّني إلى أماكن لا تشبهني، ولا تشبه البيت الذي تربيت فيه. في البداية كنتُ أضحك معهم، ثم بدأتُ أخاف معهم، ثم بدأتُ أضيع معهم. كنتُ أعود إلى البيت وأشعر أنني شخص آخر… شخص لا أعرفه، ولا أحبه. وفي يوم ما، قال لي أبي: “القوة ليست أن تمشي مع الجميع… القوة أن تمشي وحدك حين يجب.” تركتهم… بكيت… لكنني نجوت.</p>
+<p class="note">(تعليق رباب: النجاة من رفاق السوء ليست خسارة… بل حماية للذات.)</p>
+</div>
+
+<div class="panel">
+<h3>12) جود – 14 سنة: أجمل صداقات المدرسة… وأصعبها</h3>
+<p>كانت صداقتنا جميلة… نضحك، نلعب، ندرس، نحلم… ثم فجأة تغيّرت. لم تعد تكلمني، ولا تجلس معي، ولا تضحك على نكاتي. كنتُ أظن أنني فعلت شيئًا… لكنني لم أفعل شيئًا. وفي يوم ما، قالت لي: “أنا فقط أحتاج مساحة.” تلك الجملة علمتني أن الصداقة ليست امتلاكًا… بل احترامًا.</p>
+<p class="note">(تعليق رباب: العلاقات تتغيّر حين تتغيّر النفوس.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part3')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part3', 'قصص_الجيل_3')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء الرابع -->
+<section class="chapter" id="stories-part4">
+<div class="kicker">✦ قصص الجيل — الجزء الرابع</div>
+<h2>أهلي… بين الحب وسوء الفهم</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>13) لين – 16 سنة: أمي لا تفهمني… أو هكذا كنت أظن</h3>
+<p>كنتُ أظن أن أمي لا تفهمني… لا تفهم حزني، ولا غضبي، ولا صمتي. كنتُ أظن أنها تريدني نسخة منها… نسخة مطيعة، هادئة، مثالية. لكن في يوم ما، كنتُ أبكي في غرفتي… دخلتْ دون أن تتكلم، جلست بجانبي، وقالت: “لا أريدك مثلي… أريدك أنت.” تلك الجملة غيّرت كل شيء… غيّرت نظرتي لها، ونظرتي لنفسي.</p>
+<p class="note">(تعليق رباب: الأم تفهم بصمت أكثر مما نفهم بالكلام.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>14) كرم – 15 سنة: أبي يريدني رجلًا… وأنا ما زلت أتعلّم</h3>
+<p>كان أبي يقول دائمًا: “كن رجلًا.” لكنني لم أفهم ماذا يعني ذلك. هل يعني أن لا أبكي؟ أن لا أخاف؟ أن لا أضعف؟ أن لا أطلب المساعدة؟ وفي يوم ما، قال لي: “الرجولة ليست أن لا تبكي… الرجولة أن تعرف لماذا تبكي.” تلك الجملة جعلتني أرى أبي بطريقة جديدة… وأرى نفسي بطريقة جديدة.</p>
+<p class="note">(تعليق رباب: مفهوم الرجولة يحتاج إعادة تعريف.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>15) سارة – 18 سنة: الخلاف الكبير الذي غيّر علاقتي بأهلي</h3>
+<p>صرختُ… صرخوا… بكيت… بكوا… ثم ساد الصمت. كنتُ أظن أن علاقتنا انتهت… لكنها لم تنتهِ، بل بدأت من جديد. بعد أيام، جلستُ مع أمي، تحدثنا، سمعتني، سمعتها، وفهمنا أننا لم نكن نختلف… بل كنا نخاف أن نفقد بعضنا.</p>
+<p class="note">(تعليق رباب: الخلافات ليست نهاية… بل بداية فهم.)</p>
+</div>
+
+<div class="panel">
+<h3>16) عمر – 12 سنة: لماذا يصرخون؟ ولماذا أسكت؟</h3>
+<p>كان أهلي يصرخون كثيرًا… وأنا أسكت كثيرًا. كنتُ أخاف أن أتكلم… أخاف أن أغضبهم… أخاف أن أقول ما أشعر به. وفي يوم ما، قالت لي أختي: “الصوت ليس قوة… القوة أن تقول ما تشعر به دون خوف.” تلك الجملة جعلتني أرفع رأسي… وأتكلم.</p>
+<p class="note">(تعليق رباب: الصوت الداخلي يحتاج مساحة آمنة.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part4')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part4', 'قصص_الجيل_4')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء الخامس -->
+<section class="chapter" id="stories-part5">
+<div class="kicker">✦ قصص الجيل — الجزء الخامس</div>
+<h2>المدرسة… ضغط، خوف، وأحلام</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>17) وسيم – 17 سنة: علاماتي ليست أنا</h3>
+<p>كنتُ أظن أنني “علاماتي”… أنني مجموع أرقامي… أنني النجاح أو الفشل. لكنني اكتشفت أنني أكثر من ذلك… أكثر من ورقة امتحان، أكثر من رقم، أكثر من مقارنة. في يوم ما، قال لي المدرّس: “أنت ذكي… لكن ذكاءك لا يظهر في الامتحان فقط.” تلك الجملة أنقذتني من نفسي.</p>
+<p class="note">(تعليق رباب: المدرسة جزء من الحياة… وليست الحياة كلها.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>18) مها – 14 سنة: الخوف من الامتحان… أكبر من الامتحان نفسه</h3>
+<p>كنتُ أرتجف قبل الامتحان… أشعر أن قلبي يركض… وأن رأسي يفرغ… وأنني سأفشل. لكنني لم أفشل… كنتُ فقط أخاف. وفي يوم ما، قالت لي المعلمة: “الخوف طبيعي… لكن لا تدعيه يقودك.” تلك الجملة جعلتني أتنفّس… وأبدأ.</p>
+<p class="note">(تعليق رباب: الخوف يحتاج إدارة لا هروبًا.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>19) يزن – 19 سنة: الجامعة… حلم أم كابوس؟</h3>
+<p>كنتُ أحلم بالجامعة… ثم دخلتها… فاكتشفت أنها ليست حلمًا فقط، وليست كابوسًا فقط، بل عالمًا جديدًا. عالم يحتاج شجاعة، وصبرًا، ووقتًا، وتجربة.</p>
+<p class="note">(تعليق رباب: الجامعة بداية الطريق.)</p>
+</div>
+
+<div class="panel">
+<h3>20) جنى – 13 سنة: المعلّمة التي أنقذتني دون أن تعرف</h3>
+<p>كنتُ حزينة… صامتة… منسحبة… لا أتكلم مع أحد. وفي يوم ما، قالت لي المعلمة: “أحب ابتسامتك… لا تختفي.” تلك الجملة أعادتني للحياة.</p>
+<p class="note">(تعليق رباب: كلمة واحدة تغيّر حياة.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part5')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part5', 'قصص_الجيل_5')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء السادس -->
+<section class="chapter" id="stories-part6">
+<div class="kicker">✦ قصص الجيل — الجزء السادس</div>
+<h2>الهوية الرقمية… أنا على الشاشة</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>21) ليث – 15 سنة: صورتان… أنا الحقيقي وأنا الرقمي</h3>
+<p>على الشاشة كنتُ قويًا، أكتب بثقة، أعلّق بلا خوف، أظهر كما أريد أن أكون. أما في الحياة… كنتُ خجولًا، أتردد قبل الكلام، أخاف من نظرة، وأهرب من مواجهة. كنتُ أعيش بين صورتين… حتى سألتني أمي: “أيّهما أنت؟” لم أعرف الجواب… لكنني بدأت أبحث عنه.</p>
+<p class="note">(تعليق رباب: الهوية الرقمية امتداد للذات.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>22) سوسن – 16 سنة: التنمر الإلكتروني… وكيف قاومته</h3>
+<p>كانت التعليقات قاسية… كلمات قصيرة لكنها مؤلمة، مثل إبر صغيرة تخز قلبي كل يوم. كنتُ أبكي كل ليلة، وأخاف أن أفتح هاتفي، وأخاف أن أكون أنا. وفي يوم ما، قالت لي أختي: “لا أحد يملك الحق أن يعرّفك… أنتِ من تعرّفين نفسك.” أغلقتُ التعليقات، وحذفتُ المسيئين، وكتبتُ أول منشور لي بثقة: “أنا سوسن… وهذا يكفيني.”</p>
+<p class="note">(تعليق رباب: التنمر الإلكتروني يترك جروحًا لا تُرى.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>23) فراس – 18 سنة: الإدمان الصامت… حين سرق الهاتف وقتي</h3>
+<p>كنتُ أقول لنفسي: “مجرد خمس دقائق.” ثم تصبح ساعة… ثم ساعتين… ثم يومًا كاملًا. الهاتف كان عالمي… أهرب إليه من الملل، من الخوف، من الوحدة، من الدراسة، من نفسي. وفي يوم ما، نظرتُ إلى المرآة وقلت: “هل أنا أعيش… أم أتصفح فقط؟” تلك اللحظة كانت بداية التغيير.</p>
+<p class="note">(تعليق رباب: الإدمان الرقمي هروب لا عادة.)</p>
+</div>
+
+<div class="panel">
+<h3>24) مي – 12 سنة: أول مرة أُنشئ حسابًا… وأول خطأ ارتكبته</h3>
+<p>أنشأتُ حسابي الأول… كنتُ سعيدة، أعرش أنني كبيرة، أعرش أنني أملك عالمي الخاص. نشرتُ صورة… ثم صورة… ثم كتبتُ شيئًا لم يكن يجب أن أكتبه. لم يكن خطأً كبيرًا… لكنني خفت. خفت كثيرًا. وفي يوم ما، قالت لي أمي: “الإنترنت مثل البحر… جميل، لكنه يحتاج حذرًا.” تلك الجملة جعلتني أتعلم السباحة… في العالم الرقمي.</p>
+<p class="note">(تعليق رباب: أول خطأ هو أول درس.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part6')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part6', 'قصص_الجيل_6')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء السابع -->
+<section class="chapter" id="stories-part7">
+<div class="kicker">✦ قصص الجيل — الجزء السابع</div>
+<h2>الحب الأول… حين يخفق القلب لأول مرة</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>25) نوران – 17 سنة: أحببته… ثم أحببت نفسي أكثر</h3>
+<p>كان جميلًا… لطيفًا… يكتب لي كلمات تجعل قلبي يرقص. كنتُ أظن أنني وجدتُ عالمي… حتى اكتشفت أن عالمي يجب أن يكون داخلي أولًا. أححبته… لكنني أحببت نفسي أكثر حين ابتعدت.</p>
+<p class="note">(تعليق رباب: الحب الأول بداية فهم الذات.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>26) سامر – 16 سنة: أول رسالة… وأول خيبة</h3>
+<p>كتبتُ لها رسالة طويلة… انتظرتُ الرد… يومًا… يومين… أسبوعًا. لم ترد. كنتُ أظن أن قلبي سيتوقف… لكن قلبي لم يتوقف، بل تعلّم.</p>
+<p class="note">(تعليق رباب: الخيبة جزء من النمو.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>27) ديمة – 15 سنة: هل هذا حب أم وهم جميل؟</h3>
+<p>كنتُ أراه كل يوم… أبتسم… أرتبك… أخاف… أحلم. كنتُ أظن أن هذا حب… لكنني اكتشفت أنه وهم جميل… وأن الوهم ليس خطأ… بل تجربة.</p>
+<p class="note">(تعليق رباب: التمييز بين الحب والوهم يحتاج نضجًا.)</p>
+</div>
+
+<div class="panel">
+<h3>28) حسن – 18 سنة: كيف أحب دون أن أضيع؟</h3>
+<p>كنتُ أحب… لكنني كنتُ أضيع. أضيع وقتي، أضيع دراستي، أضيع نفسي. وفي يوم ما، قال لي صديقي: “الحب ليس أن تفقد نفسك… الحب أن تجدها.” تلك الجملة أنقذتني.</p>
+<p class="note">(تعليق رباب: الحب الصحي يبني.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part7')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part7', 'قصص_الجيل_7')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء الثامن -->
+<section class="chapter" id="stories-part8">
+<div class="kicker">✦ قصص الجيل — الجزء الثامن</div>
+<h2>الخوف، القلق، والاكتئاب الخفيف</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>29) رهف – 14 سنة: قلبي يركض… وأنا واقفة</h3>
+<p>كنتُ أشعر أن قلبي يركض… يركض بسرعة… وأنا واقفة، لا أتحرك، لا أفعل شيئًا. كنتُ أخاف أنني مريضة… لكنني لم أكن مريضة، كنتُ قلقة.</p>
+<p class="note">(تعليق رباب: القلق الجسدي شائع جدًا.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>30) سامي – 17 سنة: القلق الذي كان يزورني ليلًا</h3>
+<p>كان يأتي ليلًا… حين ينام الجميع، ويصمت البيت، وتكبر الأفكار. كنتُ أخاف من المستقبل، من الفشل، من الوحدة، من كل شيء. وفي يوم ما، قال لي أخي: “الليل يكبّر الأشياء… لكن الشمس تصغّرها.” تلك الجملة جعلتني أنتظر الصباح… وأبتسم.</p>
+<p class="note">(تعليق رباب: القلق الليلي يحتاج روتينًا.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>31) لانا – 13 سنة: الحزن الذي لم أفهمه</h3>
+<p>كنتُ حزينة… لكنني لا أعرف لماذا. أبكي… لكنني لا أعرف السبب. كنتُ أخاف أنني “معطوبة”… لكنني لم أكن كذلك. كنتُ فقط أحتاج أن أقول: “أنا حزينة.”</p>
+<p class="note">(تعليق رباب: الاعتراف بالمشاعر هو أول خطوة.)</p>
+</div>
+
+<div class="panel">
+<h3>32) مازن – 19 سنة: حين شعرت أنني وحدي… ولم أكن كذلك</h3>
+<p>كنتُ أشعر أنني وحدي… حتى بين الناس، حتى بين الأصدقاء، حتى بين أهلي. لكنني لم أكن وحدي… كنتُ فقط أحتاج أن أرى من حولي. وفي يوم ما، قال لي صديقي: “نحن هنا… لكنك لا تنظر.” تلك الجملة أعادتني إليهم… وإلى نفسي.</p>
+<p class="note">(تعليق رباب: الوحدة شعور… لا حقيقة.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part8')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part8', 'قصص_الجيل_8')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء التاسع -->
+<section class="chapter" id="stories-part9">
+<div class="kicker">✦ قصص الجيل — الجزء التاسع</div>
+<h2>الطموح… وصناعة المستقبل</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>33) تيم – 18 سنة: حلمي الكبير الذي سخروا منه</h3>
+<p>كنتُ أحلم أن أصبح مخترعًا. ليس طبيبًا، ولا مهندسًا، ولا محاميًا… بل مخترعًا. حين قلتُ حلمي لأول مرة، ضحكوا. ضحك أصدقائي، ضحك أقاربي، ضحك حتى من لم يعرفني جيدًا. كنتُ أشعر أن حلمي أكبر مني… وأكبر من العالم الذي حولي. لكنني لم أستطع أن أتخلى عنه. في يوم ما، اقترب مني أستاذ العلوم وقال: “الأحلام الكبيرة لا تُضحك… الأحلام الكبيرة تُخيف.” تلك الجملة كانت مثل باب يُفتح. بدأتُ أعمل على مشروع صغير… محرك بسيط، فكرة بسيطة، لكنها كانت أول خطوة في طريق طويل. حين رأى الناس المشروع، لم يضحك أحد. بل قالوا: “ربما يستطيع.”</p>
+<p class="note">(تعليق رباب: السخرية تختبر قوة الحلم، لا قيمته.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>34) شهد – 16 سنة: كيف وجدت موهبتي؟</h3>
+<p>كنتُ أبحث عن نفسي في كل مكان… في الرسم، في الغناء، في الرياضة، في الكتابة، في كل شيء. لكنني لم أجد شيئًا… حتى جاء ذلك اليوم. كنتُ أجلس وحدي في الصف، أكتب ملاحظات صغيرة على دفتر قديم… رأتني المعلمة وقالت: “كتابتك جميلة… هل فكرتِ أن تكتبي قصة؟” لم أفكر… لكنني جرّبت. كتبتُ أول قصة… ثم ثانية… ثم ثالثة… ثم وجدت نفسي. كانت الكتابة مثل نافذة… نافذة أرى فيها عالمي الداخلي، وأرى فيها نفسي كما لم أرها من قبل.</p>
+<p class="note">(تعليق رباب: الموهبة لا تُكتشف بالبحث… بل بالمحاولة.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>35) عادل – 20 سنة: الفشل الذي صنعني من جديد</h3>
+<p>فشلتُ في أول مشروع… ثم فشلتُ في الثاني… ثم فشلتُ في الثالث. كنتُ أظن أن الفشل نهاية… لكنني اكتشفت أنه بداية. في كل مرة كنتُ أفشل، كنتُ أتعلم شيئًا… شيئًا لم أكن سأتعلمه لو نجحت. وفي يوم ما، قال لي صديقي: “أنت لا تفشل… أنت تتدرّب.” تلك الجملة جعلتني أرى الفشل كصديق… لا كعدو. بدأتُ أكتب أخطائي، أدرسها، أفهما، وأحوّلها إلى خطوات. وفي النهاية، نجحت. نجحت لأنني فشلت كثيرًا.</p>
+<p class="note">(تعليق رباب: الفشل ليس سقوطًا… بل خطوة.)</p>
+</div>
+
+<div class="panel">
+<h3>36) سيرين – 15 سنة: أريد أن أكون شيئًا… لكن ماذا؟</h3>
+<p>كنتُ أرى الجميع يعرفون ماذا يريدون… صديقتي تريد أن تصبح طبيبة، أخرى تريد أن تصبح مهندسة، أخرى تريد أن تصبح فنانة. أما أنا… فلم أكن أعرف ماذا أريد. كنتُ أظن أنني ضائعة… لكنني لم أكن كذلك. كنتُ فقط أحتاج وقتًا… وهدوءًا… وتجربة. وفي يوم ما، قالت لي أمي: “لا أحد يولد وهو يعرف طريقه… الطريق يُكتشف.” تلك الجملة جعلتني أطمئن… وأبدأ رحلتي. جربتُ الرسم، ثم التطريز، ثم البرمجة، ثم المسرح… وفي كل تجربة كنتُ أكتشف شيئًا جديدًا عن نفسي.</p>
+<p class="note">(تعليق رباب: عدم معرفة الطريق ليس ضياعًا… بل بداية الطريق.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part9')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part9', 'قصص_الجيل_9')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- قصص الجيل: الجزء العاشر والأخير -->
+<section class="chapter" id="stories-part10">
+<div class="kicker">✦ قصص الجيل — الجزء العاشر</div>
+<h2>كيف أساعد نفسي؟ وكيف أطلب المساعدة؟</h2>
+<div class="panel" style="margin-bottom:15px;">
+<h3>37) راوي مجهول: حين أنقذت نفسي دون أن أشعر</h3>
+<p>كنتُ في أسوأ حالاتي… حزينًا، متعبًا، منسحبًا، لا أريد شيئًا. لكنني في يوم ما، خرجتُ للمشي… مشيتُ طويلًا… طويلًا جدًا… حتى شعرت أن الهواء يعيدني إلى الحياة. لم أكن أعرف أنني أساعد نفسي… لكنني كنتُ أفعل ذلك. كانت الخطوات علاجًا، وكان الطريق صديقًا، وكان الهواء يدًا تربت على كتفي.</p>
+<p class="note">(تعليق رباب: أحيانًا تكون أبسط الأفعال علاجًا.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>38) راوية مجهولة: الرسالة التي كتبتها ولم أرسلها</h3>
+<p>كتبتُ رسالة طويلة… رسالة مليئة بالمشاعر، بالألم، بالخوف، بالأسئلة. كنتُ أريد أن أرسلها لصديقتي… لكنني لم أفعل. حين انتهيت من الكتابة، شعرت أنني أخفّ… أخفّ كثيرًا. اكتشفت أنني لم أكن أحتاج أن أرسل الرسالة… كنتُ أحتاج أن أكتبها فقط. كانت الكتابة مثل نافذة أفتحها… يدخل منها الهواء، ويخرج منها الألم.</p>
+<p class="note">(تعليق رباب: الكتابة علاج… حتى لو لم يقرأها أحد.)</p>
+</div>
+
+<div class="panel" style="margin-bottom:15px;">
+<h3>39) راوي مجهول: الشخص الذي ساعدني… ولم يعرف</h3>
+<p>كان هناك شخص… لا يعرفني جيدًا، ولا يعرف ما أمرّ به، ولا يعرف أنني كنتُ على وشك الانهيار. قال لي كلمة صغيرة… كلمة عادية… لكنها أنقذتني. قال: “أنت بخير.” تلك الجملة كانت كل ما أحتاجه. لم يكن يعرف أنه أنقذني… ولم أقل له ذلك… لكنني لن أنسى تلك اللحظة.</p>
+<p class="note">(تعليق رباب: الدعم قد يأتي من حيث لا نتوقع.)</p>
+</div>
+
+<div class="panel">
+<h3>40) راوية مجهولة: كيف طلبت المساعدة… وكيف تغيّرت حياتي</h3>
+<p>كنتُ أخاف أن أطلب المساعدة… أخاف أن يظنوا أنني ضعيفة، أو حساسة، أو غير قادرة. لكنني في يوم ما، قلت لأمي: “أنا بحاجة إلى مساعدة.” لم تضحك، لم تغضب، لم تتفاجأ… بل احتضنتني. تلك اللحظة غيّرت حياتي. بدأتُ أتكلم أكثر، أعبر أكثر، أطلب أكثر، وأثق أكثر.</p>
+<p class="note">(تعليق رباب: طلب المساعدة قوة… لا ضعفًا.)</p>
+</div>
+<div class="actions no-print" style="margin-top:15px;">
+  <button onclick="speakSection('stories-part10')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('stories-part10', 'قصص_الجيل_10')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المصفوفة -->
+<section class="chapter" id="rights">
+<div class="kicker">✦ خريطة النجاح</div><h2>خريطة المهارات الأساسية لليافع</h2>
+<div class="tablewrap"><table class="rights">
+<thead><tr><th>المجال الشخصي</th><th>المهارة المستهدفة</th><th>الهدف العملي</th></tr></thead>
+<tbody>
+<tr><td>الوعي الذاتي</td><td>معرفة القيم والهوية</td><td>بناء ثقة حقيقية نابعة من الداخل</td></tr>
+<tr><td>الذكاء العطفي</td><td>إدارة الغضب والانفعالات</td><td>التوقف والتنفس قبل اتخاذ القرارات</td></tr>
+<tr><td>التفكير النقدي</td><td>كشف الأخبار الزائفة والتحليل</td><td>حماية العقل من التضليل الرقمي</td></tr>
+<tr><td>الأمان الرقمي</td><td>حماية الخصوصية والأمن</td><td>التعامل الواعي مع الإنترنت والذكاء الاصطناعي</td></tr>
+<tr><td>إدارة الموارد</td><td>تنظيم الوقت والمال</td><td>اكتساب عادات الادخار والإنتاجية</td></tr>
+<tr><td>المرونة</td><td>التعلم من الإخفاق</td><td>تحويل الأخطاء إلى خبرات تطويرية</td></tr>
+</tbody></table></div>
+<div class="actions no-print">
+  <button onclick="speakSection('rights')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('rights', 'خريطة_المهارات')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الخاتمة -->
+<section class="chapter feature" id="conclusion">
+<div class="kicker">✦ الخاتمة الكبرى</div>
+<h2>الميثاق الشخصي لليافع</h2>
+<p>أعاهد نفسي ألا أكون ضحية للظروف، ولا مقلداً أعمى لمن حولني، ولا مستهلكاً سلبياً للمحتوى والوقت. أعد نفسي بأن أطور عقلي، وأحمي صحتي، وأحترم كرامتي وكرامة الآخرين، وأن أجعل من أخطائي سلالم أصعد عليها نحو مستقبل أفضل.</p>
+<p>أنت لست وحدك في هذه الرحلة؛ فعقلك سلاحك، وقيمك بوصلتك، وإرادتك هي التي تصنع الفارق الحقيقي في عالم ينتظر إبداعك وبصمتك.</p>
+
+<h3 style="margin-top:20px; color:#ffe7a0;">رسالة الكاتبة — رباب محمود الحايك</h3>
+<p>إلى كل قلب يافع… أنتم لستم وحدكم. كل ما تمرّون به طبيعي، وكل ما تشعرون به مفهوم، وكل ما تخافون منه قابل للتجاوز. هذا الكتاب ليس نهاية… بل بداية. بداية فهم الذات، وبداية الطريق، وبداية القوة.</p>
+
+<h3 style="margin-top:20px; color:#ffe7a0;">رسالة المشرف — الأستاذ غازي سليم بكفلاوي</h3>
+<p>أردتُ أن يكون هذا العمل مرآة… مرآة ترون فيها أنفسكم، لا كما يراكم الآخرون، بل كما أنتم حقًا. جيلكم قوي، ذكي، حساس، مبدع، وقادر على بناء مستقبل أجمل مما نتخيل. هذا الكتاب لكم… لجيل اليافعين… عماد المستقبل.</p>
+
+<div class="quote">«أعظم اكتشاف لجيلك هو أن تدرك أنك تمتلك القدرة الكاملة على إعادة صياغة عالمك.»</div>
+<div class="en" hidden>I commit to being the architect of my own life, not a passive passenger. I will protect my mind, cultivate my skills, respect my dignity, and turn every challenge into a stepping stone toward greatness.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('conclusion')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('conclusion')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('conclusion', 'الخاتمة')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المراجع -->
+<section class="chapter" id="sources">
+<div class="kicker">✦ التوثيق</div><h2>المراجع والأدلة الأساسية</h2>
+<div class="sources">
+<p><strong>منظمة الصحة العالمية (WHO):</strong> إرشادات صحة المراهقين، التنمية العصبية والنفسية، وبناء المهارات الحياتية.</p>
+<p><strong>علم النفس المعرفي وتطوير الذات:</strong> نظريات عقلية النمو (Growth Mindset)، الذكاء العاطفي، وإدارة التنظيم الذاتي لدى اليافعين[span_0](start_span)[span_0](end_span).</p>
+<p><strong>الأمن الرقمي والذكاء الاصطناعي:</strong> أدبيات الوعي الرقمي وحماية الخصوصية في العصر الرقمي الحديث[span_1](start_span)[span_1](end_span).</p>
+<p><strong>ملاحظة إرشادية:</strong> هذا الدليل مصمم لتطوير الوعي والمهارات الشخصية، ولا يُعد بديلاً عن الدعم النفسي أو الطبي المتخصص عند وجود تحديات تستدعي تدخل المختصين.</p>
+</div>
+<div class="actions no-print">
+  <button onclick="speakSection('sources')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('sources', 'المراجع')">📸 لقطة شاشة</button>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<p><strong>دليل اليافعين — AlrohAcademy999</strong></p>
+<p>Lifex-AI Global Health Network</p>
+<p>الكاتبة والمرشدة <strong>رباب محمود الحايك</strong></p>
+<p>إشراف وتقديم <strong>غازي سليم بكفلاوي</strong></p>
+<p>جميع الحقوق محفوظة © 2026</p>
+<p class="note">هذا العمل تثقفي وتطويري شامل لليافعين والشباب.</p>
+</footer>
+
+<script>
+let rate=1, speaking=false, currentUtterance=null;
+function setFont(v){document.body.style.fontSize=(v/100)+"em"}
+function toggleDark(){document.body.classList.toggle("dark")}
+
+function toggleGlobalLang(){
+  const showEnglish = document.documentElement.lang === "ar";
+  document.querySelectorAll(".en").forEach(e=>e.hidden=!showEnglish);
+  document.documentElement.lang = showEnglish ? "en" : "ar";
+  document.documentElement.dir = showEnglish ? "ltr" : "rtl";
+}
+
+function toggleSectionLang(id){
+  const sec = document.getElementById(id);
+  const enDiv = sec.querySelector(".en");
+  if(enDiv){
+    enDiv.hidden = !enDiv.hidden;
+  }
+}
+
+function loadVoices(){
+ const sel=document.getElementById("voiceSelect"); sel.innerHTML="";
+ const voices=speechSynthesis.getVoices();
+ voices.forEach((v,i)=>{const o=document.createElement("option");o.value=i;o.textContent=v.name+" — "+v.lang;sel.appendChild(o)});
+ if(!voices.length){sel.innerHTML="<option>الصوت الافتراضي للنظام</option>"}
+}
+speechSynthesis.onvoiceschanged=loadVoices; loadVoices();
+
+function speakGlobal(){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return}
+ stopSpeak();
+ const active=[...document.querySelectorAll(".chapter")].filter(x=>x.offsetParent!==null);
+ const text=active.map(x=>x.innerText).join(". ");
+ currentUtterance=new SpeechSynthesisUtterance(text);
+ currentUtterance.lang=document.documentElement.lang==="en"?"en-US":"ar-SA";
+ currentUtterance.rate=Number(document.getElementById('globalRate').value);
+ const voices=speechSynthesis.getVoices();
+ const sel=document.getElementById("voiceSelect");
+ if(voices[sel.value]) currentUtterance.voice=voices[sel.value];
+ speaking=true;speechSynthesis.speak(currentUtterance);
+}
+
+function speakSection(id){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return}
+ stopSpeak();
+ const sec = document.getElementById(id);
+ if(!sec) return;
+ const text = sec.innerText;
+ currentUtterance=new SpeechSynthesisUtterance(text);
+ currentUtterance.lang=document.documentElement.lang==="en"?"en-US":"ar-SA";
+ currentUtterance.rate=Number(document.getElementById('globalRate').value);
+ const voices=speechSynthesis.getVoices();
+ const sel=document.getElementById("voiceSelect");
+ if(voices[sel.value]) currentUtterance.voice=voices[sel.value];
+ speaking=true;speechSynthesis.speak(currentUtterance);
+}
+
+function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();speaking=false}
+
+function takeScreenshot(id, title){
+ const el = document.getElementById(id);
+ if(!el) return;
+ html2canvas(el, {scale: 2, useCORS: true}).then(canvas => {
+   const link = document.createElement('a');
+   link.download = title + '_لقطة_شاشة.png';
+   link.href = canvas.toDataURL('image/png');
+   link.click();
+ }).catch(err => {
+   alert("تعذر التقاط الشاشة: " + err);
+ });
+}
+
+function filterChapters(q){
+ q=q.trim().toLowerCase();
+ document.querySelectorAll(".chapter").forEach(c=>{
+   c.style.display=(!q||c.innerText.toLowerCase().includes(q))?"":"none";
+ });
+}
+
+window.addEventListener("scroll",()=>{
+ const h=document.documentElement.scrollHeight-innerHeight;
+ const p=h>0?(scrollY/h)*100:0;
+ document.getElementById("progressBar")?.style.setProperty("width",p+"%");
+});
+</script>
+<div class="no-print" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:800;pointer-events:none">
+ <div class="progress"><div id="progressBar"></div></div>
+</div>
+</body>
+</html>
