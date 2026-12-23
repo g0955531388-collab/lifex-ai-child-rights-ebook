@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموسوعة المهنية العالمية التفاعلية | Lifex-AI Global Health Network</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap');
+:root{--paper:#f4e8c1;--card:#e8d8a7;--ink:#2b1d0c;--border:#8c6d3f;--accent:#6b4423;--shadow:rgba(43,29,12,.2);--reader:21px}
+*, *::before, *::after{box-sizing:border-box}
+body{margin:0;padding:0 0 40px;background:var(--paper);color:var(--ink);font-family:'Amiri',serif;line-height:2.05;transition:.3s;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 0);background-size:24px 24px}
+body.theme-andalus{--paper:#e6dfcc;--card:#d4caa8;--ink:#1a291e;--border:#3b5e43;--accent:#23402a}
+body.theme-royal{--paper:#ebd9e1;--card:#d9bcc9;--ink:#2c121e;--border:#703350;--accent:#4a1e34}
+body.theme-blue{--paper:#e8eef3;--card:#d6e1eb;--ink:#1c2c3b;--border:#49677f;--accent:#234c6c}
+body.dark{--paper:#1c1813;--card:#28221a;--ink:#e6d3a7;--border:#6e5430;--accent:#c99a5b;--shadow:rgba(0,0,0,.6)}
+
+.banner{position:sticky;top:0;z-index:20;overflow:hidden;white-space:nowrap;background:#0d140e;color:#00ff66;border-bottom:3px solid #00ff66;box-shadow:0 0 15px #00ff6644;padding:9px 0}
+.banner span{display:inline-block;padding-right:100%;font:700 20px 'Reem Kufi';text-shadow:0 0 8px #00ff66;animation:marquee 28s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(100%)}}
+
+.toolbar,.book{max-width:1050px;margin:18px auto;padding:16px;background:var(--card);border:2px solid var(--border);border-radius:12px;box-shadow:0 5px 18px var(--shadow)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+button,select{font:700 14px 'Reem Kufi',sans-serif;border:2px solid var(--border);border-radius:8px;padding:9px 13px;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--border);color:var(--paper)}
+
+.book{position:relative;padding:clamp(18px,4vw,42px);border:10px double var(--border);border-radius:7px}
+.book:before{content:"";position:absolute;inset:9px;border:1px solid var(--border);pointer-events:none}
+
+.cover{text-align:center;padding:22px 10px 30px;border-bottom:2px dashed var(--border);margin-bottom:24px}
+.cover h1{font:700 clamp(30px,5vw,48px)/1.5 'Reem Kufi';color:var(--accent);margin:0 0 12px}
+.cover p{font-size:19px;margin:4px}
+
+.notice{border:1px solid var(--border);background:var(--paper);padding:15px 18px;border-radius:8px;margin:18px 0;font-size:17px}
+.toc{background:var(--paper);border:2px solid var(--border);padding:22px;border-radius:8px;margin:22px 0}
+.toc h2,.section h2{font:700 25px 'Reem Kufi';color:var(--accent);margin:0 0 12px}
+.toc ol{padding-right:25px;margin:0;columns:2;column-gap:35px}
+.toc li{break-inside:avoid;margin:5px 0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--border)}
+.toc a:hover{color:var(--accent);font-weight:bold}
+
+.progress{height:6px;background:var(--paper);border-radius:9px;overflow:hidden;margin:10px auto;max-width:1050px}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
+
+.section{background:var(--paper);border:2px solid var(--border);padding:clamp(17px,3vw,28px);margin:24px 0;border-radius:7px;box-shadow:0 3px 8px var(--shadow);scroll-margin-top:90px}
+.section h2{border-bottom:2px solid var(--border);padding-bottom:10px}
+.section p,.section li{font-size:var(--reader);text-align:justify;line-height:2.05}
+.section p{margin:12px 0}
+.section ul{padding-right:25px}
+
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.small{font-size:12px;padding:5px 9px}
+.end{text-align:center;border-top:2px dashed var(--border);margin-top:28px;padding-top:20px;font-size:17px}
+
+body.horizontal .section p{column-count:2;column-gap:32px;column-rule:1px solid var(--border)}
+body.horizontal .section{overflow:auto}
+
+.translation{display:none;direction:ltr;text-align:left;border-top:1px dashed var(--border);padding-top:12px;margin-top:14px}
+body.english{direction:ltr}
+body.english .toc ol{padding-left:25px;padding-right:0}
+body.english .section p{text-align:left}
+
+.life-panel{margin:22px 0;padding:20px;border:2px dashed var(--accent);border-radius:12px;background:var(--card)}
+.life-panel h3{font:700 22px 'Reem Kufi';color:var(--accent);margin:4px 0 12px}
+.life-panel .life-label{font-weight:bold;color:var(--accent);margin-top:14px}
+.life-panel textarea{width:100%;min-height:105px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font:18px 'Amiri';line-height:1.8}
+.life-panel .save-note{font-size:13px;opacity:.8}
+.life-panel button{margin:5px 4px}
+
+@media(max-width:700px){.toolbar{margin:10px}.book{margin:10px;padding:16px;border-width:6px}.toc ol{columns:1}.section p,.section li{font-size:19px}body.horizontal .section p{column-count:1}button{flex:1}}
+@media print{.banner,.toolbar,.progress,.actions{display:none!important}body{background:white;color:#111}.book{box-shadow:none;border:0;max-width:none}.section{break-inside:avoid}}
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}.branch-card{display:block;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:13px;min-height:90px}.branch-card strong{display:block;color:var(--accent);font:700 17px 'Reem Kufi';margin-bottom:5px}.search-label{display:block;font-weight:bold;margin-top:15px}.search-label input{display:block;width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font:16px 'Amiri'}.section .steps{background:var(--card);padding:14px 22px;border-radius:8px}.section .steps li{margin:7px 0}.section .callout{border-right:4px solid var(--accent);padding:10px 14px;background:var(--card);border-radius:6px}@media(max-width:700px){.branch-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="banner"><span id="bannerText">الموسوعة المهنية العالمية التفاعلية | الكاتبة والمرشدة: رباب محمود الحايك | الإشراف: الأستاذ غازي سليم بكفلاوي | Lifex-AI Global Health Network / alroohacadimy999</span></div>
+
+<div class="toolbar">
+<button onclick="toggleLanguage()" id="langBtn">🌐 English</button>
+<button onclick="toggleDark()" id="darkBtn">🌙 ليل / نهار</button>
+<button onclick="cycleTheme()">🎨 تغيير الثيم</button>
+<button onclick="fontSize(-1)">A− تصغير</button><button onclick="fontSize(1)">A+ تكبير</button>
+<button onclick="toggleLayout()" id="layoutBtn">↔️ عرض أفقي</button>
+<button onclick="captureVisible()">📸 التقاط الصفحة</button>
+<button onclick="readCurrent()">🔊 قراءة القسم</button>
+<button onclick="readAll()">📚 قراءة الكتاب</button>
+<button onclick="pauseSpeech()">⏸ إيقاف مؤقت</button><button onclick="stopSpeech()">⏹ إيقاف القراءة</button>
+<label>السرعة <select id="rate" onchange="speechRate=+this.value"><option value=".75">0.75</option><option value=".9">0.9</option><option selected value="1">1.0</option><option value="1.2">1.2</option><option value="1.4">1.4</option></select></label>
+<label>الصوت <select id="voice"><option value="">تلقائي</option></select></label>
+<button onclick="window.print()">🖨️ طباعة / PDF</button>
+<button onclick="copyLink()">🔗 نسخ الرابط</button>
+</div>
+
+<div class="progress"><div id="progressFill"></div></div>
+
+<main class="book" id="book">
+<header class="cover">
+<h1 id="mainTitle">الموسوعة المهنية العالمية التفاعلية</h1>
+<p id="subtitle">مكتبة مهارات ومهن وفرص عمل: من التعلم المنزلي إلى الاستقلال المهني</p>
+<p><b>الكاتبة والمرشدة:</b> رباب محمود الحايك</p>
+<p><b>الإشراف:</b> الأستاذ غازي سليم بكفلاوي</p>
+<p><b>Lifex-AI Global Health Network</b></p>
+</header>
+
+<div class="notice" id="editorialNote"><b>ملاحظة منهجية:</b> يعرض هذا الكتاب الأفكار والمضامين الفلسفية والفكرية بأسلوب تأملي وتحليلي منظم، مع إبراز الجوانب القيمية والإنسانية بوعي ومسؤولية معمارية ومعرفية متكاملة.</div>
+
+<section class="notice" id="libraryIntro"><h2>بوابة المكتبة المتفرعة | Library Branches</h2><p>اختاري المجال لفتح وحداته التعليمية. تضم كل وحدة شرحاً عملياً وخطوات تنفيذ ونقاط جودة وتأملاً تطبيقياً.</p><div id="branchGrid" class="branch-grid"></div><label class="search-label">ابحثي في الموسوعة / Search the encyclopedia <input id="chapterSearch" type="search" placeholder="مثال: الخياطة، التسعير، screen reader..."></label></section>
+<nav class="toc" id="toc">
+<h2 id="tocTitle">فهرس المحتويات</h2>
+<ol id="tocList"></ol>
+</nav>
+
+<div id="chapters"></div>
+
+<footer class="end" id="footerText">تم إعداد هذه النسخة ضمن هوية Lifex-AI Global Health Network<br>الكاتبة والمرشدة: رباب محمود الحايك · الإشراف: الأستاذ غازي سليم بكفلاوي</footer>
+</main>
+
+<script>
+const chapters = [
+  {
+    "id": "sewing",
+    "category_ar": "الخياطة والتفصيل",
+    "category_en": "Sewing & Tailoring",
+    "ar_title": "01. الخياطة والتفصيل",
+    "en_title": "01. Sewing & Tailoring",
+    "ar": [
+      "المهارات الأساسية، أخذ القياسات، قراءة الباترون، القص، تشغيل ماكينة الخياطة، التشطيب، ضبط الجودة، وتسعير القطع.",
+      "ابدئي بقطعة بسيطة مثل كيس قماشي أو غطاء وسادة. جهزي شريط قياس ومقصاً مخصصاً للقماش وخيطاً مناسباً. خذي القياسات وسجليها، ثم ارسمِي مخططاً مع إضافة بدل الخياطة وفق نوع القطعة. ثبتي القماش بالدبابيس مع مراعاة اتجاه النسيج، واقصي على سطح مستوٍ بعيداً عن اليدين. جرّبي الغرزة على قصاصة قبل خياطة القطعة، ثم اكوي الدرزات ونظفي الخيوط وافحصي التماثل والمتانة.",
+      "المقاسات الدقيقة والتجربة على قصاصة تقللان الهدر. احسبي تكلفة القماش والخيط والوقت والتغليف قبل تحديد السعر.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Learn measurements, patterns, fabric cutting, machine operation, finishing, quality control, and pricing.",
+      "Start with a simple item such as a fabric bag or pillow cover. Prepare a tape measure, fabric scissors, and suitable thread. Record measurements and draft a pattern with seam allowance. Pin fabric while respecting grain direction and cut on a stable surface. Test stitches on a scrap, sew, press seams, trim threads, and inspect symmetry and durability.",
+      "Accurate measurements and a test swatch reduce waste. Include fabric, thread, labor time, and packaging in the price.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "embroidery",
+    "category_ar": "التطريز والأشغال النسيجية",
+    "category_en": "Embroidery & Textile Crafts",
+    "ar_title": "02. التطريز والأشغال النسيجية",
+    "en_title": "02. Embroidery & Textile Crafts",
+    "ar": [
+      "اختيار القماش والإبرة والخيط، نقل الرسمة، الغرز الأساسية، تنسيق الألوان، إنهاء العمل، وتحويله إلى منتج قابل للبيع.",
+      "ابدئي بغرزة السراجة وغرزة الخلفية وغرزة السلسلة وغرزة الحشو. انقلي رسماً بسيطاً إلى القماش بقلم قابل للإزالة، وثبتيه في طارة دون شد مفرط. حافظي على طول متقارب للغرز، وثبتي الخيط من الخلف دون عقد كبيرة. اغسلي العينة فقط إذا كان نوع الخيط والقماش يسمحان بذلك، ثم اكويها من الخلف فوق قطعة قماش واقية.",
+      "اعملي عينة صغيرة قبل تنفيذ طلب كامل، وصوري المنتج بإضاءة طبيعية مع إظهار تفاصيل الغرز.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Choose fabric, needles, and thread; transfer designs; practise core stitches; coordinate colors; finish and package products.",
+      "Practise running stitch, backstitch, chain stitch, and satin stitch. Transfer a simple motif with a removable marker and secure fabric in a hoop without overstretching. Keep stitch length consistent and secure thread neatly on the reverse. Wash only when fabric and thread permit, then press from the back with a protective cloth.",
+      "Make a small sample before accepting a large order; photograph the finished work in natural light and show stitch detail.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "food",
+    "category_ar": "إنتاج الأغذية المنزلية",
+    "category_en": "Home Food Production",
+    "ar_title": "03. إنتاج الأغذية المنزلية",
+    "en_title": "03. Home Food Production",
+    "ar": [
+      "التخطيط، النظافة، سلامة الغذاء، اختيار المواد، الوصفات المعيارية، التعبئة، الملصقات، والحفظ الآمن.",
+      "نظفي الأسطح والأدوات واغسلي اليدين قبل التحضير وبعد التعامل مع الأغذية النيئة. افصلي النيئ عن المطبوخ، واستخدمي أدوات نظيفة وماءً صالحاً للشرب. زني المكونات بدلاً من الاعتماد على التقدير، وسجلي الوصفة والدفعة وتاريخ الإنتاج. لا تعبئي الطعام قبل أن يبرد بالطريقة الآمنة المناسبة لنوعه، واكتبي المكونات ومسببات الحساسية وتاريخ الإنتاج وشروط الحفظ. تحققي من متطلبات الترخيص والسلامة الغذائية المحلية قبل البيع.",
+      "سلامة الغذاء ليست تفصيلاً تسويقياً؛ لا تقدمي منتجاً لا تعرفين شروط حفظه أو مدة صلاحيته الآمنة.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Planning, hygiene, food safety, ingredient selection, standardized recipes, packaging, labels, and safe storage.",
+      "Clean surfaces and tools, wash hands before preparation and after handling raw foods. Separate raw and cooked items and use potable water. Weigh ingredients and record each recipe batch and production date. Follow safe cooling practices, label ingredients and allergens, and check local food-business registration and food-safety requirements before selling.",
+      "Food safety is not a marketing detail. Never sell a product unless its safe storage conditions and shelf life are established.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "crafts",
+    "category_ar": "الحرف اليدوية وإعادة التدوير",
+    "category_en": "Handicrafts & Upcycling",
+    "ar_title": "04. الحرف اليدوية وإعادة التدوير",
+    "en_title": "04. Handicrafts & Upcycling",
+    "ar": [
+      "تصميم المنتجات، اختيار الخامات، إعادة الاستخدام الآمن، أدوات العمل، النماذج الأولية، التشطيب، والتغليف.",
+      "اختاري خامة متاحة وآمنة مثل الورق المقوى أو القماش النظيف أو الخشب المعالج. ارسمي نموذجاً بالحجم الحقيقي، واحسبي كمية الخامة قبل القص. اختبري ثبات المنتج وحوافه، وتجنبي المواد المجهولة أو الملوثة أو الحادة في منتجات الأطفال. أنجزي نموذجاً أولياً، واطلبي رأي مستخدمين، ثم حسني الشكل والوظيفة قبل إنتاج كمية.",
+      "ميزة المنتج اليدوي قد تكون في المتانة أو الإصلاح أو التصميم المحلي، لا في الزخرفة وحدها.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Product design, material selection, safe reuse, tools, prototypes, finishing, and packaging.",
+      "Choose available, safe materials such as clean fabric, cardboard, or properly treated wood. Draw a full-size prototype and estimate material needs before cutting. Test stability and edges; avoid unknown, contaminated, or sharp materials in children’s products. Gather feedback on a prototype before producing batches.",
+      "A handmade product can stand out through durability, repairability, and local design—not decoration alone.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "beauty",
+    "category_ar": "العناية الشخصية والتجميل",
+    "category_en": "Personal Care & Beauty",
+    "ar_title": "05. العناية الشخصية والتجميل",
+    "en_title": "05. Personal Care & Beauty",
+    "ar": [
+      "النظافة المهنية، استشارة العميلة، اختبار الحساسية عند الحاجة، أدوات التعقيم، العناية بالشعر والبشرة، وحدود الممارسة الآمنة.",
+      "ابدئي باستبيان مختصر عن الحساسية والمنتجات المستخدمة والهدف من الخدمة. اغسلي اليدين ونظفي الأدوات وفق تعليمات الشركة، ولا تشاركي الأدوات الشخصية أو مستحضرات العين. أوقفي الخدمة عند ظهور ألم أو تهيج أو تورم، ولا تشخصي الأمراض الجلدية أو تعالجيها دون تأهيل صحي مناسب. استخدمي منتجات أصلية ضمن تاريخ الصلاحية، واطلبي المشورة الطبية عند وجود أعراض مقلقة.",
+      "الثقة المهنية تبدأ بالخصوصية والنظافة والصدق بشأن حدود الخبرة.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Professional hygiene, client consultation, appropriate patch testing, tool sanitation, hair and skin care, and safe scope of practice.",
+      "Begin with a brief consultation about allergies, products used, and the client’s goal. Wash hands and clean tools according to manufacturer guidance; never share personal or eye products. Stop if pain, irritation, or swelling occurs. Do not diagnose or treat skin disease without appropriate clinical qualifications. Use genuine products within expiry dates and refer concerning symptoms for medical advice.",
+      "Professional trust begins with privacy, hygiene, and honesty about the limits of one’s training.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "agri",
+    "category_ar": "الزراعة المنزلية والإنتاج الصغير",
+    "category_en": "Home Gardening & Small-Scale Growing",
+    "ar_title": "06. الزراعة المنزلية والإنتاج الصغير",
+    "en_title": "06. Home Gardening & Small-Scale Growing",
+    "ar": [
+      "اختيار الموقع، التربة، البذور، الري، التسميد المسؤول، مكافحة الآفات المتكاملة، والحصاد.",
+      "راقبي ساعات الشمس والرياح وتصريف الماء قبل اختيار النبات. استخدمي أوعية ذات فتحات تصريف وتربة مناسبة للمحصول. ابدئي بمحاصيل سهلة وسريعة نسبياً، واكتبي تاريخ الزراعة والري والإنبات. افحصي الأوراق بانتظام، وابدئي بإزالة الأجزاء المصابة وتحسين التهوية قبل التفكير في أي مبيد. لا تستخدمي مبيدات غير معروفة أو بجرعات مرتجلة، والتزمي بالتعليمات المحلية وفترات ما قبل الحصاد.",
+      "سجل الزراعة يساعد على معرفة ما نجح فعلاً ويمنع تكرار الأخطاء.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Site selection, soil, seeds, watering, responsible feeding, integrated pest management, and harvesting.",
+      "Observe sunlight, wind, and drainage before choosing crops. Use containers with drainage holes and suitable growing medium. Start with manageable crops and record sowing, watering, and germination dates. Inspect leaves regularly and improve airflow or remove affected parts before considering pesticides. Never use unknown products or improvised doses; follow label directions and local rules.",
+      "A growing log reveals what actually works and prevents repeated mistakes.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "design",
+    "category_ar": "التصميم والرسم والإنتاج البصري",
+    "category_en": "Design & Visual Production",
+    "ar_title": "07. التصميم والرسم والإنتاج البصري",
+    "en_title": "07. Design & Visual Production",
+    "ar": [
+      "مبادئ التكوين، الألوان، الخطوط، الهوية البصرية، حقوق الاستخدام، إعداد الملفات، ومراجعة التصميم.",
+      "حددي هدف التصميم والجمهور والمنصة قبل فتح برنامج التصميم. اجمعي النصوص والشعار والصور المصرح باستخدامها، ثم رتبي المعلومات من الأهم إلى الأقل أهمية. استخدمي خطين متناسقين وألواناً محدودة وتبايناً يضمن القراءة. افحصي التصميم على الهاتف والحاسوب، وصدري نسخة مناسبة للطباعة أو الشاشة. احتفظي بالملف الأصلي القابل للتعديل وسجلي مصادر الأصول المرئية.",
+      "لا تستخدمي صوراً أو شعارات دون إذن أو ترخيص مناسب، وراجعي وضوح النص قبل التسليم.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Composition, color, typography, visual identity, usage rights, file preparation, and design review.",
+      "Define the purpose, audience, and platform before opening design software. Gather approved text, logos, and images; arrange information by importance. Use a restrained palette, consistent typography, and readable contrast. Check the design on mobile and desktop, export for print or screen, and retain editable source files with asset credits.",
+      "Do not use images or logos without permission or an appropriate license; check readability before delivery.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "digital",
+    "category_ar": "المهن الرقمية والعمل عن بُعد",
+    "category_en": "Digital Careers & Remote Work",
+    "ar_title": "08. المهن الرقمية والعمل عن بُعد",
+    "en_title": "08. Digital Careers & Remote Work",
+    "ar": [
+      "المهارات الرقمية، الكتابة والتحرير، إدخال البيانات، الدعم الافتراضي، إدارة المحتوى، التسويق الأخلاقي، وأمن الحسابات.",
+      "اختاري خدمة واحدة قابلة للقياس مثل تنسيق مستند أو تفريغ تسجيل أو إدخال بيانات. تعلمي أدواتها وأنشئي ثلاثة نماذج تدريبية لا تتضمن بيانات أشخاص حقيقيين. اكتبي وصفاً واضحاً لما تسلمينه والمدة والتعديلات والسعر. استخدمي كلمات مرور فريدة والتحقق بخطوتين، ولا تدفعي رسوماً للحصول على وعد بوظيفة، ولا ترسلي وثائق حساسة لجهة غير موثوقة.",
+      "ابني معرض أعمال صغيراً واطلبي تقييماً حقيقياً، ولا تدعي امتلاك خبرة أو شهادات غير موجودة.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Digital skills, writing and editing, data entry, virtual assistance, content management, ethical marketing, and account security.",
+      "Choose one measurable service such as document formatting, transcription, or data entry. Learn the tools and create three practice samples without real personal data. State deliverables, deadlines, revisions, and price clearly. Use unique passwords and two-step verification; do not pay fees for a job promise or send sensitive documents to unverified parties.",
+      "Build a small portfolio and seek genuine feedback. Never claim experience or qualifications you do not have.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "commerce",
+    "category_ar": "التسويق والمبيعات وإدارة المشروع",
+    "category_en": "Marketing, Sales & Project Management",
+    "ar_title": "09. التسويق والمبيعات وإدارة المشروع",
+    "en_title": "09. Marketing, Sales & Project Management",
+    "ar": [
+      "دراسة الحاجة، تحديد العميل، حساب التكلفة، التسعير، خدمة العملاء، إدارة المخزون، والتدفق النقدي.",
+      "اسألي مجموعة صغيرة من العملاء المحتملين عن المشكلة التي يريدون حلها قبل شراء مخزون كبير. احسبي المواد والتغليف والنقل والوقت والرسوم والهدر. افصلي المال الشخصي عن مال المشروع وسجلي كل عملية بيع ومصروف. حددي سياسة واضحة للاستبدال والتسليم والخصوصية، وراجعي النتائج شهرياً لتعرفي المنتجات الأكثر طلباً وربحية.",
+      "الإيراد ليس ربحاً؛ الربح يتضح بعد طرح جميع التكاليف المباشرة وغير المباشرة.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Needs assessment, customer definition, costing, pricing, customer service, inventory, and cash flow.",
+      "Ask a small group of potential customers about the problem they need solved before buying large inventory. Calculate materials, packaging, delivery, labor, fees, and waste. Separate personal and business funds and record every sale and expense. Set clear policies for returns, delivery, and privacy; review results monthly.",
+      "Revenue is not profit; profit is what remains after all direct and indirect costs.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "disability",
+    "category_ar": "فرص مهنية دامجة للأشخاص ذوي الإعاقة",
+    "category_en": "Inclusive Vocational Opportunities",
+    "ar_title": "10. فرص مهنية دامجة للأشخاص ذوي الإعاقة",
+    "en_title": "10. Inclusive Vocational Opportunities",
+    "ar": [
+      "تقييم المهام والقدرات والبيئة، التيسيرات المعقولة، التصميم الشامل، فرص المكفوفين، والتقنيات المساعدة.",
+      "ابدئي بسؤال الشخص عن أهدافه والطريقة التي يفضل أداء العمل بها، لا بافتراض ما يستطيع أو لا يستطيع. قسمي المهمة إلى خطوات، وحددي الحواجز في المكان أو الأداة أو التواصل. للمكفوفين قد تشمل الخيارات خدمة العملاء الهاتفية، الكتابة باستخدام قارئ الشاشة، التدريس الصوتي، الترجمة، أو الحرف التي تلائم مهارات الشخص مع أدوات آمنة ومكيفة. لذوي الإعاقات الحركية يمكن تكييف ارتفاع الطاولة ومكان الأدوات، ولذوي الإعاقات السمعية توفير تعليمات مكتوبة ومرئية. اختبري التيسير مع الشخص نفسه وراجعيه دورياً.",
+      "الدمج الحقيقي يركز على إزالة الحواجز وتوفير الاختيار والاستقلالية والأجر العادل.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Task and environment assessment, reasonable adjustments, inclusive design, opportunities for blind people, and assistive technology.",
+      "Ask the person about their goals and preferred way of working rather than assuming ability or limitation. Break tasks into steps and identify barriers in space, tools, or communication. For blind people, options may include phone support, screen-reader-based writing, audio teaching, translation, or adapted crafts suited to the individual. For mobility disabilities, adjust work surfaces and tool placement; for hearing disabilities, provide written and visual instructions. Test adjustments with the person and review them regularly.",
+      "Real inclusion removes barriers and supports choice, autonomy, and fair pay.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "education",
+    "category_ar": "التعليم والتدريب وبناء المهارة",
+    "category_en": "Learning & Skills Development",
+    "ar_title": "11. التعليم والتدريب وبناء المهارة",
+    "en_title": "11. Learning & Skills Development",
+    "ar": [
+      "تحديد الهدف، خطة تعلم، التدريب المتدرج، سجل الإنجاز، التقييم الذاتي، والتعلم المستمر.",
+      "اكتبي هدفاً محدداً يمكن ملاحظته، مثل إنجاز نموذج متقن خلال أسبوعين. قسميه إلى مهارات صغيرة، شاهدي شرحاً موثوقاً ثم طبقي بيدك. صوري مراحل العمل ودوّني الأخطاء وطريقة إصلاحها. قارني النتيجة بمعايير واضحة مثل الدقة والسلامة والوقت والمتانة. اطلبي ملاحظات بناءة وكرري التدريب قبل تقديم الخدمة للناس.",
+      "قسمي التعلم إلى وحدات صغيرة، واحتفظي بسجل للتقدم.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Goal setting, learning plans, staged practice, progress logs, self-assessment, and lifelong learning.",
+      "Write an observable goal, such as completing a well-finished sample within two weeks. Break it into small skills, study a reliable demonstration, then practise. Document stages and record mistakes and fixes. Assess accuracy, safety, time, and durability. Seek constructive feedback and repeat practice before serving customers.",
+      "Break learning into small units and keep a progress log.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "safety",
+    "category_ar": "السلامة المهنية والحقوق والأخلاقيات",
+    "category_en": "Workplace Safety, Rights & Ethics",
+    "ar_title": "12. السلامة المهنية والحقوق والأخلاقيات",
+    "en_title": "12. Workplace Safety, Rights & Ethics",
+    "ar": [
+      "تقييم المخاطر، معدات الوقاية، ergonomics، الخصوصية، حقوق العامل، العقود، والالتزام بالتشريعات المحلية.",
+      "قبل بدء العمل حددي المخاطر: أدوات حادة، حرارة، كهرباء، مواد تنظيف، حمل متكرر، أو وضعية جلوس طويلة. أبعدي الأطفال عن الأدوات والمواد الخطرة، واحفظي المواد في عبواتها الأصلية. رتبي مكان العمل لتقليل الانحناء والإجهاد وخذي فترات راحة. اتفقي كتابةً على نطاق الخدمة والأجر والموعد والتعديلات. تحققي من قوانين العمل والضرائب والتراخيص وحماية المستهلك في بلدك؛ تختلف المتطلبات باختلاف المكان والنشاط.",
+      "راجعي المخاطر قبل العمل، واحمي بيانات العملاء، ووثقي الاتفاقات.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Risk assessment, protective equipment, ergonomics, privacy, worker rights, contracts, and local compliance.",
+      "Before starting, identify hazards such as sharp tools, heat, electricity, cleaning agents, repetitive lifting, or prolonged sitting. Keep children away from hazardous tools and store materials in original containers. Arrange the workspace to reduce strain and take breaks. Agree in writing on scope, payment, timing, and revisions. Check local employment, tax, licensing, and consumer-protection rules.",
+      "Review risks before work, protect customer data, and document agreements.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  },
+  {
+    "id": "portfolio",
+    "category_ar": "بناء معرض الأعمال والتطور المهني",
+    "category_en": "Portfolio & Professional Growth",
+    "ar_title": "13. بناء معرض الأعمال والتطور المهني",
+    "en_title": "13. Portfolio & Professional Growth",
+    "ar": [
+      "توثيق النماذج، وصف المهارات، شهادات التدريب، التوصيات، التسعير المتدرج، وخطة التطور.",
+      "اختاري أفضل نماذجك وصوريها بوضوح من زوايا مختلفة. اكتبي لكل نموذج وصفاً يبين المشكلة والحل والخامات والمهارات المستخدمة والوقت التقريبي. احصلي على موافقة العميل قبل نشر أي عمل يتضمن بياناته أو صورته. رتبي المعرض حسب نوع الخدمة، وحدّثيه عند اكتساب مهارة جديدة. ضعي هدفاً شهرياً للتعلم وتحسين الجودة وتوسيع شبكة العملاء.",
+      "التوثيق الصادق والموافقة المسبقة يحافظان على الثقة المهنية.",
+      "خطوات تطبيق مقترحة: حددي هدفاً صغيراً، جهزي الأدوات الآمنة، نفذي نموذجاً أولياً، افحصي الجودة، ثم سجلي الوقت والتكلفة والملاحظات قبل تكرار العمل.",
+      "ابدئي على نطاق صغير ولا تستثمري مبلغاً لا يمكنك تحمل خسارته. تحققي من القوانين والتراخيص المحلية عند تحويل المهارة إلى نشاط تجاري."
+    ],
+    "en": [
+      "Documenting samples, describing skills, training certificates, references, tiered pricing, and growth planning.",
+      "Select your strongest samples and photograph them clearly from multiple angles. Describe the problem, solution, materials, skills, and approximate time for each. Obtain client permission before publishing work containing their data or image. Organize by service and update as skills grow. Set monthly learning, quality, and networking goals.",
+      "Honest documentation and prior consent preserve professional trust.",
+      "Suggested practice: set a small goal, prepare safe tools, make a prototype, inspect quality, and record time, cost, and lessons before repeating the task.",
+      "Start small and do not invest money you cannot afford to lose. Check local laws and licensing before turning a skill into a business."
+    ]
+  }
+];
+const lifeStories = {
+  "sewing": [
+    "من الحياة: أول طلبية في مجال الخياطة والتفصيل",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Sewing & Tailoring Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "embroidery": [
+    "من الحياة: أول طلبية في مجال التطريز والأشغال النسيجية",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Embroidery & Textile Crafts Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "food": [
+    "من الحياة: أول طلبية في مجال إنتاج الأغذية المنزلية",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Home Food Production Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "crafts": [
+    "من الحياة: أول طلبية في مجال الحرف اليدوية وإعادة التدوير",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Handicrafts & Upcycling Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "beauty": [
+    "من الحياة: أول طلبية في مجال العناية الشخصية والتجميل",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Personal Care & Beauty Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "agri": [
+    "من الحياة: أول طلبية في مجال الزراعة المنزلية والإنتاج الصغير",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Home Gardening & Small-Scale Growing Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "design": [
+    "من الحياة: أول طلبية في مجال التصميم والرسم والإنتاج البصري",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Design & Visual Production Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "digital": [
+    "من الحياة: أول طلبية في مجال المهن الرقمية والعمل عن بُعد",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Digital Careers & Remote Work Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "commerce": [
+    "من الحياة: أول طلبية في مجال التسويق والمبيعات وإدارة المشروع",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Marketing, Sales & Project Management Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "disability": [
+    "من الحياة: أول طلبية في مجال فرص مهنية دامجة للأشخاص ذوي الإعاقة",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Inclusive Vocational Opportunities Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "education": [
+    "من الحياة: أول طلبية في مجال التعليم والتدريب وبناء المهارة",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Learning & Skills Development Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "safety": [
+    "من الحياة: أول طلبية في مجال السلامة المهنية والحقوق والأخلاقيات",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Workplace Safety, Rights & Ethics Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ],
+  "portfolio": [
+    "من الحياة: أول طلبية في مجال بناء معرض الأعمال والتطور المهني",
+    "تتعلم متدربة مهارة جديدة وتبدأ بنموذج واحد لأحد أفراد أسرتها. تتلقى ملاحظات صادقة، وتكتشف أن ترتيب الأدوات وتسجيل الوقت ومراجعة الجودة أهم من الاستعجال. بعد تحسين النموذج تعرض صوراً واضحة وتقبل طلباً صغيراً بشروط مكتوبة.",
+    "From Practice: The First Portfolio & Professional Growth Order",
+    "A learner practises one sample for a family member, welcomes honest feedback, and discovers that tool organization, time tracking, and quality checks matter more than speed. After improving the sample, she shares clear photos and accepts a small order with written terms.",
+    "ماذا نتعلم؟",
+    "التدرج والتجربة والتوثيق تبني الثقة وتقلل الأخطاء.",
+    "What can we learn?",
+    "Practice, feedback, and documentation build trust and reduce mistakes.",
+    "مساحة التأمل",
+    "ما أول نموذج آمن وبسيط يمكنك تنفيذه؟ وما الأدوات التي تحتاجينها؟",
+    "Reflection",
+    "What safe, simple first sample could you make, and what tools would you need?"
+  ]
+};
+
+let current=0, english=false, readerSize=21, speechRate=1, themeIndex=0;
+const themes = ["", "theme-andalus", "theme-royal", "theme-blue"];
+const $ = id => document.getElementById(id);
+
+function render() {
+  $("tocList").innerHTML = "";
+  $("chapters").innerHTML = "";
+  
+  const branches = $("branchGrid");
+  branches.innerHTML = "";
+  chapters.forEach((c,i)=>{
+    const card=document.createElement("a"); card.className="branch-card"; card.href="#"+c.id;
+    const strong=document.createElement("strong"); strong.textContent=english?c.category_en:c.category_ar;
+    const small=document.createElement("span"); small.textContent=english?"Open learning branch →":"افتحي هذا الفرع التعليمي ←";
+    card.append(strong,small); branches.appendChild(card);
+  });
+  chapters.forEach((c, i) => {
+    const title = english ? c.en_title : c.ar_title;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + c.id;
+    a.textContent = title;
+    a.onclick = () => { current = i; updateProgress(); };
+    li.appendChild(a);
+    $("tocList").appendChild(li);
+
+    const sec = document.createElement("section");
+    sec.className = "section";
+    sec.id = c.id;
+
+    const h = document.createElement("h2");
+    h.textContent = title;
+    sec.appendChild(h);
+
+    const action = document.createElement("div");
+    action.className = "actions";
+    const read = document.createElement("button");
+    read.className = "small";
+    read.textContent = english ? "🔊 Read section" : "🔊 قراءة القسم";
+    read.onclick = () => readSection(i);
+    
+    const cap = document.createElement("button");
+    cap.className = "small";
+    cap.textContent = english ? "📸 Capture section" : "📸 التقاط القسم";
+    cap.onclick = () => captureElement(sec, title);
+
+    action.append(read, cap);
+    sec.appendChild(action);
+
+    const content = document.createElement("div");
+    content.className = "section-content";
+    (english ? c.en : c.ar).forEach(t => {
+      const p = document.createElement("p");
+      p.textContent = t;
+      content.appendChild(p);
+    });
+    sec.appendChild(content);
+
+    const story = lifeStories[c.id];
+    if (story) {
+      const panel = document.createElement("div");
+      panel.className = "life-panel";
+      
+      const heading = document.createElement("h3");
+      heading.textContent = english ? "From Real Life | A Story for Reflection and Learning" : "من الحياة | قصة للتأمل والتعلم";
+      panel.appendChild(heading);
+
+      const storyTitle = document.createElement("h4");
+      storyTitle.textContent = english ? story[2] : story[0];
+      panel.appendChild(storyTitle);
+
+      const storyText = document.createElement("p");
+      storyText.textContent = english ? story[3] : story[1];
+      panel.appendChild(storyText);
+
+      const learn = document.createElement("p");
+      learn.className = "life-label";
+      learn.textContent = english ? story[6] : story[4];
+      panel.appendChild(learn);
+
+      const lesson = document.createElement("p");
+      lesson.textContent = english ? story[7] : story[5];
+      panel.appendChild(lesson);
+
+      const prompt = document.createElement("p");
+      prompt.className = "life-label";
+      prompt.textContent = english ? story[10] : story[8];
+      panel.appendChild(prompt);
+
+      const question = document.createElement("p");
+      question.textContent = english ? story[11] : story[9];
+      panel.appendChild(question);
+
+      const area = document.createElement("textarea");
+      area.placeholder = english ? "Write your reflection here..." : "اكتب تأملك هنا...";
+      area.setAttribute("aria-label", question.textContent);
+
+      const saveKey = "book-reflection-" + c.id;
+      area.value = localStorage.getItem(saveKey) || "";
+      area.addEventListener("input", () => {
+        localStorage.setItem(saveKey, area.value);
+        note.textContent = english ? "Saved on this device" : "حُفظت إجابتك على هذا الجهاز";
+      });
+      panel.appendChild(area);
+
+      const note = document.createElement("div");
+      note.className = "save-note";
+      note.textContent = english ? "Your writing is saved in this browser on this device." : "تُحفظ كتابتك في هذا المتصفح على هذا الجهاز.";
+      panel.appendChild(note);
+
+      sec.appendChild(panel);
+    }
+    $("chapters").appendChild(sec);
+  });
+
+  $("tocTitle").textContent = english ? "Library Index" : "فهرس المكتبة";
+  $("libraryIntro").querySelector("h2").textContent = english ? "Library Branches" : "بوابة المكتبة المتفرعة";
+  $("libraryIntro").querySelector("p").textContent = english ? "Choose a field to open its learning unit. Each unit includes practical guidance, steps, quality points, and reflection." : "اختاري المجال لفتح وحداته التعليمية. تضم كل وحدة شرحاً عملياً وخطوات تنفيذ ونقاط جودة وتأملاً تطبيقياً.";
+  $("chapterSearch").placeholder = english ? "Search skills, pricing, accessibility..." : "مثال: الخياطة، التسعير، قارئ الشاشة...";
+  $("mainTitle").textContent = english ? "Global Interactive Vocational Encyclopedia" : "الموسوعة المهنية العالمية التفاعلية";
+  $("subtitle").textContent = english ? "A flexible philosophical and reflective framework for publishing and digital reading" : "إطار فلسفي وتأملي مرن للنشر والقراءة الرقمية التفاعلية";
+  $("langBtn").textContent = english ? "العربية" : "🌐 English";
+  $("bannerText").textContent = english ? "Interactive Book Template | Vision and Authorship | Prepared by Rabab Mahmoud Al-Hayek | Lifex-AI Global Health Network" : "الموسوعة المهنية العالمية التفاعلية | الكاتبة والمرشدة: رباب محمود الحايك | الإشراف: الأستاذ غازي سليم بكفلاوي | Lifex-AI Global Health Network";
+  $("footerText").innerHTML = english ? "Prepared within Lifex-AI Global Health Network identity<br>Authorship and Vision: Ghazi Salim Bakfalawi · Editorial Preparation: Rabab Mahmoud Al-Hayek" : "تم إعداد هذه النسخة ضمن هوية Lifex-AI Global Health Network<br>الكاتبة والمرشدة: رباب محمود الحايك · الإشراف: الأستاذ غازي سليم بكفلاوي";
+  
+  document.documentElement.lang = english ? "en" : "ar";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+  document.body.classList.toggle("english", english);
+  updateProgress();
+}
+
+function toggleLanguage() { english = !english; stopSpeech(); render(); }
+function toggleDark() { document.body.classList.toggle("dark"); }
+function cycleTheme() {
+  document.body.classList.remove(...themes.filter(Boolean));
+  themeIndex = (themeIndex + 1) % themes.length;
+  if (themes[themeIndex]) document.body.classList.add(themes[themeIndex]);
+}
+function fontSize(d) {
+  readerSize = Math.max(16, Math.min(30, readerSize + d));
+  document.documentElement.style.setProperty("--reader", readerSize + "px");
+}
+function toggleLayout() {
+  document.body.classList.toggle("horizontal");
+  $("layoutBtn").textContent = document.body.classList.contains("horizontal") ? "↕️ عرض عمودي" : "↔️ عرض أفقي";
+}
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progressFill").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+}
+window.addEventListener("scroll", updateProgress);
+
+function voicesLoad() {
+  if (!("speechSynthesis" in window)) return;
+  const s = $("voice"), old = s.value;
+  s.innerHTML = '<option value="">تلقائي</option>';
+  speechSynthesis.getVoices().forEach((v, i) => {
+    let o = document.createElement("option");
+    o.value = i;
+    o.textContent = v.name + " (" + v.lang + ")";
+    s.appendChild(o);
+  });
+  s.value = old;
+}
+if ("speechSynthesis" in window) {
+  voicesLoad();
+  speechSynthesis.onvoiceschanged = voicesLoad;
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("القراءة الصوتية غير مدعومة في هذا المتصفح");
+    return;
+  }
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = english ? "en-GB" : "ar-SA";
+  u.rate = speechRate;
+  let vs = speechSynthesis.getVoices(), v = $("voice").value;
+  if (v !== "" && vs[+v]) u.voice = vs[+v];
+  else {
+    let match = vs.find(x => english ? /^en/i.test(x.lang) : /^ar/i.test(x.lang));
+    if (match) u.voice = match;
+  }
+  speechSynthesis.speak(u);
+}
+
+function readSection(i) {
+  current = i;
+  speakText((english ? chapters[i].en_title : chapters[i].ar_title) + ". " + (english ? chapters[i].en : chapters[i].ar).join(". "));
+}
+
+function readCurrent() {
+  const visible = chapters.findIndex(c => {
+    let r = $(c.id).getBoundingClientRect();
+    return r.top < innerHeight * .55 && r.bottom > innerHeight * .25;
+  });
+  readSection(visible < 0 ? current : visible);
+}
+
+function readAll() {
+  speakText(chapters.map(c => (english ? c.en_title : c.ar_title) + ". " + (english ? c.en : c.ar).join(". ")).join(". "));
+}
+
+function pauseSpeech() {
+  if ("speechSynthesis" in window && speechSynthesis.speaking) speechSynthesis.pause();
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+async function captureElement(el, title) {
+  try {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(".actions").forEach(x => x.remove());
+    const style = getComputedStyle(el);
+    const w = Math.max(850, el.scrollWidth), h = el.scrollHeight + 50;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w+50}" height="${h}"><foreignObject x="10" y="10" width="${w+30}" height="${h-10}"><div xmlns="http://www.w3.org/199/xhtml" style="padding:24px;background:${style.backgroundColor};color:${style.color};font-family:Arial,sans-serif;line-height:2;direction:${english?"ltr":"rtl"}">${new XMLSerializer().serializeToString(clone)}</div></foreignObject></svg>`;
+    const blob = new Blob([svg], {type: "image/svg+xml;charset=utf-8"}), url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => {
+      let c = document.createElement("canvas");
+      c.width = w + 50; c.height = h;
+      let x = c.getContext("2d");
+      x.fillStyle = style.backgroundColor;
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      let a = document.createElement("a");
+      a.download = "کتاب-" + (title || "قسم") + ".png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); alert("تعذر التقاط الصورة."); };
+    img.src = url;
+  } catch(e) { alert("تعذر التقاط القسم."); }
+}
+
+function captureVisible() {
+  const el = chapters.map(c => $(c.id)).find(s => {
+    let r = s.getBoundingClientRect();
+    return r.top < innerHeight * .6 && r.bottom > innerHeight * .3;
+  });
+  captureElement(el || $("book"), "الصفحة");
+}
+
+function copyLink() {
+  if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => alert("تم نسخ الرابط"));
+  else alert("يمكنك نسخ الرابط من شريط العنوان");
+}
+
+render();
+$("chapterSearch").addEventListener("input", e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll(".section").forEach((sec,i)=>{
+   const c=chapters[i]; const hay=[c.ar_title,c.en_title,...c.ar,...c.en].join(" ").toLowerCase();
+   sec.style.display=(!q||hay.includes(q))?"block":"none";
+ });
+ document.querySelectorAll(".branch-card").forEach((card,i)=>{
+   const c=chapters[i]; const hay=(c.category_ar+" "+c.category_en).toLowerCase();
+   card.style.display=(!q||hay.includes(q))?"block":"none";
+ });
+});
+</script>
+</body>
+</html>

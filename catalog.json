@@ -38,7 +38,10 @@
         "en": "child-rights.html"
       },
       "format": "HTML",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "status": "available",
       "cover": "⚖️",
       "accent": "human",
@@ -70,7 +73,9 @@
         "ar": "يافعون.html"
       },
       "format": "HTML",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "status": "available",
       "cover": "✦",
       "accent": "youth",
@@ -105,11 +110,61 @@
         "en": "app-development-guide.html"
       },
       "format": "HTML",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "status": "available",
       "cover": "⌘",
       "accent": "technology",
       "order": 3
+    },
+    {
+      "id": "professional-encyclopedia",
+      "title": {
+        "ar": "الموسوعة المهنية العالمية التفاعلية",
+        "en": "Interactive Global Professional Encyclopedia"
+      },
+      "author": {
+        "ar": "رباب محمود الحايك",
+        "en": "Rabab Mahmoud Elhaik"
+      },
+      "supervisor": {
+        "ar": "الأستاذ غازي سليم بكفلاوي",
+        "en": "Professor Ghazi Salim Bakfalawi"
+      },
+      "category": "education",
+      "tags": [
+        "المهن",
+        "التعلم المهني",
+        "الحرف اليدوية",
+        "المهن الرقمية",
+        "التسويق",
+        "المشاريع",
+        "الإعاقة",
+        "professional learning",
+        "crafts",
+        "digital careers",
+        "marketing",
+        "inclusive opportunities"
+      ],
+      "description": {
+        "ar": "موسوعة تفاعلية ثنائية اللغة للتعلم المهني تشمل الخياطة والتفصيل، التطريز، الأغذية المنزلية، الحرف اليدوية، العناية الشخصية، الزراعة المنزلية، التصميم، المهن الرقمية، التسويق وإدارة المشاريع وفرصاً دامجة للأشخاص ذوي الإعاقة.",
+        "en": "A bilingual interactive encyclopedia for vocational learning, covering tailoring, embroidery, home food production, crafts, personal care, home gardening, design, digital careers, marketing, project management and inclusive opportunities for people with disabilities."
+      },
+      "routes": {
+        "ar": "الموسوعة-المهنية-التفاعلية.html",
+        "en": "الموسوعة-المهنية-التفاعلية.html"
+      },
+      "format": "HTML",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "status": "available",
+      "cover": "🧵",
+      "accent": "education",
+      "order": 4
     }
   ]
 }
