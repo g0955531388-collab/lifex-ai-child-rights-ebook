@@ -165,6 +165,54 @@
       "cover": "🧵",
       "accent": "education",
       "order": 4
+    },
+    {
+      "id": "lifex-ai-system",
+      "title": {
+        "ar": "منظومة Lifex-AI — الموسوعة الصحية العالمية",
+        "en": "Lifex-AI System — The Global Health Encyclopedia"
+      },
+      "author": {
+        "ar": "الأستاذ غازي سليم بكفلاوي",
+        "en": "Ghazi Salim Bakfalawi"
+      },
+      "supervisor": {
+        "ar": "رباب محمود الحايك",
+        "en": "Rabab Mahmoud Elhaik"
+      },
+      "category": "health",
+      "tags": [
+        "الصحة",
+        "الموسوعات",
+        "الأدوية",
+        "الأمراض",
+        "الأعشاب",
+        "الإسعافات الأولية",
+        "الأطفال",
+        "الإتاحة",
+        "global health",
+        "encyclopedia",
+        "medicine",
+        "first aid",
+        "accessibility"
+      ],
+      "description": {
+        "ar": "منظومة صحية تعليمية تفاعلية ثنائية اللغة تضم مكتبة موسوعات وكتباً وأدلة عن الصحة والأدوية والأمراض والأعشاب والإسعافات الأولية والأطفال، مع بحث شامل وقراءة صوتية وأدوات إتاحة.",
+        "en": "A bilingual interactive educational health system with encyclopedias and guides on health, medicines, diseases, herbs, first aid and children, plus unified search, text-to-speech and accessibility tools."
+      },
+      "routes": {
+        "ar": "lifex-ai-system/index.html",
+        "en": "lifex-ai-system/index.html"
+      },
+      "format": "HTML + JSON",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "status": "available",
+      "cover": "🩺",
+      "accent": "health",
+      "order": 5
     }
   ]
 }

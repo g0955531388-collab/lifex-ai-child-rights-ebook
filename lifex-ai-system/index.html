@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الموسوعة الصحية العالمية | Lifex-AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap');
+:root{--paper:#f4e8c1;--card:#e8d8a7;--ink:#2b1d0c;--border:#8c6d3f;--accent:#6b4423;--shadow:rgba(43,29,12,.2);--reader:21px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:0 0 40px;background:var(--paper);color:var(--ink);font-family:'Amiri',serif;line-height:2.05;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 0);background-size:24px 24px}
+body.theme-andalus{--paper:#e6dfcc;--card:#d4caa8;--ink:#1a291e;--border:#3b5e43;--accent:#23402a}
+body.theme-royal{--paper:#ebd9e1;--card:#d9bcc9;--ink:#2c121e;--border:#703350;--accent:#4a1e34}
+body.theme-blue{--paper:#e8eef3;--card:#d6e1eb;--ink:#1c2c3b;--border:#49677f;--accent:#234c6c}
+body.dark{--paper:#1c1813;--card:#28221a;--ink:#e6d3a7;--border:#6e5430;--accent:#c99a5b;--shadow:rgba(0,0,0,.6)}
+.banner{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;overflow:hidden;white-space:nowrap;background:#0d140e;color:#00ff66;border-bottom:3px solid #00ff66;padding:9px 0}
+.banner span{display:inline-block;font:700 20px 'Reem Kufi',sans-serif;animation:none}
+@keyframes mq{to{transform:translateX(100%)}}
+
+.toolbar,.book{max-width:1050px;margin:18px auto;padding:16px;background:var(--card);border:2px solid var(--border);border-radius:12px;box-shadow:0 5px 18px var(--shadow)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+button,select{font:700 14px 'Reem Kufi',sans-serif;border:2px solid var(--border);border-radius:8px;padding:9px 13px;background:var(--paper);color:var(--ink);cursor:pointer;min-height:42px}
+button:hover{background:var(--border);color:var(--paper)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.book{position:relative;padding:clamp(18px,4vw,42px);border:10px double var(--border);border-radius:7px}
+.cover{text-align:center;padding:22px 10px 30px;border-bottom:2px dashed var(--border);margin-bottom:24px}
+.cover h1{font:700 clamp(28px,5vw,46px)/1.5 'Reem Kufi',sans-serif;color:var(--accent);margin:0 0 12px}
+.cover p{font-size:19px;margin:4px}.cover .ser{font:700 15px 'Reem Kufi',sans-serif;color:var(--accent)}
+.notice{border:1px solid var(--border);background:var(--paper);padding:15px 18px;border-radius:8px;margin:18px 0;font-size:17px}
+.toc{background:var(--paper);border:2px solid var(--border);padding:22px;border-radius:8px;margin:22px 0}
+.toc h2,.section h2{font:700 25px 'Reem Kufi',sans-serif;color:var(--accent);margin:0 0 12px}
+.toc ol{padding-right:25px;margin:0;columns:2;column-gap:35px}.toc li{break-inside:avoid;margin:5px 0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--border)}
+.progress{height:6px;max-width:1050px;margin:10px auto}.progress div{height:100%;width:0;background:var(--accent)}
+.section{background:var(--paper);border:2px solid var(--border);padding:clamp(17px,3vw,28px);margin:24px 0;border-radius:7px;scroll-margin-top:90px}
+.section h2{border-bottom:2px solid var(--border);padding-bottom:10px}
+.section p,.section li{font-size:var(--reader);text-align:justify;margin:12px 0}
+.section ul{padding-inline-start:25px}
+.fig{margin:16px 0;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-align:center}
+.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:15px}
+.warn{border:3px solid #b3261e;background:var(--paper);border-radius:10px;padding:6px 18px;margin:16px 0}.warn b{color:#b3261e}
+body.dark .warn b{color:#ff8a80}
+.actions{display:flex;flex-wrap:wrap;gap:7px}.small{font-size:12px;padding:5px 9px}
+.end{text-align:center;border-top:2px dashed var(--border);margin-top:28px;padding-top:20px;font-size:17px}
+body.horizontal .section p{column-count:2;column-gap:32px;column-rule:1px solid var(--border)}
+body.english{direction:ltr}body.english .section p,body.english .section li{text-align:left}body.english .toc ol{padding:0 0 0 25px}
+.life{margin:22px 0;padding:20px;border:2px dashed var(--accent);border-radius:12px;background:var(--card)}
+.life h3{font:700 22px 'Reem Kufi',sans-serif;color:var(--accent);margin:4px 0 12px}
+.life textarea{width:100%;min-height:105px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font:18px 'Amiri',serif;line-height:1.8}
+.note{font-size:13px;opacity:.85}
+.mask{filter:blur(7px);user-select:none}@media print{#contactsroot{display:none!important}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}a.bk{display:block;background:var(--card);border:2px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--ink);text-decoration:none;line-height:1.7}a.bk:hover,a.bk:focus-visible{outline:3px solid var(--accent)}a.bk .n{font:700 14px "Reem Kufi",sans-serif;color:var(--accent)}a.bk .t{font:700 21px/1.6 "Reem Kufi",sans-serif}a.bk .e{font-size:16px;opacity:.9}
+.sbar{display:flex;gap:8px;max-width:1050px;margin:12px auto;padding:0 12px}.sbar input{flex:1;min-width:0;font:700 20px "Amiri",serif;padding:12px 14px;border:3px solid var(--border);border-radius:12px;background:var(--paper);color:var(--ink);min-height:52px}.sbar button{flex:0 0 60px;min-height:52px;font-size:22px;padding:0}.lx.logo{display:block;margin:0 auto 8px;width:130px;height:130px;border-radius:50%;box-shadow:0 3px 12px var(--shadow)}.tlogo{width:44px;height:44px;border-radius:50%;margin-inline-end:4px}.fab{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:40;width:64px;height:64px;border-radius:50%;font-size:28px;background:var(--accent);color:var(--paper);border:3px solid var(--paper);box-shadow:0 4px 14px rgba(0,0,0,.4)}.skip{position:absolute;inset-inline-start:-9999px}.skip:focus{inset-inline-start:8px;top:8px;z-index:50;background:var(--paper);padding:8px;border:2px solid var(--accent)}@media print{.fab,.sbar,.skip{display:none!important}}
+.drug{border:2px solid var(--border);border-radius:10px;background:var(--card);padding:6px 18px;margin:14px 0}.drug h3{font:700 22px 'Reem Kufi',sans-serif;color:var(--accent);margin:8px 0 0}.drug .br{direction:ltr;text-align:left;font:600 15px sans-serif}.drug .sp{font-weight:700;color:var(--accent);font-size:calc(var(--reader) - 4px)}.drug p{margin:6px 0!important;font-size:calc(var(--reader) - 2px)!important}.drug a,#xr a{color:var(--accent)}
+.out{font-size:calc(var(--reader) - 3px)}
+.tw{overflow-x:auto;margin:14px 0}.tb{border-collapse:collapse;width:100%;font-size:17px}.tb th,.tb td{border:1px solid var(--border);padding:6px 10px;text-align:start}.tb th{background:var(--card)}
+@media(max-width:700px){.toolbar,.book{margin:10px}.book{padding:16px;border-width:6px}.toc ol{columns:1}body.horizontal .section p{column-count:1}button{flex:1}}
+@media print{.banner,.toolbar,.progress,.actions{display:none!important}body{background:#fff}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="banner"><span id="bt"></span></div>
+<a class="skip" href="#ch">تخطَّ إلى المحتوى / Skip to content</a>
+<div class="sbar"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="🔎 ابحث… / Search…" aria-label="بحث في المكتبة والموسوعات / Search the library and encyclopedias"><button id="sbtn" type="button" aria-label="بحث / Search">🔎</button></div>
+<div id="tts" class="notice" role="status" aria-live="polite" style="display:none"></div>
+<div class="toolbar">
+<img class="lx tlogo" alt="شعار LIFEX-AI">
+<button onclick="location.hash='home'">🏛️ المكتبة / Library</button>
+<button onclick="location.hash='contacts'">📒 دليلي / My Directory</button>
+<button onclick="tl()" id="lb">🌐 English</button>
+<button onclick="document.body.classList.toggle('dark')">🌙 ليل / نهار</button>
+<button onclick="ct()">🎨 تغيير الثيم</button>
+<button onclick="fs(-1)">A− تصغير</button><button onclick="fs(1)">A+ تكبير</button>
+<button onclick="lay()" id="yb">↔️ عرض أفقي</button>
+<button onclick="readHere()">🔊 اقرأ هنا / Read</button><button onclick="readBook()">📚 اقرأ الكتاب / Read all</button><button onclick="ttsPauseToggle()">⏯ مؤقت / Pause</button><button onclick="ttsStop()">⏹ إيقاف / Stop</button><label>السرعة / Speed <select id="trate" aria-label="speed"><option value="0.7">0.7</option><option value="0.85">0.85</option><option value="1" selected>1.0</option><option value="1.2">1.2</option><option value="1.5">1.5</option></select></label><button onclick="MQ.run=!MQ.run">🎞️ الشريط / Ticker</button>
+<button onclick="window.print()">🖨️ طباعة / PDF</button>
+</div>
+<div class="progress"><div id="pf"></div></div>
+<div id="xr" class="notice" style="display:none;max-width:1050px;margin:10px auto"></div>
+<button id="fab" class="fab" aria-label="اقرأ بصوت عالٍ / Read aloud" onclick="fabClick()">🔊</button>
+<main class="book" id="main">
+<header class="cover">
+<img class="lx logo" alt="شعار LIFEX-AI Logo"><div class="ser" id="ser"></div><h1 id="mt"></h1><p id="st"></p>
+<p id="c1"></p><p id="c2"></p><p id="c3"></p><p><b>Alrohacadimy999</b></p>
+</header>
+<div class="notice" id="nt"></div>
+<nav class="toc"><h2 id="tt"></h2><ol id="tl"></ol></nav>
+<div id="ch"></div>
+<footer class="end" id="ft"></footer>
+</main>
+<script src="data/bundle.js"></script>
+<script>
+/* ===== LIFEX accessibility core: JS ticker (ignores reduced-motion) + robust chunked speech ===== */
+const MQ={run:true,speed:1,on:false};
+function startMarquee(){if(MQ.on)return;const b=document.querySelector(".banner"),s=document.getElementById("bt");if(!b||!s)return;MQ.on=true;b.setAttribute("aria-hidden","true");b.style.overflow="hidden";b.style.whiteSpace="nowrap";s.style.cssText="display:inline-block;white-space:nowrap;will-change:transform;padding:0;animation:none";let x=b.clientWidth,last=0;
+ function f(ts){if(MQ.run&&!document.hidden){const dt=last?Math.min(ts-last,60):16;x-=dt*0.06*MQ.speed;const w=s.offsetWidth;if(x<-w)x=b.clientWidth;s.style.transform="translate3d("+x+"px,0,0)"}last=ts;requestAnimationFrame(f)}requestAnimationFrame(f);b.addEventListener("click",()=>{MQ.run=!MQ.run})}
+const TTS={q:[],i:0,on:false,paused:false,rate:1,gen:0,started:false,warned:false};
+function ttsOK(){return typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined"}
+function ttsStatus(m,bad){const s=document.getElementById("tts");if(!s)return;s.textContent=m||"";s.style.display=m?"":"none";s.style.borderColor=bad?"#b3261e":""}
+function ttsVoice(lang){let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}const n=v=>(v.lang||"").toLowerCase().replace("_","-");return vs.find(v=>n(v)==lang.toLowerCase())||vs.find(v=>n(v).startsWith(lang.slice(0,2).toLowerCase()))||null}
+function ttsChunks(t){t=String(t).replace(/\s+/g," ").trim();const parts=t.match(/[^.!?؟۔:؛\n]+[.!?؟۔:؛\n]*/g)||[t],out=[];let cur="";parts.forEach(p=>{p=p.trim();if(!p)return;if(cur&&(cur+" "+p).length>170){out.push(cur);cur=p}else cur=cur?cur+" "+p:p});if(cur)out.push(cur);const r=[];out.forEach(c=>{if(c.length<=230){r.push(c);return}let s="";c.split(" ").forEach(w=>{if(s&&(s+" "+w).length>200){r.push(s);s=w}else s=s?s+" "+w:w});if(s)r.push(s)});return r}
+function ttsStop(silent){TTS.on=false;TTS.paused=false;TTS.gen++;try{speechSynthesis.cancel()}catch(e){}if(!silent)ttsStatus(en?"Stopped":"تم الإيقاف")}
+function ttsPauseToggle(){if(!ttsOK())return;if(!TTS.on)return;if(TTS.paused){speechSynthesis.resume();TTS.paused=false;ttsStatus(en?"Resumed":"استئناف")}else{speechSynthesis.pause();TTS.paused=true;ttsStatus(en?"Paused":"إيقاف مؤقت")}}
+function say(text){if(!ttsOK()){ttsStatus(en?"Speech is not supported here. Open the page in Chrome or Safari, or turn on your screen reader (TalkBack / VoiceOver): the page is fully readable by it.":"القراءة الصوتية غير مدعومة هنا. افتح الصفحة في متصفح Chrome أو Safari، أو شغّل قارئ الشاشة (TalkBack أو VoiceOver) فالصفحة مهيأة له بالكامل.",true);return false}
+ ttsStop(true);TTS.q=ttsChunks(text);TTS.i=0;TTS.on=true;TTS.paused=false;TTS.started=false;const g=++TTS.gen;
+ const go=()=>ttsNext(g);if(!(speechSynthesis.getVoices()||[]).length){let done=false;const fire=()=>{if(!done){done=true;go()}};try{speechSynthesis.onvoiceschanged=fire}catch(e){}setTimeout(fire,600)}else go();
+ setTimeout(()=>{if(g===TTS.gen&&TTS.on&&!TTS.started)ttsStatus(en?"The voice did not start. Check the device volume and the text-to-speech engine in system settings (install an Arabic voice), or use your screen reader.":"لم يبدأ الصوت. تحقق من مستوى الصوت ومن محرك تحويل النص إلى كلام في إعدادات الجهاز (ثبّت صوتاً عربياً)، أو استعمل قارئ الشاشة.",true)},4500);return true}
+function ttsNext(g){if(g!==TTS.gen||!TTS.on)return;if(TTS.i>=TTS.q.length){TTS.on=false;ttsStatus(en?"Reading finished":"انتهت القراءة");return}
+ const u=new SpeechSynthesisUtterance(TTS.q[TTS.i]),lang=en?"en-US":"ar-SA",v=ttsVoice(lang);u.lang=lang;if(v){u.voice=v;u.lang=v.lang}else if(!TTS.warned&&!en){TTS.warned=true;ttsStatus("لا يوجد صوت عربي مثبّت؛ سأحاول القراءة بالصوت الافتراضي. ثبّت صوتاً عربياً من إعدادات النطق في الجهاز.",true)}
+ u.rate=TTS.rate;u.onstart=()=>{TTS.started=true;if(TTS.i==0||TTS.i%6==0)ttsStatus((en?"Reading… part ":"جارٍ القراءة… الجزء ")+(TTS.i+1)+" / "+TTS.q.length)};u.onend=()=>{if(g!==TTS.gen)return;TTS.i++;ttsNext(g)};u.onerror=e=>{if(g!==TTS.gen)return;if(e&&(e.error=="canceled"||e.error=="interrupted"))return;ttsStatus((en?"Speech error: ":"خطأ في القراءة: ")+(e&&e.error||""),true);TTS.i++;ttsNext(g)};
+ try{speechSynthesis.speak(u)}catch(x){ttsStatus(en?"Speech failed":"تعذّرت القراءة",true)}}
+let LASTR=[],B={ch:[],cap:{}},LIB=null,BOOKS={},IDX=[],view="home",curBook=null,searching=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+async function loadAll(){if(window.__DATA){LIB=window.__DATA.library;BOOKS=window.__DATA.books;return}
+ LIB=await jget("data/library.json");await Promise.all(LIB.books.map(async b=>{BOOKS[b.id]=await jget("data/"+b.file)}))}
+function buildIdx(){IDX=[];LIB.books.forEach(m=>{const b=BOOKS[m.id];b.ch.forEach(c=>{const base=m.title.join(" ")+" "+c.t.join(" "),tx=(c.ar||[]).concat(c.en||[]).join(" ");
+ IDX.push({b:m,c,n:c.t,s:(base+" "+tx).toLowerCase(),nm:c.t.join(" ").toLowerCase()});
+ (c.drugs||[]).forEach(d=>{const t=[2,3,4,5].map(i=>d[i].join(" ")).join(" ")+" "+(Array.isArray(d[1])?d[1].join(" "):d[1]);IDX.push({b:m,c,n:d[0],e:d,s:(d[0].join(" ")+" "+base+" "+t).toLowerCase(),nm:d[0].join(" ").toLowerCase()})})})})}
+function search(v){const ts=v.toLowerCase().split(/\s+/).filter(Boolean),r=[];IDX.forEach(i=>{if(ts.every(t=>i.s.includes(t))){r.push([ts.every(t=>i.nm.includes(t))?(i.e?4:3):1,i])}});r.sort((a,b)=>b[0]-a[0]);return r}
+const snip=i=>(i.e?x(i.e[2]):((en?i.c.en:i.c.ar)||[])[0]||"").slice(0,230);
+function setTop(ser,mt,st,nt,tt,foot){$("ser").textContent=ser;$("mt").textContent=mt;$("st").textContent=st;$("nt").innerHTML=nt;$("tt").textContent=tt;[0,1,2].forEach(i=>$("c"+(i+1)).textContent=x(LIB.cr[i]));$("bt").textContent=mt+" | "+foot;$("ft").textContent=foot;$("lb").textContent=en?"العربية":"🌐 English";const _l=en?"en":"ar",_d=en?"ltr":"rtl";if(document.documentElement.lang!=_l)document.documentElement.lang=_l;if(document.documentElement.dir!=_d)document.documentElement.dir=_d;document.body.classList.toggle("english",en);document.title=mt+" | Lifex-AI"}
+function renderHome(){view="home";setTop(en?"Lifex-AI Health Series":"سلسلة Lifex-AI الصحية",x(LIB.title),x(LIB.sub),x(LIB.note),en?"Categories":"الأقسام",x(LIB.foot));
+ let nb=LIB.books.length,nc=0,ne=0;LIB.books.forEach(b=>{nc+=b.chapters;ne+=b.entries});
+ $("tl").innerHTML=LIB.cats.map(c=>`<li><a href="#home" onclick="document.getElementById('cat_${c.id}').scrollIntoView();return false">${esc(x(c.name))}</a></li>`).join("");
+ $("ch").innerHTML=`<div class="notice">${en?`<b>${nb}</b> books and encyclopedias · <b>${nc}</b> chapters · <b>${ne}</b> disease and drug entries. Search all of them from the box above.`:`<b>${nb}</b> كتاباً وموسوعة · <b>${nc}</b> فصلاً · <b>${ne}</b> مدخلاً من الأمراض والأدوية. ابحث في كلها من الخانة أعلاه.`}</div>`+LIB.cats.map(c=>`<section class="section" id="cat_${c.id}"><h2>${esc(x(c.name))}</h2><div class="grid">${LIB.books.filter(b=>b.cat==c.id).map(b=>`<a class="bk" href="#${b.id}"><div class="n">${b.icon} ${b.chapters} ${en?"chapters":"فصلاً"}${b.entries?" · "+b.entries+(en?" entries":" مدخلاً"):""}</div><div class="t">${esc(x(b.title))}</div><div class="e">${esc(x(b.sub))}</div></a>`).join("")}</div></section>`).join("")+`<section class="section"><h2>🔒 ${en?"Private":"خاص"}</h2><div class="grid"><a class="bk" href="#contacts"><div class="n">📒 ${en?"Local only":"محلي فقط"}</div><div class="t">${en?"My Private Phone Directory":"دليل الهاتف الشخصي الخاص"}</div><div class="e">${en?"Phones, emails, addresses; hide, lock, export only when you choose.":"هواتف وبريد وعناوين، مع إخفاء وقفل وتصدير بقرارك فقط."}</div></a></div></section>`;prog()}
+function renderSearch(v){setTop(en?"Search":"بحث",(en?"Search: ":"بحث: ")+v,x(LIB.sub),x(LIB.note),"",x(LIB.foot));const r=search(v);LASTR=r;
+ $("tl").innerHTML="";$("ch").innerHTML=`<section class="section"><h2>🔎 ${esc(v)} — ${r.length} ${en?"results":"نتيجة"}</h2>`+r.slice(0,80).map(([s,i])=>`<article class="drug"><h3>${esc(x(i.n))}</h3><div class="sp">${i.b.icon} ${esc(x(i.b.title))} › ${esc(x(i.c.t))}</div><p>${esc(snip(i))}</p><a href="#${i.b.id}-${i.c.id}">${en?"Open":"افتح"} →</a></article>`).join("")+(r.length>80?`<p class="note">${en?"Showing the first 80. Refine your search.":"عُرضت أول 80 نتيجة. حدّد البحث أكثر."}</p>`:"")+`</section>`;prog()}
+function parse(){const h=(location.hash||"#home").slice(1),i=h.indexOf("-");return i<0?[h,""]:[h.slice(0,i),h.slice(i+1)]}
+function go(){const[b,c]=parse();$("q").value="";searching=false;if(b=="contacts"){curBook=null;renderContacts();window.scrollTo(0,0);return}if(b=="home"||!BOOKS[b]){curBook=null;renderHome();window.scrollTo(0,0);return}
+ if(curBook!=b||view!="book"){curBook=b;B=BOOKS[b];B.id=b;view="book";renderBook()}
+ const el=c&&document.getElementById("x"+c);if(el){el.scrollIntoView();const h=el.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}else window.scrollTo(0,0)}
+function refresh(){if(searching)renderSearch($("q").value.trim());else if(view=="book")renderBook();else if(view=="contacts")renderContacts();else renderHome()}
+function flt(){const v=$("q").value.trim();if(v.length<2){searching=false;refresh();return}searching=true;renderSearch(v)}
+async function boot(){try{en=localStorage.getItem("lang")=="en"}catch(e){}
+ try{await loadAll()}catch(e){$("ch").innerHTML='<div class="notice">⚠ '+"افتح الملف عبر خادم ويب، أو ضع data/bundle.js بجانبه. · Open through a web server, or keep data/bundle.js beside it."+'</div>';return}
+ buildIdx();wireUI();addEventListener("hashchange",go);go()}
+function wireUI(){document.querySelectorAll("img.lx").forEach(i=>{i.src=LIB.logo});try{const l=document.createElement("link");l.rel="icon";l.href=LIB.logo;document.head.appendChild(l)}catch(e){}
+ const qi=$("q");let st;const run=()=>{clearTimeout(st);flt()};qi.addEventListener("input",()=>{clearTimeout(st);st=setTimeout(flt,250)});qi.addEventListener("keyup",e=>{if(e.key=="Enter")run()});qi.addEventListener("compositionend",()=>{clearTimeout(st);st=setTimeout(flt,60)});qi.addEventListener("change",run);qi.addEventListener("search",run);$("sbtn").addEventListener("click",run);
+ const tr=$("trate");if(tr)tr.addEventListener("change",()=>{TTS.rate=+tr.value});startMarquee();
+ if(ttsOK()){try{speechSynthesis.getVoices()}catch(e){}}}
+/* ===== CURSOR TODO (central smart engine) =====
+   See CURSOR_INTEGRATION.md. Implement a central engine module that: (1) indexes every data/books/*.json entity
+   (disease, drug, herb, hazard, measurement, guide chapter), (2) offers search(q,filters), compare(a,b) and intersect(entities),
+   (3) reads the LOCAL-ONLY health profile (conditions, medicines, allergies, measurements) to flag interactions and contraindications,
+   (4) links contacts (emergency, doctor, pharmacy) to the profile, and (5) never sends any profile or contact data off the device
+   unless the user explicitly shares it. Keep contacts OUT of the public index. */
+function signsFig(g,e){const col=3,cw=200,ch=150;const P={
+ stop:()=>{let pts=[];for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;pts.push((42*Math.cos(a)).toFixed(1)+","+(42*Math.sin(a)).toFixed(1))}return `<polygon points="${pts.join(" ")}" fill="#c62828" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="sans-serif">STOP</text>`},
+ yield:()=>`<polygon points="-44,-34 44,-34 0,40" fill="#fff" stroke="#c62828" stroke-width="9" stroke-linejoin="round"/>`,
+ speed:()=>`<circle r="40" fill="#fff" stroke="#c62828" stroke-width="9"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="#111" font-family="sans-serif">50</text>`,
+ noentry:()=>`<circle r="40" fill="#c62828"/><rect x="-26" y="-7" width="52" height="14" fill="#fff"/>`,
+ danger:()=>`<polygon points="0,-42 44,34 -44,34" fill="#fff" stroke="#c62828" stroke-width="9" stroke-linejoin="round"/><text y="26" text-anchor="middle" font-size="40" font-weight="700" fill="#111" font-family="sans-serif">!</text>`,
+ hospital:()=>`<rect x="-40" y="-40" width="80" height="80" rx="12" fill="#1565c0"/><text y="17" text-anchor="middle" font-size="52" font-weight="700" fill="#fff" font-family="sans-serif">H</text>`};
+ const rows=Math.ceil(g.items.length/col);return `<svg viewBox="0 0 ${col*cw} ${rows*ch}" role="img" aria-label="${g.items.map(i=>i[e?2:1]).join(", ")}">`+g.items.map((it,i)=>{const x=(i%col)*cw+cw/2,y=Math.floor(i/col)*ch;return `<g transform="translate(${x},${y+62})">${(P[it[0]]||(()=>""))()}</g><text x="${x}" y="${y+132}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="sans-serif">${it[e?2:1]}</text>`}).join("")+`</svg>`}
+/* ===== Private phone directory: LOCAL ONLY, never sent anywhere, never part of the public index ===== */
+const CK="lx-contacts",PK="lx-pin";let CT=null,unlocked=false,maskAll=true,cedit=null,cflt="",revealed={};
+function cload(){if(CT)return;try{CT=JSON.parse(localStorage.getItem(CK)||"[]")}catch(e){CT=[]}}
+function csave(){try{localStorage.setItem(CK,JSON.stringify(CT))}catch(e){}}
+function pinget(){try{return localStorage.getItem(PK)||""}catch(e){return ""}}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lx|"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const okUrl=u=>/^(https?:\/\/|tel:|mailto:|sms:|whatsapp:|tg:|lx:\/\/)/i.test(u||"");
+function cardC(c){const mk=v=>(maskAll&&!revealed[c.id])?`<span class="mask">${esc(v)}</span>`:esc(v);const ph=(c.phones||[]).filter(Boolean);
+ return `<article class="drug"><h3>${c.fav?"⭐ ":""}${c.hid?"🙈 ":""}${esc(c.name||"")}</h3><div class="sp">${esc(c.group||"")} ${c.org?"· "+esc(c.org):""}</div>`+ph.map(p=>`<p>📞 ${mk(p)} ${okUrl("tel:"+p)&&!maskAll||revealed[c.id]?`<a href="tel:${esc(p)}">${en?"Call":"اتصال"}</a> · <a href="sms:${esc(p)}">SMS</a>`:""}</p>`).join("")+(c.email?`<p>✉️ ${mk(c.email)}${!maskAll||revealed[c.id]?` <a href="mailto:${esc(c.email)}">${en?"Email":"بريد"}</a>`:""}</p>`:"")+(c.addr?`<p>📍 ${mk(c.addr)}</p>`:"")+(c.link&&okUrl(c.link)&&(!maskAll||revealed[c.id])?`<p>🔗 <a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a></p>`:"")+(c.note?`<p class="note">${mk(c.note)}</p>`:"")+`<div class="actions"><button class="small" data-ca="rev" data-id="${c.id}">👁️</button><button class="small" data-ca="fav" data-id="${c.id}">⭐</button><button class="small" data-ca="hid" data-id="${c.id}">🙈</button><button class="small" data-ca="edit" data-id="${c.id}">✏️</button><button class="small" data-ca="del" data-id="${c.id}">🗑️</button></div></article>`}
+function clist(){const v=cflt.toLowerCase();return CT.filter(c=>(unlocked||!c.hid)&&(!v||JSON.stringify(c).toLowerCase().includes(v))).sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||(a.name||"").localeCompare(b.name||"")).map(cardC).join("")||`<p class="note">${en?"No contacts.":"لا توجد جهات اتصال."}</p>`}
+function cform(c){c=c||{};return `<div class="life"><h3>${c.id?"✏️":"➕"} ${en?"Contact":"جهة اتصال"}</h3>`+[["name",en?"Name":"الاسم"],["phones",en?"Phones (comma separated)":"الهواتف (افصل بفاصلة)"],["email",en?"Email":"البريد"],["addr",en?"Address":"العنوان"],["org",en?"Organization / role":"الجهة / الصفة"],["group",en?"Group (family, doctor, emergency…)":"المجموعة (أسرة، طبيب، طوارئ…)"],["link",en?"App or web link (https:, tel:, whatsapp:, lx://)":"رابط تطبيق أو موقع (https: أو tel: أو whatsapp: أو lx://)"],["note",en?"Note":"ملاحظة"]].map(([k,l])=>`<label>${esc(l)}<input data-f="${k}" value="${esc(k=="phones"?(c.phones||[]).join(", "):(c[k]||""))}" style="width:100%;font:inherit;padding:8px;margin:4px 0 8px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink)"></label>`).join("")+`<button class="small" data-ca="save" data-id="${c.id||""}">💾 ${en?"Save":"حفظ"}</button> <button class="small" data-ca="cancel">✖</button></div>`}
+function renderContacts(){view="contacts";cload();const pin=pinget();setTop(en?"Private":"خاص",en?"My Private Phone Directory":"دليل الهاتف الشخصي الخاص",en?"Stored only on this device":"محفوظ على هذا الجهاز فقط",x(LIB.note),"",x(LIB.foot));$("tl").innerHTML="";
+ const priv=`<div class="notice">🔒 ${en?"Your contacts stay on this device only. They are never uploaded, never added to the library index or search, and never printed. They are shared only if you export them yourself. You can hide numbers, hide chosen contacts, and lock the directory with a PIN.":"جهات اتصالك تبقى على هذا الجهاز فقط: لا تُرفع، ولا تدخل فهرس المكتبة ولا بحثها، ولا تُطبع، ولا تُشارك إلا إذا صدّرتَها أنت بنفسك. يمكنك إخفاء الأرقام وإخفاء جهات محددة وقفل الدليل برمز PIN."}</div>`;
+ if(pin&&!unlocked){$("ch").innerHTML=`<section class="section" id="contactsroot"><h2>📒 ${en?"Directory locked":"الدليل مقفل"}</h2>${priv}<div class="life"><input id="pinin" type="password" inputmode="numeric" placeholder="PIN" style="font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink)"> <button class="small" data-ca="unlock">🔓 ${en?"Unlock":"فتح"}</button> <button class="small" data-ca="hide0">${en?"Show non-private contacts":"عرض غير الخاصة فقط"}</button></div></section>`;return}
+ $("ch").innerHTML=`<section class="section" id="contactsroot"><h2>📒 ${en?"My Directory":"دليلي"}</h2>${priv}<div class="actions"><button class="small" data-ca="add">➕ ${en?"Add":"إضافة"}</button><button class="small" data-ca="mask">👁️ ${maskAll?(en?"Show data":"إظهار البيانات"):(en?"Hide data":"إخفاء البيانات")}</button><button class="small" data-ca="pin">🔐 ${pin?(en?"Change/remove PIN":"تغيير/إزالة PIN"):(en?"Set PIN":"تعيين PIN")}</button>${pin?`<button class="small" data-ca="lock">🔒 ${en?"Lock":"قفل"}</button>`:""}<button class="small" data-ca="exp">⬇️ ${en?"Export":"تصدير"}</button><button class="small" data-ca="imp">⬆️ ${en?"Import":"استيراد"}</button></div><input id="cq" placeholder="🔎 ${en?"Search my contacts":"بحث في جهاتي"}" value="${esc(cflt)}" style="width:100%;font:inherit;padding:8px;margin:8px 0;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink)"><div id="cslot">${cedit!==null?cform(cedit):""}</div><div id="clist">${clist()}</div></section>`;prog()}
+document.addEventListener("input",e=>{if(e.target.id=="cq"){cflt=e.target.value;const l=document.getElementById("clist");if(l)l.innerHTML=clist()}});
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-ca]");if(!t)return;const a=t.dataset.ca,id=t.dataset.id;cload();
+ if(a=="add"){cedit={};renderContacts()}else if(a=="cancel"){cedit=null;renderContacts()}
+ else if(a=="edit"){cedit=CT.find(c=>c.id==id)||{};renderContacts()}
+ else if(a=="save"){const o={};document.querySelectorAll("#cslot [data-f]").forEach(i=>o[i.dataset.f]=i.value.trim());o.phones=(o.phones||"").split(",").map(s=>s.trim()).filter(Boolean);if(!o.name){return}const ex=CT.find(c=>c.id==id);if(ex)Object.assign(ex,o);else CT.push(Object.assign({id:"c"+Date.now()+Math.random().toString(36).slice(2,6)},o));csave();cedit=null;renderContacts()}
+ else if(a=="del"){if(confirm(en?"Delete this contact?":"حذف جهة الاتصال؟")){CT=CT.filter(c=>c.id!=id);csave();renderContacts()}}
+ else if(a=="fav"||a=="hid"){const c=CT.find(c=>c.id==id);if(c){c[a=="fav"?"fav":"hid"]=!c[a=="fav"?"fav":"hid"];csave();renderContacts()}}
+ else if(a=="rev"){revealed[id]=!revealed[id];renderContacts()}
+ else if(a=="mask"){maskAll=!maskAll;revealed={};renderContacts()}
+ else if(a=="lock"){unlocked=false;renderContacts()}
+ else if(a=="hide0"){unlocked=false;try{localStorage.setItem("lx-nolock","1")}catch(x){}const pin=pinget();$("ch").querySelector(".life").outerHTML="";$("ch").querySelector("section").insertAdjacentHTML("beforeend",`<div id="clist">${clist()}</div>`)}
+ else if(a=="unlock"){const h=await sha(document.getElementById("pinin").value);if(h==pinget()){unlocked=true;renderContacts()}else alert(en?"Wrong PIN":"رمز غير صحيح")}
+ else if(a=="pin"){const cur=pinget();if(cur){const o=prompt(en?"Current PIN (leave new empty to remove):":"الرمز الحالي:");if(o===null||(await sha(o))!=cur){alert(en?"Wrong PIN":"رمز غير صحيح");return}}const n=prompt(en?"New PIN (empty to remove):":"رمز PIN جديد (اتركه فارغاً للإزالة):");if(n===null)return;try{if(n)localStorage.setItem(PK,await sha(n));else localStorage.removeItem(PK)}catch(x){}unlocked=true;renderContacts()}
+ else if(a=="exp"){const j=JSON.stringify(CT,null,1);try{await navigator.clipboard.writeText(j);alert(en?"Copied to clipboard. Keep it private.":"نُسخت البيانات إلى الحافظة. احفظها بخصوصية.")}catch(x){prompt(en?"Copy your data:":"انسخ بياناتك:",j)}}
+ else if(a=="imp"){const j=prompt(en?"Paste exported JSON:":"الصق ملف JSON المُصدَّر:");if(j){try{const arr=JSON.parse(j);if(Array.isArray(arr)){arr.forEach(c=>{if(c&&c.name&&!CT.find(z=>z.id==c.id))CT.push(Object.assign({},c,{id:c.id||"c"+Date.now()+Math.random().toString(36).slice(2,6)}))});csave();renderContacts()}}catch(x){alert("JSON ?")}}}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&pinget()){unlocked=false;if(view=="contacts")renderContacts()}});
+
+function checklist(bid,c,e){const k="lx-chk-"+bid+"-"+c.id;let st=[];try{st=JSON.parse(localStorage.getItem(k)||"[]")}catch(x){}const d=document.createElement("div");d.className="life";const up=()=>{const n=d.querySelectorAll("input:checked").length;d.querySelector(".cnt").textContent=n+" / "+c.check.length;try{localStorage.setItem(k,JSON.stringify([...d.querySelectorAll("input")].map((i,j)=>i.checked?j:-1).filter(j=>j>=0)))}catch(x){}};
+ d.innerHTML=`<h3>✅ ${e?"Practical checklist":"قائمة التحقق العملية"} <span class="cnt"></span></h3>`+c.check.map((it,j)=>`<label style="display:flex;gap:10px;align-items:center;margin:8px 0;font-size:calc(var(--reader) - 2px)"><input type="checkbox" ${st.includes(j)?"checked":""} style="width:24px;height:24px"> <span>${esc(e?it[1]:it[0])}</span></label>`).join("");d.addEventListener("change",up);setTimeout(up,0);return d}
+
+function L2(x){return Array.isArray(x)?x[en?1:0]:x}
+function chText(c){const t=[L2(c.t)];(en?c.en:c.ar||[]).forEach(p=>t.push(p));
+ [].concat(c.fig||[]).forEach(g=>{if(typeof g=="string")return;const ic=g.k=="icons"||g.k=="signs";t.push(L2(g.cap)+": "+g.items.map(i=>ic?i[en?2:1]:i[en?1:0]).join(", "))});
+ if(c.tbl)c.tbl.rows.forEach(r=>t.push(r.map(L2).join(": ")));
+ if(c.warn)t.push((en?"Warning: ":"تحذير: ")+c.warn[en?1:0].join(". "));
+ const lb=c.lb||[["الاستطباب","Indications"],["المحاذير","Cautions"],["الآثار الجانبية والخطر","Side effects and risk"],["المنشأ","Origin"]];
+ (c.drugs||[]).forEach(d=>{t.push(L2(d[0])+(Array.isArray(d[1])?". "+L2(d[1]):""));[2,3,4,5].forEach((i,j)=>t.push(L2(lb[j])+": "+L2(d[i])))});
+ if(c.check)t.push((en?"Checklist: ":"قائمة التحقق: ")+c.check.map(L2).join(". "));
+ if(c.quiz)c.quiz.forEach(q=>t.push(L2(q.q)));return t.join(". ")}
+function curCh(){let best=B.ch[0];B.ch.forEach(c=>{const e=document.getElementById("x"+c.id);if(e){const r=e.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.15)best=c}});return best}
+function homeText(){let t=[L2(LIB.title),L2(LIB.sub)];LIB.cats.forEach(c=>{t.push((en?"Section: ":"قسم: ")+L2(c.name)+". "+LIB.books.filter(b=>b.cat==c.id).map(b=>L2(b.title)).join(". "))});return t.join(". ")}
+function searchText(){const n=LASTR.length;let t=[(en?"Search results: ":"نتائج البحث: ")+n];LASTR.slice(0,20).forEach(([s,i])=>t.push(L2(i.n)+". "+L2(i.b.title)+". "+snip(i)));return t.join(". ")}
+function readHere(){if(searching){say(searchText())}else if(view=="book"&&B.ch.length){say(chText(curCh()))}else if(view=="home"){say(homeText())}else say(en?"The private directory is not read aloud, to protect your privacy.":"لا يُقرأ الدليل الشخصي بصوت عالٍ حفاظاً على خصوصيتك.")}
+function readBook(){if(view=="book")say(B.ch.map(chText).join(". "));else readHere()}
+function fabClick(){if(TTS.on)ttsStop();else readHere()}
+const TT=(e,a,b)=>e?b:a;
+function mkTool(w,e,title,fields,fn){w.innerHTML=`<h3>🧮 ${TT(e,...title)}</h3>`+fields.map((f,i)=>`<label>${TT(e,f[0],f[1])} <input type="number" step="any" inputmode="decimal" style="width:7em;font:inherit;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink)"></label> `).join("")+`<button class="small" type="button">${TT(e,"احسب","Calculate")}</button><p class="out" aria-live="polite"></p>`;w.querySelector("button").onclick=()=>{const v=[...w.querySelectorAll("input")].map(i=>parseFloat(i.value));w.querySelector(".out").innerHTML=v.some(isNaN)?TT(e,"أدخل كل القيم.","Enter all values."):fn(v,e)}}
+const TOOLS={
+ bmi:(w,e)=>mkTool(w,e,["تمرين: حاسبة مؤشر كتلة الجسم","Exercise: BMI calculator"],[["الوزن (كغ)","Weight (kg)"],["الطول (سم)","Height (cm)"]],(v,e)=>{const b=v[0]/Math.pow(v[1]/100,2),c=b<18.5?["نقص وزن","Underweight"]:b<25?["وزن طبيعي","Normal weight"]:b<30?["زيادة وزن","Overweight"]:["سمنة","Obesity"];return `<b>BMI = ${b.toFixed(1)}</b> — ${TT(e,...c)}. ${TT(e,"للبالغين فقط، ولا يميّز العضل من الدهن. فسّره مع الطبيب.","For adults only, and it does not separate muscle from fat. Interpret it with your doctor.")}`}),
+ bp:(w,e)=>mkTool(w,e,["تمرين: تصنيف ضغط الدم","Exercise: blood pressure classification"],[["الانقباضي","Systolic"],["الانبساطي","Diastolic"]],(v,e)=>{const s=v[0],d=v[1],c=(s>180||d>120)?["حرج: اطلب الرعاية فوراً إن كانت معه أعراض، وأعد القياس","Crisis range: seek care at once if symptoms are present, and repeat the reading"]:(s>=140||d>=90)?["ارتفاع من الدرجة 2","Stage 2 hypertension range"]:(s>=130||d>=80)?["ارتفاع من الدرجة 1","Stage 1 hypertension range"]:s>=120?["مرتفع قليلاً","Elevated"]:["طبيعي","Normal"];return `<b>${s}/${d}</b> — ${TT(e,...c)}. ${TT(e,"التشخيص لا يقوم على قراءة واحدة، والإرشادات تختلف بين الهيئات.","Diagnosis never rests on a single reading, and guidelines differ between bodies.")}`}),
+ hr:(w,e)=>mkTool(w,e,["تمرين: نطاقات معدل النبض","Exercise: heart rate zones"],[["العمر (سنة)","Age (years)"]],(v,e)=>{const m=220-v[0];return `${TT(e,"الحد الأقصى التقديري","Estimated maximum")}: <b>${m}</b>/min. ${TT(e,"نشاط معتدل","Moderate")}: ${Math.round(m*.5)}–${Math.round(m*.7)} · ${TT(e,"نشاط قوي","Vigorous")}: ${Math.round(m*.7)}–${Math.round(m*.85)}. ${TT(e,"تقدير تقريبي وليس قياساً دقيقاً.","A rough estimate, not a precise measurement.")}`}),
+ whr:(w,e)=>mkTool(w,e,["تمرين: نسبة الخصر إلى الورك والطول","Exercise: waist-to-hip and waist-to-height ratios"],[["الخصر (سم)","Waist (cm)"],["الورك (سم)","Hip (cm)"],["الطول (سم)","Height (cm)"]],(v,e)=>`${TT(e,"خصر/ورك","Waist/hip")} = <b>${(v[0]/v[1]).toFixed(2)}</b> (${TT(e,"تُعدّ السمنة البطنية عند منظمة الصحة فوق 0.90 للرجال و0.85 للنساء","WHO abdominal obesity is above 0.90 for men and 0.85 for women")}) · ${TT(e,"خصر/طول","Waist/height")} = <b>${(v[0]/v[2]).toFixed(2)}</b> (${TT(e,"الهدف أقل من 0.5","target below 0.5")})`),
+ far:(w,e)=>mkTool(w,e,["تمرين: معدّلا الخطأ في أنظمة التعريف","Exercise: error rates in identification systems"],[["مقبولون خطأً","False accepts"],["محاولات المنتحلين","Impostor attempts"],["مرفوضون خطأً","False rejects"],["محاولات الأصليين","Genuine attempts"]],(v,e)=>`FAR = <b>${(100*v[0]/v[1]).toFixed(2)}%</b> · FRR = <b>${(100*v[2]/v[3]).toFixed(2)}%</b>. ${TT(e,"خفض أحدهما بتشديد العتبة يرفع الآخر، ويلتقيان عند نسبة EER.","Lowering one by tightening the threshold raises the other, and they meet at the EER.")}`)
+};
+function quiz(Q,e){const d=document.createElement("div");d.className="life";d.innerHTML=`<h3>🎯 ${TT(e,"اختبر نفسك","Test yourself")}</h3>`;Q.forEach(q=>{const p=document.createElement("div"),fb=document.createElement("p");fb.className="note";p.innerHTML=`<p><b>${TT(e,...q.q)}</b></p>`;q.o.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="small";b.style.margin="3px";b.textContent=TT(e,...o);b.onclick=()=>{fb.textContent=(i==q.a?"✅ ":"❌ ")+TT(e,...q.e)};p.append(b)});p.append(fb);d.append(p)});return d}
+const ICO={
+finger:'<path d="M14 62Q14 14 40 14Q66 14 66 62M22 66Q22 24 40 24Q58 24 58 66M30 68Q30 34 40 34Q50 34 50 68M38 70V46" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+arch:'<path d="M8 62Q40 6 72 62M18 62Q40 22 62 62M28 62Q40 38 52 62" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+loop:'<path d="M14 70V38Q14 10 40 10Q66 10 66 38V70M26 70V40Q26 22 40 22Q54 22 54 40V70M38 70V44Q38 36 42 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+whorl:'<g fill="none" stroke="currentColor" stroke-width="3.5"><ellipse cx="40" cy="42" rx="30" ry="34"/><ellipse cx="40" cy="42" rx="21" ry="25"/><ellipse cx="40" cy="42" rx="12" ry="15"/><ellipse cx="40" cy="42" rx="4" ry="5"/></g>',
+iris:'<circle cx="40" cy="42" r="32" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="40" cy="42" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="42" r="7" fill="currentColor"/><path d="M40 10V26M40 58V74M8 42H24M56 42H72" stroke="currentColor" stroke-width="2.5"/>',
+face:'<rect x="18" y="8" width="44" height="64" rx="22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="31" cy="34" r="3.5" fill="currentColor"/><circle cx="49" cy="34" r="3.5" fill="currentColor"/><path d="M40 38V50H36M30 60Q40 66 50 60" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M6 20V6H20M60 6H74V20M74 64V78H60M20 78H6V64" fill="none" stroke="currentColor" stroke-width="3"/>',
+voice:'<g fill="currentColor"><rect x="8" y="34" width="6" height="16" rx="3"/><rect x="20" y="22" width="6" height="40" rx="3"/><rect x="32" y="10" width="6" height="64" rx="3"/><rect x="44" y="26" width="6" height="32" rx="3"/><rect x="56" y="18" width="6" height="48" rx="3"/><rect x="68" y="34" width="6" height="16" rx="3"/></g>',
+
+wheel:'<circle cx="34" cy="52" r="20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="34" cy="52" r="3" fill="currentColor"/><circle cx="68" cy="70" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 12V40H52L62 62M26 12H18M52 40V26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+walker:'<path d="M16 22H64M16 22V72M64 22V72M16 40H64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="72" r="3" fill="currentColor"/><circle cx="64" cy="72" r="3" fill="currentColor"/>',
+crutch:'<path d="M48 8L34 74M30 38H52M42 14Q52 10 56 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+cane:'<path d="M52 72V24Q52 8 38 8Q26 8 26 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+hear:'<path d="M54 18Q30 8 26 32Q22 56 36 62Q42 64 44 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="62" r="8" fill="currentColor"/><path d="M54 18Q66 22 64 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+glass:'<circle cx="24" cy="42" r="15" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="58" cy="42" r="15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M39 40Q41 36 43 40M9 40L4 32M73 40L78 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+wcane:'<path d="M66 8L22 74" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M66 8Q74 6 72 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M22 74L18 78" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+leg:'<path d="M26 8H54L50 34H30Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M40 34V64" stroke="currentColor" stroke-width="6"/><path d="M30 64H62Q68 70 60 72H30Z" fill="currentColor"/>',
+cpap:'<rect x="8" y="48" width="26" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M34 58Q50 58 52 38Q54 20 66 24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M60 14L76 22L72 42L56 38Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+pump:'<rect x="22" y="10" width="36" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><rect x="30" y="18" width="20" height="12" rx="2" fill="currentColor"/><circle cx="40" cy="42" r="5" fill="currentColor"/><path d="M40 56Q40 72 62 72" fill="none" stroke="currentColor" stroke-width="3"/>',
+pace:'<path d="M54 26C54 12 38 12 38 26 38 38 54 46 54 46 54 46 70 38 70 26 70 12 54 12 54 26Z" fill="none" stroke="currentColor" stroke-width="4"/><rect x="6" y="40" width="28" height="22" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M34 50H48" stroke="currentColor" stroke-width="3"/>',
+oxy:'<rect x="26" y="22" width="28" height="52" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M40 22V12M32 12H48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M48 14Q62 14 66 30" fill="none" stroke="currentColor" stroke-width="3"/>',
+tube:'<path d="M20 12Q20 40 40 44Q60 48 60 72" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="12" r="6" fill="currentColor"/><rect x="52" y="68" width="16" height="8" rx="3" fill="currentColor"/>'};
+const FIG={
+ bar:(g,e)=>{const W=600,tot=g.items.reduce((a,i)=>a+i[3],0);let x=0;return `<svg viewBox="0 0 ${W} 90" role="img" aria-label="${g.items.map(i=>i[e?1:0]).join(", ")}">${g.items.map(i=>{const w=W*i[3]/tot,s=`<rect x="${x}" y="8" width="${w}" height="46" fill="${i[2]}" stroke="#fff" stroke-width="2"/><text x="${x+w/2}" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">${i[e?1:0]}</text>`;x+=w;return s}).join("")}<text x="0" y="76" font-size="13" fill="currentColor" font-family="sans-serif">${g.lo||""}</text><text x="${W}" y="76" text-anchor="end" font-size="13" fill="currentColor" font-family="sans-serif">${g.hi||""}</text></svg>`},
+ body:(e)=>{const L=e?["Height","Waist","Hip","Head"]:["الطول","الخصر","الورك","الرأس"];return `<svg viewBox="0 0 400 300" role="img" aria-label="${L.join(", ")}"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="150" cy="40" r="22"/><path d="M150 62V150M150 80L110 130M150 80L190 130M150 150L128 270M150 150L172 270"/></g><g stroke="#b3261e" stroke-width="3" fill="#b3261e" font-family="sans-serif" font-size="15"><path d="M60 18V272M52 24L60 14L68 24M52 266L60 276L68 266"/><path d="M120 110H180" stroke="#2e6b34"/><path d="M118 150H182" stroke="#1e5a9c"/><path d="M128 40H172" stroke="#8e24aa"/><text x="72" y="150" stroke="none">${L[0]}</text><text x="210" y="114" stroke="none" fill="#2e6b34">${L[1]}</text><text x="210" y="154" stroke="none" fill="#1e5a9c">${L[2]}</text><text x="210" y="44" stroke="none" fill="#8e24aa">${L[3]}</text></g></svg>`},
+ icons:(g,e)=>{const n=g.items.length,per=Math.min(n,4),rows=Math.ceil(n/per),W=600,cw=W/per;return `<svg viewBox="0 0 ${W} ${rows*140}" role="img" aria-label="${g.items.map(i=>i[e?2:1]).join(", ")}">${g.items.map((it,i)=>{const r=Math.floor(i/per),c=i%per,x=c*cw+cw/2-40,y=r*140+6;return `<rect x="${c*cw+8}" y="${y}" width="${cw-16}" height="128" rx="12" fill="rgba(140,109,63,.12)" stroke="#8c6d3f" stroke-width="2"/><g transform="translate(${x},${y+8})" color="#6b4423" style="color:var(--accent)">${ICO[it[0]]}</g><text x="${c*cw+cw/2}" y="${y+112}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="sans-serif">${it[e?2:1]}</text>`}).join("")}</svg>`},
+ flow:(g,e)=>{const n=g.items.length,per=Math.min(n,3),rows=Math.ceil(n/per),W=600,bw=170,gap=(W-per*bw)/(per+1),H=rows*92+10,C=["#c9955b","#8c6d3f","#6b4423","#4f8f3a","#b5523b","#7a5aa6"];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${g.items.map(i=>i[e?1:0]).join(", ")}">${g.items.map((it,i)=>{const r=Math.floor(i/per),c=i%per,xx=gap+c*(bw+gap),yy=10+r*92;return `<rect x="${xx}" y="${yy}" width="${bw}" height="72" rx="12" fill="${C[i%6]}"/><circle cx="${xx+20}" cy="${yy+20}" r="13" fill="#fff"/><text x="${xx+20}" y="${yy+25}" text-anchor="middle" font-size="15" font-weight="700" fill="#333" font-family="sans-serif">${i+1}</text><text x="${xx+bw/2}" y="${yy+52}" text-anchor="middle" font-size="15" fill="#fff" font-weight="700" font-family="sans-serif">${it[e?1:0]}</text>`}).join("")}</svg>`},
+ time:(e)=>{const L=e?["Trimester 1","Trimester 2","Trimester 3","Weeks 1–13","Weeks 14–27","Weeks 28–40"]:["الثلث الأول","الثلث الثاني","الثلث الثالث","1–13 أسبوعاً","14–27 أسبوعاً","28–40 أسبوعاً"],C=["#c9955b","#8c6d3f","#6b4423"];
+  return `<svg viewBox="0 0 600 130" role="img" aria-label="${L[0]}, ${L[1]}, ${L[2]}">${C.map((c,i)=>`<rect x="${10+i*195}" y="20" width="185" height="60" rx="10" fill="${c}"/><text x="${102+i*195}" y="48" text-anchor="middle" font-size="19" fill="#fff" font-family="sans-serif" font-weight="700">${L[i]}</text><text x="${102+i*195}" y="70" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">${L[i+3]}</text>`).join("")}<text x="300" y="112" text-anchor="middle" font-size="15" fill="currentColor" font-family="sans-serif">40 ${e?"weeks":"أسبوعاً"}</text></svg>`},
+ plate:(e)=>{const L=e?["Vegetables","Grains","Protein","Fruit & dairy"]:["خضار","حبوب","بروتين","فواكه وألبان"],C=["#4f8f3a","#d9a441","#b5523b","#7a5aa6"];
+  return `<svg viewBox="0 0 300 200" role="img" aria-label="${L.join(", ")}">${[0,1,2,3].map(i=>{const a=i*Math.PI/2-Math.PI/2,b=a+Math.PI/2,x1=100+90*Math.cos(a),y1=100+90*Math.sin(a),x2=100+90*Math.cos(b),y2=100+90*Math.sin(b);return `<path d="M100 100 L${x1} ${y1} A90 90 0 0 1 ${x2} ${y2}Z" fill="${C[i]}" stroke="#fff" stroke-width="3"/><rect x="215" y="${30+i*40}" width="16" height="16" fill="${C[i]}"/><text x="${e?238:238}" y="${43+i*40}" font-size="14" fill="currentColor" font-family="sans-serif">${L[i]}</text>`}).join("")}</svg>`}
+};
+let en=false,sz=21,ti=0;const T=["","theme-andalus","theme-royal","theme-blue"],$=i=>document.getElementById(i);
+const sg=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const x=a=>a[en?1:0];
+function renderBook(){view="book";B.ch.forEach(c=>{c.ar=c.ar||[];c.en=c.en||[]});
+ $("tl").innerHTML="";$("ch").innerHTML="";
+ B.ch.forEach(c=>{const t=x(c.t),li=document.createElement("li"),a=document.createElement("a");a.href="#"+B.id+"-"+c.id;a.textContent=t;li.append(a);$("tl").append(li);
+  const s=document.createElement("section");s.className="section";s.id="x"+c.id;
+  const h=document.createElement("h2");h.textContent=t;
+  const ac=document.createElement("div");ac.className="actions";
+  const b=document.createElement("button");b.className="small";b.textContent=en?"🔊 Read section":"🔊 قراءة القسم";b.onclick=()=>say(t+". "+(en?c.en:c.ar).join(" "));ac.append(b);s.append(h,ac);
+  (en?c.en:c.ar).forEach(p=>{const e=document.createElement("p");e.textContent=p;s.append(e)});
+  if(c.warn){const w=document.createElement("div");w.className="warn";const u=document.createElement("ul");c.warn[en?1:0].forEach(i=>{const l=document.createElement("li");l.innerHTML="<b>⚠</b> ";l.append(i);u.append(l)});w.append(u);s.append(w)}
+  if(c.drugs){const LB=c.lb?c.lb.map(l=>l[en?1:0]):(en?["Indications","Cautions","Side effects and risk","Origin"]:["الاستطباب","المحاذير","الآثار الجانبية والخطر","المنشأ"]);c.drugs.forEach(d=>{const k=document.createElement("article");k.className="drug";k.dataset.s=(d[0].join(" ")+" "+(Array.isArray(d[1])?d[1].join(" "):d[1])).toLowerCase();const g=i=>d[i][en?1:0];k.innerHTML=`<h3>${g(0)}</h3>`+(Array.isArray(d[1])?`<div class="sp">🩺 ${g(1)}</div>`:`<div class="br">🏷 ${d[1]}</div>`)+[2,3,4,5].map((i,j)=>`<p><b>${LB[j]}:</b> ${g(i)}</p>`).join("");s.append(k)})}
+  [].concat(c.fig||[]).forEach(g=>{const f=document.createElement("figure");f.className="fig";f.innerHTML=typeof g=="string"?FIG[g](en)+`<figcaption>${x(B.cap[g])}</figcaption>`:({icons:FIG.icons,bar:FIG.bar,signs:signsFig}[g.k]||FIG.flow)(g,en)+`<figcaption>${x(g.cap)}</figcaption>`;s.append(f)});
+  [].concat(c.tool||[]).forEach(k=>{const w=document.createElement("div");w.className="life";TOOLS[k](w,en);s.append(w)});
+  if(c.quiz)s.append(quiz(c.quiz,en));if(c.check)s.append(checklist(B.id,c,en));
+  if(c.tbl){const tb=document.createElement("table");tb.className="tb";c.tbl.rows.forEach((r,ri)=>{const tr=document.createElement("tr");r.forEach(cell=>{const td=document.createElement(ri?"td":"th");td.textContent=x(cell);tr.append(td)});tb.append(tr)});const w=document.createElement("div");w.className="tw";w.append(tb);s.append(w)}
+  const d=document.createElement("div");d.className="life";const h3=document.createElement("h3");h3.textContent="📝 "+x(B.ask);
+  const ta=document.createElement("textarea"),k=B.id+"-"+c.id,n=document.createElement("div");n.className="note";
+  ta.placeholder=x(B.ph);ta.setAttribute("aria-label",x(B.ask));ta.value=sg(k);
+  ta.oninput=()=>{ss(k,ta.value);n.textContent=en?"Saved on this device":"حُفظت ملاحظتك على هذا الجهاز"};
+  n.textContent=en?"Saved in this browser on this device.":"تُحفظ في هذا المتصفح على هذا الجهاز.";d.append(h3,ta,n);s.append(d);$("ch").append(s)});
+ document.title=x(B.title)+" | Lifex-AI";$("ser").textContent=x(B.ser);$("mt").textContent=x(B.title);$("st").textContent=x(B.sub);$("nt").innerHTML=x(B.note);
+ [0,1,2].forEach(i=>$("c"+(i+1)).textContent=x(B.cr[i]));
+ $("tt").textContent=en?"Contents":"فهرس المحتويات";$("bt").textContent=x(B.title)+" | "+x(B.foot);$("ft").textContent=x(B.foot);
+ $("lb").textContent=en?"العربية":"🌐 English";
+ document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";document.body.classList.toggle("english",en);prog()}
+function fltOld(){const v=$("q").value.trim().toLowerCase();document.querySelectorAll(".section").forEach(s=>{const h=s.querySelector("h2").textContent.toLowerCase(),cs=[...s.querySelectorAll(".drug")];let any=false;cs.forEach(k=>{const m=!v||h.includes(v)||(k.textContent+" "+(k.dataset.s||"")).toLowerCase().includes(v);k.style.display=m?"":"none";if(m)any=true});s.style.display=(!v||any||(!cs.length&&s.textContent.toLowerCase().includes(v)))?"":"none"});const xr=$("xr");if(!v||v.length<2||typeof XI=="undefined"){xr.style.display="none";return}const m=XI.filter(r=>(r[0]+" "+r[1]).toLowerCase().includes(v)).slice(0,14);xr.style.display=m.length?"":"none";xr.innerHTML=(en?"<b>Across all encyclopedias:</b> ":"<b>في كل الموسوعات:</b> ")+m.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${r[en?1:0]} · ${r[3]}</a>`).join(" | ")}
+function sayOld(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=en?"en-GB":"ar-SA";speechSynthesis.speak(u)}
+function rdOld(){if(view!="book")return;const c=B.ch.find(c=>{const r=$("x"+c.id).getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>innerHeight*.25})||B.ch[0];say(x(c.t)+". "+(en?c.en:c.ar).join(" "))}
+function tl(){en=!en;try{localStorage.setItem("lang",en?"en":"ar")}catch(e){}window.speechSynthesis&&speechSynthesis.cancel();refresh()}
+function ct(){document.body.classList.remove(...T.filter(Boolean));ti=(ti+1)%T.length;if(T[ti])document.body.classList.add(T[ti])}
+function fs(d){sz=Math.max(16,Math.min(32,sz+d));document.documentElement.style.setProperty("--reader",sz+"px")}
+function lay(){document.body.classList.toggle("horizontal");$("yb").textContent=document.body.classList.contains("horizontal")?"↕️ عرض عمودي":"↔️ عرض أفقي"}
+function prog(){const m=document.documentElement.scrollHeight-innerHeight;$("pf").style.width=(m>0?scrollY/m*100:0)+"%"}
+addEventListener("scroll",prog);boot();
+</script>
+</body>
+</html>
