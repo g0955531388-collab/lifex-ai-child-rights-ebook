@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب الكتاب التفاعلي الموسع | Lifex-AI Global Health Network</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap');
+:root{--paper:#f4e8c1;--card:#e8d8a7;--ink:#2b1d0c;--border:#8c6d3f;--accent:#6b4423;--shadow:rgba(43,29,12,.2);--reader:21px}
+*, *::before, *::after{box-sizing:border-box}
+body{margin:0;padding:0 0 40px;background:var(--paper);color:var(--ink);font-family:'Amiri',serif;line-height:2.05;transition:.3s;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 0);background-size:24px 24px}
+body.theme-andalus{--paper:#e6dfcc;--card:#d4caa8;--ink:#1a291e;--border:#3b5e43;--accent:#23402a}
+body.theme-royal{--paper:#ebd9e1;--card:#d9bcc9;--ink:#2c121e;--border:#703350;--accent:#4a1e34}
+body.theme-blue{--paper:#e8eef3;--card:#d6e1eb;--ink:#1c2c3b;--border:#49677f;--accent:#234c6c}
+body.dark{--paper:#1c1813;--card:#28221a;--ink:#e6d3a7;--border:#6e5430;--accent:#c99a5b;--shadow:rgba(0,0,0,.6)}
+
+.banner{position:sticky;top:0;z-index:20;overflow:hidden;white-space:nowrap;background:#0d140e;color:#00ff66;border-bottom:3px solid #00ff66;box-shadow:0 0 15px #00ff6644;padding:9px 0}
+.banner span{display:inline-block;padding-right:100%;font:700 20px 'Reem Kufi';text-shadow:0 0 8px #00ff66;animation:marquee 28s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(100%)}}
+
+.toolbar,.book{max-width:1050px;margin:18px auto;padding:16px;background:var(--card);border:2px solid var(--border);border-radius:12px;box-shadow:0 5px 18px var(--shadow)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+button,select{font:700 14px 'Reem Kufi',sans-serif;border:2px solid var(--border);border-radius:8px;padding:9px 13px;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--border);color:var(--paper)}
+
+.book{position:relative;padding:clamp(18px,4vw,42px);border:10px double var(--border);border-radius:7px}
+.book:before{content:"";position:absolute;inset:9px;border:1px solid var(--border);pointer-events:none}
+
+.cover{text-align:center;padding:22px 10px 30px;border-bottom:2px dashed var(--border);margin-bottom:24px}
+.cover h1{font:700 clamp(30px,5vw,48px)/1.5 'Reem Kufi';color:var(--accent);margin:0 0 12px}
+.cover p{font-size:19px;margin:4px}
+
+.notice{border:1px solid var(--border);background:var(--paper);padding:15px 18px;border-radius:8px;margin:18px 0;font-size:17px}
+.toc{background:var(--paper);border:2px solid var(--border);padding:22px;border-radius:8px;margin:22px 0}
+.toc h2,.section h2{font:700 25px 'Reem Kufi';color:var(--accent);margin:0 0 12px}
+.toc ol{padding-right:25px;margin:0;columns:2;column-gap:35px}
+.toc li{break-inside:avoid;margin:5px 0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--border)}
+.toc a:hover{color:var(--accent);font-weight:bold}
+
+.progress{height:6px;background:var(--paper);border-radius:9px;overflow:hidden;margin:10px auto;max-width:1050px}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
+
+.section{background:var(--paper);border:2px solid var(--border);padding:clamp(17px,3vw,28px);margin:24px 0;border-radius:7px;box-shadow:0 3px 8px var(--shadow);scroll-margin-top:90px}
+.section h2{border-bottom:2px solid var(--border);padding-bottom:10px}
+.section p,.section li{font-size:var(--reader);text-align:justify;line-height:2.05}
+.section p{margin:12px 0}
+.section ul{padding-right:25px}
+
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.small{font-size:12px;padding:5px 9px}
+.end{text-align:center;border-top:2px dashed var(--border);margin-top:28px;padding-top:20px;font-size:17px}
+
+body.horizontal .section p{column-count:2;column-gap:32px;column-rule:1px solid var(--border)}
+body.horizontal .section{overflow:auto}
+
+.translation{display:none;direction:ltr;text-align:left;border-top:1px dashed var(--border);padding-top:12px;margin-top:14px}
+body.english{direction:ltr}
+body.english .toc ol{padding-left:25px;padding-right:0}
+body.english .section p{text-align:left}
+
+.life-panel{margin:22px 0;padding:20px;border:2px dashed var(--accent);border-radius:12px;background:var(--card)}
+.life-panel h3{font:700 22px 'Reem Kufi';color:var(--accent);margin:4px 0 12px}
+.life-panel .life-label{font-weight:bold;color:var(--accent);margin-top:14px}
+.life-panel textarea{width:100%;min-height:105px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font:18px 'Amiri';line-height:1.8}
+.life-panel .save-note{font-size:13px;opacity:.8}
+.life-panel button{margin:5px 4px}
+
+@media(max-width:700px){.toolbar{margin:10px}.book{margin:10px;padding:16px;border-width:6px}.toc ol{columns:1}.section p,.section li{font-size:19px}body.horizontal .section p{column-count:1}button{flex:1}}
+@media print{.banner,.toolbar,.progress,.actions{display:none!important}body{background:white;color:#111}.book{box-shadow:none;border:0;max-width:none}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="banner"><span id="bannerText">عنوان الكتاب هنا | رؤية المؤلف | إعداد وتوسيع: رباب محمود الحايك | Lifex-AI Global Health Network</span></div>
+
+<div class="toolbar">
+<button onclick="toggleLanguage()" id="langBtn">🌐 English</button>
+<button onclick="toggleDark()" id="darkBtn">🌙 ليل / نهار</button>
+<button onclick="cycleTheme()">🎨 تغيير الثيم</button>
+<button onclick="fontSize(-1)">A− تصغير</button><button onclick="fontSize(1)">A+ تكبير</button>
+<button onclick="toggleLayout()" id="layoutBtn">↔️ عرض أفقي</button>
+<button onclick="captureVisible()">📸 التقاط الصفحة</button>
+<button onclick="readCurrent()">🔊 قراءة القسم</button>
+<button onclick="readAll()">📚 قراءة الكتاب</button>
+<button onclick="pauseSpeech()">⏸ إيقاف مؤقت</button><button onclick="stopSpeech()">⏹ إيقاف القراءة</button>
+<label>السرعة <select id="rate" onchange="speechRate=+this.value"><option value=".75">0.75</option><option value=".9">0.9</option><option selected value="1">1.0</option><option value="1.2">1.2</option><option value="1.4">1.4</option></select></label>
+<label>الصوت <select id="voice"><option value="">تلقائي</option></select></label>
+<button onclick="window.print()">🖨️ طباعة / PDF</button>
+<button onclick="copyLink()">🔗 نسخ الرابط</button>
+</div>
+
+<div class="progress"><div id="progressFill"></div></div>
+
+<main class="book" id="book">
+<header class="cover">
+<h1 id="mainTitle">عنوان الكتاب الرئيسي</h1>
+<p id="subtitle">وصف تفصيلي أو عنوان فرعي يعبر عن موضوع الكتاب ورؤيته الفلسفية والأدبية</p>
+<p><b>صاحب الرؤية والكاتب:</b> الأستاذ غازي سليم بكفلاوي</p>
+<p><b>إعداد وتوسيع وصياغة:</b> المرشدة رباب محمود الحايك</p>
+<p><b>الإشراف:</b> الأستاذ غازي سليم بكفلاوي 🩺💊💉</p>
+<p><b>Lifex-AI Global Health Network</b></p>
+</header>
+
+<div class="notice" id="editorialNote"><b>ملاحظة منهجية:</b> يعرض هذا الكتاب الأفكار والمضامين الفلسفية والفكرية بأسلوب تأملي وتحليلي منظم، مع إبراز الجوانب القيمية والإنسانية بوعي ومسؤولية معمارية ومعرفية متكاملة.</div>
+
+<nav class="toc" id="toc">
+<h2 id="tocTitle">فهرس المحتويات</h2>
+<ol id="tocList"></ol>
+</nav>
+
+<div id="chapters"></div>
+
+<footer class="end" id="footerText">تم إعداد هذه النسخة ضمن هوية Lifex-AI Global Health Network<br>الكاتب وصاحب الرؤية: الأستاذ غازي سليم بكفلاوي · إعداد وتوسيع: المرشدة رباب محمود الحايك</footer>
+</main>
+
+<script>
+// هيكل البيانات الأساسي القابل للتعديل لأي موضوع كتاب أو ديوان جديد:
+const chapters = [
+  {
+    "id": "ch1",
+    "ar_title": "الفصل الأول: العنوان التمهيدي أو الفلسفي الأول",
+    "en_title": "Chapter One: The First Introductory or Philosophical Title",
+    "ar": [
+      "اكتب هنا الفقرة الأولى من المحتوى الفلسفي أو الأدبي الخاص بهذا الفصل...",
+      "اكتب هنا الفقرة الثانية لتطوير الفكرة وتوسيع أفق التأمل والتحليل المعرفي..."
+    ],
+    "en": [
+      "Write here the first paragraph of the philosophical or literary content for this chapter...",
+      "Write here the second paragraph to develop the idea and expand the horizon of reflection..."
+    ]
+  },
+  {
+    "id": "ch2",
+    "ar_title": "الفصل الثاني: المحور الثاني والتأملات التطبيقية",
+    "en_title": "Chapter Two: The Second Axis and Practical Reflections",
+    "ar": [
+      "اكتب هنا محتوى الفصل الثاني مع الحفاظ على التناسق والأسلوب الأدبي والتحليلي الراقي...",
+      "استمر في صياغة الفقرات الداعمة والمترابطة لإغناء المعنى وتوضيح الرؤية."
+    ],
+    "en": [
+      "Write here the content of the second chapter while maintaining consistency and literary style...",
+      "Continue crafting supportive and interconnected paragraphs to enrich meaning."
+    ]
+  }
+];
+
+// قصص أو تأملات تطبيقية موازية لكل فصل (اختيارية):
+const lifeStories = {
+  "ch1": [
+    "عنوان القصة التأملية الأولى",
+    "محتوى القصة أو الموقف العملي الذي يربط الفكرة النظرية بالحياة اليومية لتسهيل الفهم والاستيعاب.",
+    "First Reflective Story Title",
+    "The content of the story connecting theory with daily life.",
+    "ماذا نتعلم؟",
+    "العبرة المستفادة باختصار ودقة.",
+    "What can we learn?",
+    "Extracted lesson concisely.",
+    "مساحة القارئ والتأمل",
+    "ما السؤال أو الخاطرة التي تود تسجيلها هنا؟",
+    "Reader's reflection",
+    "What question or thought would you like to record here?"
+  ],
+  "ch2": [
+    "عنوان القصة التأملية الثانية",
+    "محتوى القصة أو الموقف العملي الثاني.",
+    "Second Reflective Story Title",
+    "The second story content.",
+    "ماذا نتعلم؟",
+    "العبرة المستفادة.",
+    "What can we learn?",
+    "Extracted lesson.",
+    "مساحة القارئ والتأمل",
+    "كيف توظف هذه الرؤية في حياتك؟",
+    "Reader's reflection",
+    "How do you apply this vision?"
+  ]
+};
+
+let current=0, english=false, readerSize=21, speechRate=1, themeIndex=0;
+const themes = ["", "theme-andalus", "theme-royal", "theme-blue"];
+const $ = id => document.getElementById(id);
+
+function render() {
+  $("tocList").innerHTML = "";
+  $("chapters").innerHTML = "";
+  
+  chapters.forEach((c, i) => {
+    const title = english ? c.en_title : c.ar_title;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + c.id;
+    a.textContent = title;
+    a.onclick = () => { current = i; updateProgress(); };
+    li.appendChild(a);
+    $("tocList").appendChild(li);
+
+    const sec = document.createElement("section");
+    sec.className = "section";
+    sec.id = c.id;
+
+    const h = document.createElement("h2");
+    h.textContent = title;
+    sec.appendChild(h);
+
+    const action = document.createElement("div");
+    action.className = "actions";
+    const read = document.createElement("button");
+    read.className = "small";
+    read.textContent = english ? "🔊 Read section" : "🔊 قراءة القسم";
+    read.onclick = () => readSection(i);
+    
+    const cap = document.createElement("button");
+    cap.className = "small";
+    cap.textContent = english ? "📸 Capture section" : "📸 التقاط القسم";
+    cap.onclick = () => captureElement(sec, title);
+
+    action.append(read, cap);
+    sec.appendChild(action);
+
+    const content = document.createElement("div");
+    content.className = "section-content";
+    (english ? c.en : c.ar).forEach(t => {
+      const p = document.createElement("p");
+      p.textContent = t;
+      content.appendChild(p);
+    });
+    sec.appendChild(content);
+
+    const story = lifeStories[c.id];
+    if (story) {
+      const panel = document.createElement("div");
+      panel.className = "life-panel";
+      
+      const heading = document.createElement("h3");
+      heading.textContent = english ? "From Real Life | A Story for Reflection and Learning" : "من الحياة | قصة للتأمل والتعلم";
+      panel.appendChild(heading);
+
+      const storyTitle = document.createElement("h4");
+      storyTitle.textContent = english ? story[2] : story[0];
+      panel.appendChild(storyTitle);
+
+      const storyText = document.createElement("p");
+      storyText.textContent = english ? story[3] : story[1];
+      panel.appendChild(storyText);
+
+      const learn = document.createElement("p");
+      learn.className = "life-label";
+      learn.textContent = english ? story[6] : story[4];
+      panel.appendChild(learn);
+
+      const lesson = document.createElement("p");
+      lesson.textContent = english ? story[7] : story[5];
+      panel.appendChild(lesson);
+
+      const prompt = document.createElement("p");
+      prompt.className = "life-label";
+      prompt.textContent = english ? story[10] : story[8];
+      panel.appendChild(prompt);
+
+      const question = document.createElement("p");
+      question.textContent = english ? story[11] : story[9];
+      panel.appendChild(question);
+
+      const area = document.createElement("textarea");
+      area.placeholder = english ? "Write your reflection here..." : "اكتب تأملك هنا...";
+      area.setAttribute("aria-label", question.textContent);
+
+      const saveKey = "book-reflection-" + c.id;
+      area.value = localStorage.getItem(saveKey) || "";
+      area.addEventListener("input", () => {
+        localStorage.setItem(saveKey, area.value);
+        note.textContent = english ? "Saved on this device" : "حُفظت إجابتك على هذا الجهاز";
+      });
+      panel.appendChild(area);
+
+      const note = document.createElement("div");
+      note.className = "save-note";
+      note.textContent = english ? "Your writing is saved in this browser on this device." : "تُحفظ كتابتك في هذا المتصفح على هذا الجهاز.";
+      panel.appendChild(note);
+
+      sec.appendChild(panel);
+    }
+    $("chapters").appendChild(sec);
+  });
+
+  $("tocTitle").textContent = english ? "Contents" : "فهرس المحتويات";
+  $("mainTitle").textContent = english ? "Interactive Book Template" : "قالب الكتاب التفاعلي الموسع";
+  $("subtitle").textContent = english ? "A flexible philosophical and reflective framework for publishing and digital reading" : "إطار فلسفي وتأملي مرن للنشر والقراءة الرقمية التفاعلية";
+  $("langBtn").textContent = english ? "العربية" : "🌐 English";
+  $("bannerText").textContent = english ? "Interactive Book Template | Vision and Authorship | Prepared by Rabab Mahmoud Al-Hayek | Lifex-AI Global Health Network" : "قالب الكتاب التفاعلي الموسع | رؤية المؤلف والأستاذ غازي سليم بكفلاوي | إعداد وتوسيع: المرشدة رباب محمود الحايك | Lifex-AI Global Health Network";
+  $("footerText").innerHTML = english ? "Prepared within Lifex-AI Global Health Network identity<br>Authorship and Vision: Ghazi Salim Bakfalawi · Editorial Preparation: Rabab Mahmoud Al-Hayek" : "تم إعداد هذه النسخة ضمن هوية Lifex-AI Global Health Network<br>الكاتب وصاحب الرؤية: الأستاذ غازي سليم بكفلاوي · إعداد وتوسيع: المرشدة رباب محمود الحايك";
+  
+  document.documentElement.lang = english ? "en" : "ar";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+  document.body.classList.toggle("english", english);
+  updateProgress();
+}
+
+function toggleLanguage() { english = !english; stopSpeech(); render(); }
+function toggleDark() { document.body.classList.toggle("dark"); }
+function cycleTheme() {
+  document.body.classList.remove(...themes.filter(Boolean));
+  themeIndex = (themeIndex + 1) % themes.length;
+  if (themes[themeIndex]) document.body.classList.add(themes[themeIndex]);
+}
+function fontSize(d) {
+  readerSize = Math.max(16, Math.min(30, readerSize + d));
+  document.documentElement.style.setProperty("--reader", readerSize + "px");
+}
+function toggleLayout() {
+  document.body.classList.toggle("horizontal");
+  $("layoutBtn").textContent = document.body.classList.contains("horizontal") ? "↕️ عرض عمودي" : "↔️ عرض أفقي";
+}
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progressFill").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+}
+window.addEventListener("scroll", updateProgress);
+
+function voicesLoad() {
+  if (!("speechSynthesis" in window)) return;
+  const s = $("voice"), old = s.value;
+  s.innerHTML = '<option value="">تلقائي</option>';
+  speechSynthesis.getVoices().forEach((v, i) => {
+    let o = document.createElement("option");
+    o.value = i;
+    o.textContent = v.name + " (" + v.lang + ")";
+    s.appendChild(o);
+  });
+  s.value = old;
+}
+if ("speechSynthesis" in window) {
+  voicesLoad();
+  speechSynthesis.onvoiceschanged = voicesLoad;
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("القراءة الصوتية غير مدعومة في هذا المتصفح");
+    return;
+  }
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = english ? "en-GB" : "ar-SA";
+  u.rate = speechRate;
+  let vs = speechSynthesis.getVoices(), v = $("voice").value;
+  if (v !== "" && vs[+v]) u.voice = vs[+v];
+  else {
+    let match = vs.find(x => english ? /^en/i.test(x.lang) : /^ar/i.test(x.lang));
+    if (match) u.voice = match;
+  }
+  speechSynthesis.speak(u);
+}
+
+function readSection(i) {
+  current = i;
+  speakText((english ? chapters[i].en_title : chapters[i].ar_title) + ". " + (english ? chapters[i].en : chapters[i].ar).join(". "));
+}
+
+function readCurrent() {
+  const visible = chapters.findIndex(c => {
+    let r = $(c.id).getBoundingClientRect();
+    return r.top < innerHeight * .55 && r.bottom > innerHeight * .25;
+  });
+  readSection(visible < 0 ? current : visible);
+}
+
+function readAll() {
+  speakText(chapters.map(c => (english ? c.en_title : c.ar_title) + ". " + (english ? c.en : c.ar).join(". ")).join(". "));
+}
+
+function pauseSpeech() {
+  if ("speechSynthesis" in window && speechSynthesis.speaking) speechSynthesis.pause();
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+async function captureElement(el, title) {
+  try {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(".actions").forEach(x => x.remove());
+    const style = getComputedStyle(el);
+    const w = Math.max(850, el.scrollWidth), h = el.scrollHeight + 50;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w+50}" height="${h}"><foreignObject x="10" y="10" width="${w+30}" height="${h-10}"><div xmlns="http://www.w3.org/199/xhtml" style="padding:24px;background:${style.backgroundColor};color:${style.color};font-family:Arial,sans-serif;line-height:2;direction:${english?"ltr":"rtl"}">${new XMLSerializer().serializeToString(clone)}</div></foreignObject></svg>`;
+    const blob = new Blob([svg], {type: "image/svg+xml;charset=utf-8"}), url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => {
+      let c = document.createElement("canvas");
+      c.width = w + 50; c.height = h;
+      let x = c.getContext("2d");
+      x.fillStyle = style.backgroundColor;
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      let a = document.createElement("a");
+      a.download = "کتاب-" + (title || "قسم") + ".png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); alert("تعذر التقاط الصورة."); };
+    img.src = url;
+  } catch(e) { alert("تعذر التقاط القسم."); }
+}
+
+function captureVisible() {
+  const el = chapters.map(c => $(c.id)).find(s => {
+    let r = s.getBoundingClientRect();
+    return r.top < innerHeight * .6 && r.bottom > innerHeight * .3;
+  });
+  captureElement(el || $("book"), "الصفحة");
+}
+
+function copyLink() {
+  if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => alert("تم نسخ الرابط"));
+  else alert("يمكنك نسخ الرابط من شريط العنوان");
+}
+
+render();
+</script>
+</body>
+</html>

@@ -266,6 +266,56 @@
       "cover": "🌱",
       "accent": "education",
       "order": 6
+    },
+    {
+      "id": "women-free-careers",
+      "title": {
+        "ar": "مهن نسوية حرة — موسوعة تفاعلية مع القراءة",
+        "en": "Women’s Independent Careers — Interactive Encyclopedia with Reading"
+      },
+      "author": {
+        "ar": "رباب محمود الحايك",
+        "en": "Rabab Mahmoud Elhaik"
+      },
+      "supervisor": {
+        "ar": "الأستاذ غازي سليم بكفلاوي",
+        "en": "Professor Ghazi Salim Bakfalawi"
+      },
+      "category": "education",
+      "tags": [
+        "مهن نسوية",
+        "العمل الحر",
+        "المهارات",
+        "القراءة الصوتية",
+        "الاستقلال الاقتصادي",
+        "التعلم المهني",
+        "women careers",
+        "freelance work",
+        "skills",
+        "text to speech",
+        "economic independence"
+      ],
+      "description": {
+        "ar": "موسوعة تعليمية تفاعلية تضم 13 مساراً مهنياً، مع خطوات تعلم عملية وأدوات وبداية منخفضة التكلفة والسلامة ومثال تطبيقي وخطوة إطلاق، إضافة إلى البحث والفهرس والقراءة الصوتية والطباعة.",
+        "en": "An interactive educational encyclopedia with 13 career pathways, practical learning steps, tools, low-cost starts, safety guidance, examples, launch steps, search, an index, text-to-speech and printing."
+      },
+      "routes": {
+        "ar": "women-free-careers/index.html",
+        "en": "women-free-careers/index.html"
+      },
+      "companionFiles": [
+        "women-free-careers/اقرئي-أولاً.txt",
+        "women-free-careers/القالب-الأصلي-LifexAI.html"
+      ],
+      "format": "HTML",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "status": "available",
+      "cover": "🧵",
+      "accent": "education",
+      "order": 7
     }
   ]
 }

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهن نسوية حرة | Lifex-AI</title>
+<style>
+:root{--bg:#f4efe5;--paper:#fffdf8;--ink:#292b29;--accent:#7a5947;--line:#d9c9b9;--soft:#eee4d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+body.dark{--bg:#171a1b;--paper:#222729;--ink:#f2eee8;--accent:#d7b18f;--line:#485052;--soft:#303638}
+.banner{background:#382c27;color:#fff0df;white-space:nowrap;overflow:hidden;padding:9px;font-weight:bold}.banner span{display:inline-block;min-width:100%;animation:move 23s linear infinite}@keyframes move{to{transform:translateX(-100%)}}
+header{background:linear-gradient(135deg,#e8d9c9,#faf4eb);color:#392d27;padding:34px 18px;text-align:center;border-bottom:5px solid var(--accent)}body.dark header{background:#302b28;color:#f5e9dc}
+h1{font-size:clamp(30px,5vw,48px);margin:5px}header p{margin:5px}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px;display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);justify-content:center}
+.toolbar select{font:inherit;max-width:190px;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--paper);color:var(--ink)}
+button,input{font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--paper);color:var(--ink)}button{cursor:pointer}button:hover{background:var(--soft)}
+.wrap{max-width:1150px;margin:auto;padding:16px}.layout{display:grid;grid-template-columns:270px 1fr;gap:16px}.side,.content,.intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.side{align-self:start;position:sticky;top:76px;max-height:80vh;overflow:auto}.side a{display:block;padding:7px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px}.card h3{margin:0;color:var(--accent)}
+section{scroll-margin-top:90px}.career{margin:15px 0;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.career h2{color:var(--accent);margin-top:0}.career h3{margin-bottom:3px}.career li{margin:4px 0}.tag{display:inline-block;background:var(--soft);padding:2px 9px;border-radius:20px;font-size:.9em}
+.note{background:var(--soft);padding:12px;border-radius:9px}.hidden{display:none}.small{font-size:.9em;color:inherit;opacity:.85}textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+footer{text-align:center;padding:28px;border-top:2px dashed var(--line);margin-top:25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.wrap{padding:9px}.toolbar{position:static}}
+@media print{.toolbar,.side,.banner button{display:none}body{background:white;color:black}.layout{display:block}.career{break-inside:avoid}}
+</style></head><body>
+<div class="banner"><span id="banner">Lifex-AI Global Health Network / alroohacadimy999 — مكتبة مهن نسوية حرة — تعليم ومهارة واستقلال اقتصادي</span></div>
+<header><h1 id="title">مهن نسوية حرة</h1><p id="subtitle">موسوعة تعليمية تفاعلية من التعلّم الأول إلى تأسيس العمل الحر</p>
+<p><b>الكاتبة والمرشدة: رباب محمود الحايك</b></p><p><b>المشرف: الأستاذ غازي سليم بكفلاوي</b></p><p><b>Lifex-AI Global Health Network</b></p></header>
+<div class="toolbar">
+<button onclick="toggleLang()" id="lang">🌐 English</button><button onclick="document.body.classList.toggle('dark')">🌙 ليل / نهار</button>
+<button onclick="font(1)">تكبير الخط +</button><button onclick="font(-1)">تصغير الخط −</button>
+<button onclick="speakBook()">🔊 قراءة الموسوعة كاملة</button>
+<button onclick="speakCurrentChapter()">📖 قراءة الفصل الحالي</button>
+<button onclick="pauseReading()">⏸ إيقاف مؤقت</button>
+<button onclick="resumeReading()">▶ متابعة</button>
+<button onclick="stopReading()">⏹ إنهاء القراءة</button>
+<label class="small" for="voiceGender">نوع الصوت</label>
+<select id="voiceGender" onchange="applyVoicePreference()">
+<option value="auto">تلقائي</option><option value="female">صوت نسائي</option><option value="male">صوت رجالي</option>
+</select>
+<label class="small" for="voiceSelect">الصوت المتاح</label>
+<select id="voiceSelect" aria-label="اختيار الصوت" onchange="applyVoicePreference(false)"><option value="">تحميل الأصوات...</option></select>
+<label class="small" for="readSpeed">السرعة</label>
+<select id="readSpeed" aria-label="سرعة القراءة">
+<option value="0.75">بطيئة</option><option value="0.9">هادئة</option><option value="1" selected>طبيعية</option><option value="1.15">أسرع قليلاً</option><option value="1.35">سريعة</option><option value="1.5">سريعة جداً</option>
+</select>
+<button onclick="window.print()">طباعة / PDF</button><button onclick="showAll()">إظهار جميع الفروع</button>
+<input id="search" placeholder="ابحثي عن مهنة أو مهارة..." oninput="searchCareer(this.value)">
+</div>
+<div class="wrap">
+<div class="intro"><h2>رسالة الموسوعة</h2><p>هذه الموسوعة دليل عملي يساعد المرأة على اكتشاف مسارات العمل الحر، واختيار مهارة قابلة للتعلم، والتدرّب عليها، وفهم أدواتها وتكاليفها ومخاطرها، ثم اختبار مشروع صغير قبل التوسع. لا تفترض الموسوعة أن جميع النساء يملكن الموارد نفسها؛ لذلك تقترح بدايات متدرجة وتراعي اختلاف الوقت والقدرة والبيئة وإمكانية الوصول.</p>
+<p class="note"><b>تنبيه مهم:</b> المحتوى تعليمي عام وليس بديلاً عن التدريب المهني أو التراخيص المحلية. تختلف شروط الطعام والتجميل والضرائب والعمل المنزلي من بلد إلى آخر. تحققي من الجهات الرسمية قبل تقديم خدمة منظمة أو بيع منتج خاضع للرقابة.</p></div>
+<div class="layout"><nav class="side"><h3>فهرس المكتبة</h3><div id="toc"></div><hr><a href="#business">من المهارة إلى المشروع</a><a href="#finance">التسعير والمال</a><a href="#safety">السلامة والحقوق</a><a href="#access">إتاحة العمل للجميع</a><a href="#plan">خطة الانطلاق</a></nav>
+<main class="content"><h2>الأقسام المهنية</h2><div class="cards" id="cards"></div><div id="chapters"></div>
+<section class="career" id="business"><h2>من المهارة إلى مشروع مستدام</h2><ol><li><b>اكتشاف الحاجة:</b> تحدثي إلى عميلات محتملات وحددي مشكلة حقيقية لا مجرد فكرة تعجبك.</li><li><b>اختبار صغير:</b> اصنعي نموذجاً أو قدمي خدمة تجريبية محدودة قبل شراء مخزون.</li><li><b>تحديد العميلة:</b> من تحتاج الخدمة؟ وما الذي يجعلها تختارك؟</li><li><b>عرض واضح:</b> اكتبي ما تقدمينه وما لا تقدمينه، والمدة والسعر وشروط التعديل.</li><li><b>سجل بسيط:</b> دوّني كل طلب وإيراد ومصروف ووقت عمل.</li><li><b>تحسين تدريجي:</b> اطلبي رأياً محدداً، وغيّري خطوة واحدة في كل مرة.</li></ol><h3>قائمة تحقق قبل أول طلب</h3><label><input type="checkbox"> أعرف مهارتي وحدود خبرتي.</label><br><label><input type="checkbox"> حسبت الخامات والوقت والتغليف.</label><br><label><input type="checkbox"> اتفقت على المواصفات والسعر والموعد.</label><br><label><input type="checkbox"> أعددت طريقة دفع وتسليم آمنة.</label></section>
+<section class="career" id="finance"><h2>التسعير والإدارة المالية</h2><p>السعر المستدام لا يساوي ثمن الخامات وحدها. استخدمي معادلة مبدئية:</p><p class="note"><b>سعر البيع = الخامات + التغليف + المصاريف المباشرة + قيمة وقت العمل + هامش مناسب للمخاطر والتطوير.</b></p><p>احسبي وقت التواصل والتجهيز والتنظيف والتوصيل والتعديلات. افصلي مال المشروع عن المصروف الشخصي قدر الإمكان، واحتفظي بسجل وإيصالات، ولا تعدي بربح مضمون.</p></section>
+<section class="career" id="safety"><h2>السلامة والحقوق المهنية</h2><ul><li>لا تدفعي رسوماً للحصول على وظيفة قبل التحقق من الجهة والعقد.</li><li>لا تشاركي كلمات المرور أو رموز التحقق أو بيانات مصرفية حساسة.</li><li>استخدمي اتفاقاً مكتوباً يوضح العمل والأجر والموعد والملكية الفكرية.</li><li>التزمي بقواعد الصحة والسلامة والتراخيص وحماية المستهلك في بلدك.</li><li>لا تقدمي نصائح طبية أو قانونية أو مالية متخصصة خارج مؤهلاتك.</li><li>احترمي خصوصية العميلات ولا تنشري صورهن أو بياناتهن دون موافقة.</li></ul></section>
+<section class="career" id="access"><h2>إتاحة العمل للنساء ذوات الإعاقة</h2><p>يمكن تكييف كثير من المهن بحسب رغبة الشخص وقدراته وبيئة العمل، ولا توجد مهنة واحدة تناسب الجميع. من أمثلة التكييف: قارئ شاشة ولوحة مفاتيح مناسبة، أوامر صوتية، أدوات ذات مقابض مريحة، طاولة قابلة للتعديل، إضاءة وتكبير، تعليمات مكتوبة واضحة، تقسيم المهام إلى خطوات، والعمل عن بعد عند ملاءمته. ينبغي سؤال صاحبة العمل عن التيسير الذي تحتاجه بدلاً من افتراضه.</p></section>
+<section class="career" id="plan"><h2>خطة انطلاق عملية خلال 30 يوماً</h2><ol><li>الأيام 1–3: اختاري مجالاً واحداً واطلعي على متطلباته.</li><li>الأيام 4–10: تعلمي الأساسيات من مصدر موثوق ودوّني ما تحتاجين إلى إتقانه.</li><li>الأيام 11–17: نفذي نموذجاً أو خدمة تدريبية واطلبي ملاحظات.</li><li>الأيام 18–22: احسبي التكلفة والسعر واكتبي شروط الخدمة.</li><li>الأيام 23–26: جهزي صوراً أو ملف أعمال مع احترام الخصوصية.</li><li>الأيام 27–30: اختبري عرضاً محدوداً، وراجعي النتائج قبل التوسع.</li></ol><h3>دفتر تأمل وخطة شخصية</h3><p>ما المهارة التي أريد تعلمها؟ ما أول خطوة صغيرة أستطيع تنفيذها؟ ما الدعم أو التيسير الذي أحتاجه؟</p><textarea id="journal" placeholder="اكتبي خطتك هنا..."></textarea><p class="small" id="saved">تُحفظ الملاحظات محلياً في هذا المتصفح على هذا الجهاز.</p></section>
+</main></div></div>
+<footer>إعداد وتوسيع: المرشدة رباب محمود الحايك | الإشراف: الأستاذ غازي سليم بكفلاوي<br>Lifex-AI Global Health Network / alroohacadimy999<br><span class="small">موسوعة تعليمية متجددة — راجعي الأنظمة المحلية والمراجع المهنية قبل التطبيق.</span></footer>
+<script>
+const careers=[{"id": "career1", "ar": "الخياطة والتفصيل", "en": "Sewing & Tailoring", "desc": "من القياس إلى الباترون والقص والخياطة والتشطيب وإصلاح الملابس.", "desc_en": "From measurements and pattern drafting to cutting, sewing, finishing and alterations.", "steps": ["التعرّف إلى ماكينة الخياطة وأجزائها، وضبط الخيط والإبرة وشدّ الغرزة.", "أخذ القياسات الأساسية وتسجيلها بدقة، مع مراعاة الراحة وسهولة الحركة.", "قراءة الباترون أو رسم نموذج بسيط، ثم تجربة القص على قماش رخيص قبل القماش النهائي.", "تنفيذ خط مستقيم ومنحنيات وسحّاب وثنية وحاشية، ثم فحص المتانة والتشطيب.", "إنشاء نماذج أعمال مصوّرة، وتحديد السعر وفق الوقت والخامات والتعديلات."], "steps_en": ["Learn machine parts, threading, needle choice and stitch tension.", "Take and record accurate measurements while prioritising comfort and movement.", "Read or draft a simple pattern; test on inexpensive fabric before cutting the final cloth.", "Practise straight seams, curves, zips, hems and durable finishing.", "Photograph a portfolio and price work using materials, time and alteration needs."], "tools": "ماكينة مناسبة، مقص قماش، شريط قياس، طباشير، دبابيس، إبر وخيوط، مسطرة وباترونات.", "cost": "آلة خياطة مستعملة بحالة جيدة أو استعارة آلة للتدريب؛ ابدئي بخدمات الإصلاح والتقصير قبل شراء معدات إضافية.", "safety": "لا تضغطي على القدم أو اليد عند الألم؛ استخدمي إضاءة جيدة وتهوية، واحفظي الإبر والمقصات بعيداً عن الأطفال.", "example": "تقصير البنطال، إصلاح فتق، تعديل فستان، ثم الانتقال إلى قطع بسيطة حسب الطلب.", "launch": "ابدئي بعينة واحدة متقنة، صوّريها، احسبي التكلفة والوقت، ثم اطلبي موافقة مكتوبة على المقاس والسعر وموعد التسليم."}, {"id": "career2", "ar": "التطريز والأشغال النسيجية", "en": "Embroidery & Textile Crafts", "desc": "تطريز يدوي وآلي، زخرفة، كروشيه، حياكة وإكسسوارات قماشية.", "desc_en": "Hand and machine embroidery, crochet, knitting and textile accessories.", "steps": ["التدرّب على أنواع الغرز الأساسية وتثبيت القماش في الطارة.", "اختيار الخيط والإبرة والقماش المتوافق، وتجربة الألوان على قصاصة.", "قراءة مخطط غرزة أو تصميم وحدة زخرفية أصلية.", "حساب زمن القطعة وكلفة الخامات، وتوحيد جودة الحواف والعقد.", "تطوير منتجات صغيرة قابلة للشحن مثل الحقائب والأغطية والهدايا."], "steps_en": ["Practise basic stitches and secure fabric in a hoop.", "Match thread, needle and fabric; test colours on a scrap.", "Read a stitch chart or create an original motif.", "Calculate labour and material costs and standardise finishing.", "Develop small shippable items such as bags, covers and gifts."], "tools": "طارة، إبر، خيوط، مقص صغير، قماش، سنارة أو إبر حياكة، مخططات.", "cost": "ابدئي بمشروع صغير وخامات قليلة؛ لا تشتري مخزوناً كبيراً قبل اختبار الطلب.", "safety": "انتبهي لوضعية الرقبة والعينين وخذي استراحات قصيرة متكررة.", "example": "علامة كتاب مطرزة، مفرش صغير، حقيبة كروشيه، هدية باسم مخصص.", "launch": "اعرضي صوراً واضحة من الأمام والخلف، واكتبي المقاس والخامة ومدة الإنجاز وخيارات التخصيص."}, {"id": "career3", "ar": "الطهي والمخبوزات المنزلية", "en": "Home Cooking & Baking", "desc": "إنتاج منزلي منظم للأطعمة والمخبوزات مع سلامة غذائية وتكلفة واضحة.", "desc_en": "Small-scale home food production with food safety and cost control.", "steps": ["اختيار قائمة محدودة من منتجات تتقنينها، وتوحيد الوصفة بالوزن لا بالتقدير فقط.", "تعلم النظافة الشخصية وغسل اليدين ومنع التلوث المتبادل وفصل النيء عن المطبوخ.", "تسجيل المكونات ومسببات الحساسية وتاريخ الإنتاج وظروف الحفظ.", "حساب تكلفة الحصة والتغليف والطاقة والتوصيل والوقت والهدر.", "اختبار الطلبات المسبقة والالتزام بالقوانين المحلية لتسجيل نشاط الطعام."], "steps_en": ["Choose a small menu and standardise recipes by weight.", "Learn hygiene, handwashing, cross-contamination prevention and raw/cooked separation.", "Record ingredients, allergens, production date and storage conditions.", "Cost portions, packaging, energy, delivery, labour and waste.", "Test pre-orders and comply with local food-business registration rules."], "tools": "ميزان مطبخ، أدوات قياس، أوعية غذائية، ميزان حرارة للطعام، عبوات مناسبة وملصقات.", "cost": "ابدئي بمنتج أو اثنين وبالطلب المسبق لتقليل الهدر؛ لا تشتري معدات تجارية قبل ثبوت الحاجة.", "safety": "اتبعي إرشادات سلامة الغذاء المحلية، وصرّحي بمسببات الحساسية ولا تقدمي ادعاءات صحية غير مثبتة.", "example": "علبة مخبوزات أسبوعية أو وجبة منزلية محددة مع بيان المكونات والحساسية.", "launch": "اعملي بطاقة منتج تشمل الوزن والمكونات والحساسية والسعر وموعد التسليم وسياسة الإلغاء."}, {"id": "career4", "ar": "الحرف اليدوية وإعادة التدوير", "en": "Handicrafts & Upcycling", "desc": "تحويل الخامات المتاحة إلى منتجات نافعة وجميلة قابلة للبيع.", "desc_en": "Turning accessible materials into useful, attractive products.", "steps": ["اختيار خامة آمنة ومتوفرة مثل الورق أو القماش أو الخشب الخفيف.", "رسم نموذج أولي وتحديد الأبعاد قبل القص أو التجميع.", "تعلم القص واللصق والتثبيت والتشطيب واختبار تحمل المنتج.", "إعادة استخدام المواد النظيفة فقط وتجنب المواد المجهولة أو الخطرة.", "تغليف المنتج وشرح طريقة العناية به ومصدر المواد عند الحاجة."], "steps_en": ["Choose safe, accessible materials such as paper, fabric or lightweight wood.", "Sketch a prototype and define dimensions before cutting or assembly.", "Practise cutting, bonding, fastening, finishing and durability checks.", "Reuse only clean materials; avoid unknown or hazardous substances.", "Package the item and explain care instructions and material sources."], "tools": "مسطرة، مقص، أدوات قص آمنة، لاصق مناسب، خامات نظيفة، قفازات عند الحاجة.", "cost": "استفيدي من بقايا الأقمشة والورق النظيف؛ احسبي وقت الفرز والتنظيف ضمن التكلفة.", "safety": "استخدمي أدوات القص على سطح ثابت، ووفري تهوية عند استعمال المواد اللاصقة.", "example": "منظمات مكتبية، أكياس قماش، بطاقات وهدايا، ديكور منزلي بسيط.", "launch": "اختبري المنتج عملياً قبل عرضه، ولا تبيعي منتجاً قد ينكسر أو يسبب جرحاً."}, {"id": "career5", "ar": "التجميل والعناية الشخصية", "en": "Beauty & Personal Care", "desc": "خدمات تجميل غير طبية وفق التدريب والنظافة والترخيص المحلي.", "desc_en": "Non-medical beauty services with training, hygiene and local compliance.", "steps": ["تحديد نطاق الخدمة: تصفيف، عناية أظافر، مكياج أو عناية تجميلية غير طبية.", "التدرب على الأدوات والتقنيات من خلال برنامج موثوق وممارسة بإشراف عند اللزوم.", "تنظيف وتعقيم الأدوات وفق نوعها وتعليمات الشركة، واستخدام أدوات أحادية الاستخدام حيث يلزم.", "إجراء استشارة حساسية وموانع الخدمة وتوثيق موافقة العميلة.", "تسعير الخدمة والمواد والوقت وتوفير سياسة واضحة للحجز والإلغاء."], "steps_en": ["Define the service scope: styling, nails, makeup or non-medical beauty care.", "Train with a credible programme and supervised practice where needed.", "Clean and disinfect tools according to their type and manufacturer instructions; use single-use items when required.", "Check allergies and contraindications, and obtain informed consent.", "Price time and supplies and publish clear booking and cancellation policies."], "tools": "أدوات مهنية مناسبة، مستلزمات تنظيف وتعقيم، إضاءة، مناشف نظيفة وسجل مواعيد.", "cost": "ابدئي بخدمة واحدة بعد التدريب؛ لا تستخدمي أجهزة أو مواد كيميائية مجهولة.", "safety": "لا تشخّصي الأمراض الجلدية ولا تعالجيها؛ أحِيلي الحالات غير المعتادة إلى مختص صحي، والتزمي بالتراخيص.", "example": "مكياج مناسبات، تصفيف بسيط، عناية أظافر أساسية ضمن حدود التدريب.", "launch": "أنشئي ملف خدمة يوضح المؤهلات والنطاق والسعر والنظافة والوقت والنتيجة المتوقعة دون مبالغة."}, {"id": "career6", "ar": "التصميم والخياطة الرقمية", "en": "Digital Design & Printables", "desc": "تصميم بطاقات وملصقات وقوالب ومنتجات رقمية قابلة للتنزيل.", "desc_en": "Designing cards, labels, templates and downloadable digital products.", "steps": ["تعلم مبادئ التكوين والتباين والمحاذاة والتسلسل البصري.", "اختيار برنامج تصميم مناسب وتعلم التصدير بصيغ PDF وPNG وSVG حسب الاستخدام.", "إنتاج نماذج أصلية وتجنب نسخ الشعارات والخطوط والصور دون ترخيص.", "تجربة الطباعة على أحجام مختلفة والتحقق من الهوامش ووضوح النص.", "تحديد ترخيص الاستخدام وشروط التعديل والتسليم الرقمي."], "steps_en": ["Learn composition, contrast, alignment and visual hierarchy.", "Use an appropriate design tool and export PDF, PNG or SVG for the intended use.", "Create original work and avoid unlicensed logos, fonts or images.", "Test print sizes, margins and text legibility.", "Define usage licences, revision limits and digital delivery terms."], "tools": "حاسوب أو جهاز لوحي، برنامج تصميم، اتصال إنترنت، عينات طباعة اختيارية.", "cost": "يمكن البدء بأدوات مجانية؛ استثمري في البرامج المدفوعة بعد وجود احتياج فعلي.", "safety": "احمي ملفات العميلات وبياناتهن، واحتفظي بنسخ احتياطية ولا تشاركيها دون إذن.", "example": "دعوات، قوائم أسعار، منشورات توعوية، قوالب تنظيم ومخططات.", "launch": "جهزي ثلاث عينات متنوعة، واكتبي بوضوح عدد التعديلات والملفات النهائية وحقوق الاستخدام."}, {"id": "career7", "ar": "التسويق وإدارة المتاجر الصغيرة", "en": "Marketing & Small Shop Management", "desc": "إدارة متجر منزلي أو صفحة بيع وخدمة العملاء والمخزون.", "desc_en": "Managing a home shop, sales page, customer service and stock.", "steps": ["اختيار جمهور واضح ومشكلة حقيقية يحلها المنتج.", "كتابة وصف صادق يذكر المقاس والخامة والاستخدام والسعر.", "تصوير المنتج بإضاءة جيدة وإظهار العيوب أو الاختلافات الطبيعية.", "تنظيم الطلبات والمخزون والمدفوعات والشحن وسجل المصروفات.", "قياس النتائج: عدد الاستفسارات والتحويلات والمرتجعات وربحية كل منتج."], "steps_en": ["Choose a clear audience and a real problem your product solves.", "Write honest descriptions covering size, material, use and price.", "Photograph products clearly and disclose natural variations or defects.", "Track orders, stock, payments, shipping and expenses.", "Measure enquiries, conversion, returns and profit per product."], "tools": "هاتف بكاميرا، دفتر أو جدول، وسيلة دفع آمنة، مواد تغليف.", "cost": "ابدئي بقناة بيع واحدة وجدول بسيط؛ تجنبي شراء إعلانات قبل اختبار المنتج.", "safety": "احذري الروابط الاحتيالية ولا تشاركي كلمات المرور أو رموز التحقق؛ تحققي من قوانين حماية المستهلك.", "example": "متجر محدود لمنتجاتك أو صفحة طلبات محلية.", "launch": "اكتبي سياسة بيع واستبدال وتسليم واضحة واحتفظي بسجل لكل عملية."}, {"id": "career8", "ar": "التعليم والدروس والمهارات", "en": "Tutoring & Skills Teaching", "desc": "تقديم دروس أو ورش في مهارة تتقنينها، حضورياً أو عن بعد.", "desc_en": "Teaching a skill through lessons or workshops, in person or online.", "steps": ["اختيار مادة تتقنينها فعلاً وتحديد الفئة ومستوى البداية.", "تقسيم المهارة إلى أهداف صغيرة قابلة للقياس.", "إعداد شرح عملي ونموذج وتمرين وتغذية راجعة.", "تكييف المواد للمتعلمات ذوات الإعاقة باستخدام نص واضح وصوت ووصف صور.", "تقييم التعلم دون وعود بشهادات غير معتمدة."], "steps_en": ["Teach a subject you genuinely know and define learner level.", "Break the skill into measurable small outcomes.", "Prepare a demonstration, practice task and constructive feedback.", "Make materials accessible with clear text, audio and image descriptions.", "Assess learning without promising unaccredited qualifications."], "tools": "مواد تعليمية، هاتف أو حاسوب، اتصال، مساحة مناسبة أو منصة اجتماع.", "cost": "ابدئي بورشة قصيرة تجريبية، ثم حسّني المحتوى بناءً على التغذية الراجعة.", "safety": "احمي خصوصية المتعلمات، واطلبي موافقة قبل تصوير الدروس أو نشر الأعمال.", "example": "ورشة أساسيات الخياطة أو جلسات دعم دراسي أو تدريب على برنامج.", "launch": "قدمي وصفاً للمخرجات والمدة والمتطلبات والسعر، وميّزي بين شهادة حضور وشهادة مهنية معتمدة."}, {"id": "career9", "ar": "الزراعة المنزلية والنباتات", "en": "Home Gardening & Plants", "desc": "إكثار النباتات والعناية بها وإنتاج شتلات أو منتجات زراعية صغيرة.", "desc_en": "Plant propagation, care and small-scale seedling production.", "steps": ["التعرف إلى احتياجات الضوء والماء والتربة لكل نبات.", "اختيار نباتات مناسبة للمناخ والمساحة وعدم الإفراط في الري.", "تعلم الإكثار بالبذور أو العقل وفق نوع النبات.", "تسجيل مواعيد الري والتسميد وملاحظة الآفات دون استخدام مبيدات عشوائية.", "تغليف الشتلات وبيان نوعها واحتياجاتها وتعليمات العناية."], "steps_en": ["Understand light, water and soil needs for each plant.", "Choose plants suited to climate and space; avoid overwatering.", "Learn seed or cutting propagation appropriate to the species.", "Record watering and feeding; identify pests without random pesticide use.", "Label seedlings with species, needs and care instructions."], "tools": "أصص، تربة مناسبة، أدوات يدوية، بخاخ ماء، بذور أو شتلات موثوقة.", "cost": "ابدئي بعدد قليل من النباتات السهلة وتعلمي من دورة نمو كاملة.", "safety": "ارتدي قفازات عند التعامل مع تربة أو مواد زراعية، واحفظي الأسمدة بعيداً عن الأطفال والحيوانات.", "example": "شتلات منزلية، نباتات زينة، أعشاب صالحة للأكل وفق الإرشادات المحلية.", "launch": "اختبري نسبة نجاح الإكثار واحسبي فاقد الشتلات قبل تحديد السعر."}, {"id": "career10", "ar": "الخدمات المكتبية والمساعدة الافتراضية", "en": "Admin & Virtual Assistance", "desc": "تنظيم المواعيد والملفات والكتابة وإدخال البيانات وخدمة العملاء عن بعد.", "desc_en": "Remote scheduling, file organisation, writing, data entry and customer support.", "steps": ["إتقان البريد الإلكتروني والجداول ومعالجة النصوص وإدارة الملفات.", "كتابة رسائل واضحة وتنظيم المواعيد ومحاضر الاجتماعات.", "التدرب على إدخال البيانات ومراجعتها وتقليل الأخطاء.", "الاتفاق على نطاق العمل وساعات التوفر والمهل والسرية.", "إنشاء نماذج أعمال وهمية لا تحتوي بيانات أشخاص حقيقيين."], "steps_en": ["Use email, spreadsheets, word processing and file management confidently.", "Write clear messages and organise calendars and meeting notes.", "Practise accurate data entry and quality checks.", "Agree scope, availability, deadlines and confidentiality.", "Build sample work using fictional data only."], "tools": "حاسوب أو هاتف مناسب، إنترنت، برامج مكتبية، سماعة عند الحاجة.", "cost": "يمكن البدء بأدوات مجانية؛ لا تدفعي رسوماً للحصول على وظيفة قبل التحقق من الجهة.", "safety": "لا ترسلي وثائق الهوية أو بيانات مصرفية لجهة غير موثوقة، ولا تدخلي بيانات حساسة دون صلاحية.", "example": "تنسيق ملفات، تفريغ صوتي، إدخال بيانات عامة، متابعة مواعيد.", "launch": "جهزي قائمة خدمات وأسعاراً تجريبية ونموذجاً لاتفاق عمل يحدد السرية والتسليم."}, {"id": "career11", "ar": "الكتابة والترجمة وصناعة المحتوى", "en": "Writing, Translation & Content", "desc": "كتابة وتحرير وترجمة محتوى واضح وأصيل وفق الاختصاص واللغة.", "desc_en": "Writing, editing and translating clear original content within one's competence.", "steps": ["تحديد مجال الكتابة ومستوى اللغة ونوع الجمهور.", "البحث والتحقق من المصادر وتسجيل المراجع وتواريخ الاطلاع.", "التمييز بين الترجمة الحرفية ونقل المعنى والسياق.", "مراجعة النص لغوياً والتحقق من الأسماء والأرقام والاقتباسات.", "الاتفاق على عدد الكلمات والجولات والحقوق وموعد التسليم."], "steps_en": ["Choose a writing niche, language level and audience.", "Research carefully and record sources and access dates.", "Translate meaning and context rather than word-for-word only.", "Proofread and verify names, figures and quotations.", "Agree word count, revision rounds, rights and delivery date."], "tools": "حاسوب أو هاتف، قاموس موثوق، محرر نصوص، أدوات تدقيق.", "cost": "ابدئي بنماذج قصيرة أصلية؛ لا تشتري اشتراكات قبل الحاجة.", "safety": "لا تختلقي مراجع أو خبرات، ولا تترجمي وثائق قانونية أو طبية متخصصة دون كفاءة مناسبة.", "example": "مقالات تعريفية، وصف منتجات، تحرير نصوص، ترجمة عامة ضمن القدرة.", "launch": "أنشئي ملف أعمال يوضح عيناتك ومجالاتك واللغات التي تتقنينها وحدود الخدمة."}, {"id": "career12", "ar": "التصوير والمنتجات المرئية", "en": "Photography & Visual Products", "desc": "تصوير المنتجات والأعمال والحرف وإنتاج صور تسويقية.", "desc_en": "Product and craft photography for clear visual presentation.", "steps": ["تعلم الضوء الطبيعي والخلفية البسيطة وتوازن اللون الأبيض.", "تنظيف عدسة الهاتف وتثبيت الجهاز واختيار زاوية تظهر المنتج بصدق.", "تصوير تفاصيل الخامة والحجم والاستخدام دون تضليل.", "تحرير خفيف يحافظ على اللون الحقيقي وعدم إخفاء العيوب المؤثرة.", "تنظيم الملفات وأخذ موافقة الأشخاص قبل تصويرهم أو نشر صورهم."], "steps_en": ["Learn natural light, simple backgrounds and white balance.", "Clean the lens, stabilise the device and choose honest angles.", "Show material, scale and use without misleading viewers.", "Edit lightly while preserving true colour and relevant imperfections.", "Organise files and obtain consent before photographing or publishing people."], "tools": "هاتف أو كاميرا، حامل بسيط، خلفية محايدة، مصدر ضوء.", "cost": "يمكن البدء بالهاتف وضوء النافذة؛ لا حاجة لاستوديو مكلف في البداية.", "safety": "احترمي الخصوصية وحقوق الصور، ولا تنشري وجوه الأطفال دون موافقة ولي الأمر.", "example": "تصوير منتجات منزلية، كتالوج صغير، صور لحرف ومشاريع محلية.", "launch": "قدمي ثلاث صور تجريبية لكل منتج مع تسليم الملفات المتفق عليها."}, {"id": "career13", "ar": "الخدمات المنزلية والتنظيم", "en": "Home Organisation & Services", "desc": "تنظيم المساحات والفرز والتخزين وخدمات منزلية آمنة ضمن المهارة.", "desc_en": "Space organisation, decluttering, storage and safe household services.", "steps": ["تحديد نوع الخدمة وحدودها والمساحة والوقت المطلوب.", "الاستماع إلى احتياجات الأسرة واحترام خصوصية المنزل وممتلكاته.", "تصنيف الأشياء بموافقة أصحابها وعدم التخلص من شيء دون إذن صريح.", "استخدام أدوات تنظيف آمنة واتباع تعليمات الملصقات وعدم خلط المواد الكيميائية.", "تحديد السعر والمواد والتنقل والمسؤولية قبل بدء العمل."], "steps_en": ["Define the service, scope, space and time required.", "Listen to household needs and respect privacy and belongings.", "Sort items with consent; never discard anything without explicit permission.", "Use cleaning products safely; follow labels and never mix chemicals.", "Agree price, supplies, travel and responsibilities before starting."], "tools": "قفازات مناسبة، أدوات تنظيم، ملصقات وصناديق، مواد تنظيف معروفة عند الحاجة.", "cost": "ابدئي بخدمة تنظيم واحدة؛ لا تشتري مخزون صناديق قبل معرفة قياسات المكان.", "safety": "لا تخلطي المبيض مع الأمونيا أو الأحماض؛ وفري تهوية واتبعي تعليمات المنتج.", "example": "تنظيم خزانة، ترتيب مساحة عمل، فرز أوراق بموافقة أصحابها.", "launch": "استخدمي قائمة قبل/بعد بموافقة العميلة، وحددي ما يدخل في الخدمة وما لا يدخل."}];
+let english=false,fs=18;
+function el(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
+function render(){
+ const toc=document.getElementById('toc'),cards=document.getElementById('cards'),chap=document.getElementById('chapters');toc.innerHTML=cards.innerHTML=chap.innerHTML='';
+ careers.forEach((c,i)=>{
+ let name=english?c.en:c.ar,desc=english?c.desc_en:c.desc;
+ let a=el('a',`${i+1}. ${name}`);a.href='#'+c.id;toc.append(a);
+ let card=el('div','');card.className='card';card.append(el('h3',name),el('p',desc));let b=el('button',english?'Open pathway':'افتحي المسار');b.onclick=()=>document.getElementById(c.id).scrollIntoView({behavior:'smooth'});card.append(b);cards.append(card);
+ let s=el('section','');s.id=c.id;s.className='career';s.append(el('h2',`${i+1}. ${name}`),el('p',desc));
+ let readBtn=el('button',english?'🔊 Read this chapter':'🔊 قراءة هذا الفصل');
+ readBtn.type='button';readBtn.onclick=()=>speakElement(s);s.append(readBtn);
+ s.append(el('h3',english?'Learning pathway':'المسار التعليمي'));
+ let ul=el('ol','');(english?c.steps_en:c.steps).forEach(x=>ul.append(el('li',x)));s.append(ul);
+ const fields=english?[['Tools',c.tools],['Low-cost start',c.cost],['Safety',c.safety],['First product/service',c.example],['First steps to launch',c.launch]]:[['الأدوات والخامات',c.tools],['بداية قليلة التكلفة',c.cost],['السلامة والتنبيهات',c.safety],['مثال تطبيقي',c.example],['خطوة عملية للبدء',c.launch]];
+ fields.forEach(([h,v])=>{s.append(el('h3',h),el('p',v))});
+ let label=el('label',english?'My practice notes':'ملاحظاتي وتطبيقي');let ta=document.createElement('textarea');ta.placeholder=english?'Record practice, questions and progress...':'سجلي التدريب والأسئلة والتقدم...';let key='lifex-free-career-'+c.id;ta.value=localStorage.getItem(key)||'';ta.addEventListener('input',()=>localStorage.setItem(key,ta.value));s.append(label,ta);chap.append(s);
+ });
+ document.getElementById('title').textContent=english?'Women’s Independent Trades':'مهن نسوية حرة';
+ document.getElementById('subtitle').textContent=english?'An interactive practical encyclopedia — from first skill to independent work':'موسوعة تعليمية تفاعلية — من المهارة الأولى إلى العمل الحر';
+ document.getElementById('lang').textContent=english?'العربية':'🌐 English';
+ document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';
+}
+function toggleLang(){english=!english;render();loadVoices()}
+function font(d){fs=Math.max(15,Math.min(26,fs+d));document.querySelectorAll('.career p,.career li').forEach(x=>x.style.fontSize=fs+'px')}
+
+let availableVoices=[];
+let readingQueue=[];
+let readingIndex=0;
+let readingActive=false;
+let chosenVoice=null;
+
+function speechSupported(){
+ if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+   alert(english?'This browser does not support speech reading. Try an updated Chrome browser.':'المتصفح لا يدعم القراءة الصوتية. جرّبي تحديث متصفح Chrome.');
+   return false;
+ }
+ return true;
+}
+function loadVoices(){
+ if(!speechSupported()) return;
+ availableVoices=window.speechSynthesis.getVoices()||[];
+ const select=document.getElementById('voiceSelect');
+ if(!select) return;
+ const previous=select.value;
+ select.innerHTML='';
+ const matching=availableVoices.filter(v=>{
+   const lang=(v.lang||'').toLowerCase();
+   return english ? lang.startsWith('en') : (lang.startsWith('ar') || true);
+ });
+ const list=matching.length?matching:availableVoices;
+ if(!list.length){
+   const opt=document.createElement('option');opt.value='';opt.textContent=english?'Default device voice':'الصوت الافتراضي للجهاز';select.append(opt);return;
+ }
+ list.forEach((v,i)=>{
+   const opt=document.createElement('option');opt.value=String(availableVoices.indexOf(v));
+   opt.textContent=v.name+' ('+v.lang+')';select.append(opt);
+ });
+ if(previous && [...select.options].some(o=>o.value===previous)) select.value=previous;
+ else select.selectedIndex=0;
+ applyVoicePreference(false);
+}
+function voiceGenderMatch(v,gender){
+ const n=((v.name||'')+' '+(v.voiceURI||'')).toLowerCase();
+ if(gender==='female') return /female|woman|zira|samantha|victoria|karen|susan|moira|tessa|ava|aria|jenny|libby|sonia|natasha|heera|sara|laila|hoda|mona|female/i.test(n);
+ if(gender==='male') return /male|man|david|mark|daniel|george|james|guy|ryan|thomas|oliver|alex|fred|rishi|aaron|hamdan|fares|omar|tariq/i.test(n);
+ return false;
+}
+function applyVoicePreference(autoChoose=true){
+ if(!availableVoices.length) return;
+ const gender=document.getElementById('voiceGender')?.value||'auto';
+ const select=document.getElementById('voiceSelect');
+ let voice=null;
+ if(select && select.value!=='' && !autoChoose) voice=availableVoices[Number(select.value)];
+ if(!voice && gender!=='auto'){
+   voice=availableVoices.find(v=>voiceGenderMatch(v,gender) && (english?(v.lang||'').toLowerCase().startsWith('en'):(v.lang||'').toLowerCase().startsWith('ar')));
+   if(!voice) voice=availableVoices.find(v=>voiceGenderMatch(v,gender));
+ }
+ if(!voice && select && select.value!=='') voice=availableVoices[Number(select.value)];
+ if(!voice) voice=availableVoices.find(v=>english?(v.lang||'').toLowerCase().startsWith('en'):(v.lang||'').toLowerCase().startsWith('ar'))||availableVoices[0];
+ chosenVoice=voice||null;
+ if(autoChoose && voice && select){
+   const idx=availableVoices.indexOf(voice);
+   const opt=[...select.options].find(o=>Number(o.value)===idx);
+   if(opt) select.value=String(idx);
+ }
+}
+function cleanSpeechText(root){
+ const clone=root.cloneNode(true);
+ clone.querySelectorAll('button,input,textarea,select,label,.small,.tag,script,style').forEach(n=>n.remove());
+ return (clone.innerText||clone.textContent||'').replace(/\s+/g,' ').trim();
+}
+function splitSpeech(text){
+ // Short chunks are more reliable for long Arabic/English documents on mobile browsers.
+ const sentences=text.match(/[^.!؟?؛\n]+[.!؟?؛]?/g)||[text];
+ const chunks=[];let current='';
+ sentences.forEach(sentence=>{
+   const s=sentence.trim();if(!s)return;
+   if((current+' '+s).length>220 && current){chunks.push(current.trim());current=s;}
+   else current+=' '+s;
+ });
+ if(current.trim())chunks.push(current.trim());
+ return chunks;
+}
+function speakChunks(text){
+ if(!speechSupported()) return;
+ const clean=(text||'').trim();
+ if(!clean){alert(english?'There is no text to read in this section.':'لا يوجد نص متاح للقراءة في هذا القسم.');return;}
+ window.speechSynthesis.cancel();
+ readingQueue=splitSpeech(clean);
+ readingIndex=0;readingActive=true;
+ applyVoicePreference();
+ speakNextChunk();
+}
+function speakNextChunk(){
+ if(!readingActive || readingIndex>=readingQueue.length){
+   readingActive=false;readingQueue=[];readingIndex=0;return;
+ }
+ const utterance=new SpeechSynthesisUtterance(readingQueue[readingIndex]);
+ utterance.lang=english?'en-GB':'ar-SA';
+ utterance.rate=Number(document.getElementById('readSpeed')?.value||1);
+ if(chosenVoice) utterance.voice=chosenVoice;
+ utterance.onend=()=>{readingIndex++;speakNextChunk();};
+ utterance.onerror=(event)=>{
+   if(event.error==='interrupted' || event.error==='canceled') return;
+   readingIndex++;speakNextChunk();
+ };
+ window.speechSynthesis.speak(utterance);
+}
+function speakBook(){
+ const intro=document.querySelector('.intro');
+ const main=document.querySelector('main.content');
+ const text=[cleanSpeechText(intro),cleanSpeechText(main)].filter(Boolean).join('. ');
+ speakChunks(text);
+}
+function speakElement(element){speakChunks(cleanSpeechText(element));}
+function speakCurrentChapter(){
+ const active=document.querySelector('.career:hover');
+ const visibleChapter=[...document.querySelectorAll('#chapters .career')].find(s=>{
+   const r=s.getBoundingClientRect();return r.top<window.innerHeight*0.65 && r.bottom>120;
+ });
+ if(visibleChapter) speakElement(visibleChapter);
+ else if(document.querySelector('#chapters .career')) speakElement(document.querySelector('#chapters .career'));
+ else speakBook();
+}
+function pauseReading(){if(speechSupported() && window.speechSynthesis.speaking) window.speechSynthesis.pause();}
+function resumeReading(){if(speechSupported() && window.speechSynthesis.paused) window.speechSynthesis.resume();}
+function stopReading(){
+ if('speechSynthesis' in window) window.speechSynthesis.cancel();
+ readingActive=false;readingQueue=[];readingIndex=0;
+}
+
+function searchCareer(q){let x=q.trim().toLowerCase();document.querySelectorAll('#cards .card').forEach((c,i)=>{c.style.display=(careers[i].ar+' '+careers[i].en+' '+careers[i].desc).toLowerCase().includes(x)?'':'none'});document.querySelectorAll('#chapters .career').forEach((c,i)=>{c.style.display=(careers[i].ar+' '+careers[i].en+' '+careers[i].desc).toLowerCase().includes(x)?'':'none'})}
+function showAll(){document.querySelectorAll('#chapters .career').forEach(c=>c.style.display='')}
+let j=document.getElementById('journal');j.value=localStorage.getItem('lifex-master-plan')||'';j.addEventListener('input',()=>{localStorage.setItem('lifex-master-plan',j.value);document.getElementById('saved').textContent='تم حفظ الملاحظات على هذا الجهاز.'});
+render();
+if('speechSynthesis' in window){
+ loadVoices();
+ window.speechSynthesis.onvoiceschanged=loadVoices;
+ setTimeout(loadVoices,500);
+}
+</script></body></html>
