@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "library": {
+    "name": {
+      "ar": "غازي سليم بكفلاوي ورباب الحايك — المكتبة الشاملة Lifex-AI Global Health",
+      "en": "Ghazi Salim Bakfalawi & Rabab Elhaik — Lifex-AI Global Health Library"
+    },
+    "maintainer": "Lifex-AI Global Health Network",
+    "contact": "G0955531388@gmail.com"
+  },
+  "books": [
+    {
+      "id": "child-rights",
+      "title": {
+        "ar": "حقوق الطفل — من التكوين إلى الشباب",
+        "en": "Child Rights — From Formation to Youth"
+      },
+      "author": {
+        "ar": "غازي سليم بكفلاوي ورباب الحايك",
+        "en": "Ghazi Salim Bakfalawi & Rabab Elhaik"
+      },
+      "category": "human",
+      "tags": [
+        "حقوق الطفل",
+        "الأسرة",
+        "الصحة",
+        "الكرامة",
+        "child rights",
+        "family",
+        "health"
+      ],
+      "description": {
+        "ar": "كتاب تفاعلي توعوي يتناول الأسرة والحمل والولادة والصحة والتعليم والأمان والكرامة والاستقلال التدريجي.",
+        "en": "An interactive educational book about family, pregnancy, birth, health, education, safety, dignity and gradual independence."
+      },
+      "routes": {
+        "ar": "حقوق-الطفل.html",
+        "en": "child-rights.html"
+      },
+      "format": "HTML",
+      "languages": ["ar", "en"],
+      "status": "available",
+      "cover": "⚖️",
+      "accent": "human",
+      "order": 1
+    },
+    {
+      "id": "youth",
+      "title": {
+        "ar": "يافعون",
+        "en": "Youth"
+      },
+      "author": {
+        "ar": "غير مذكور في السجل الحالي",
+        "en": "Not specified in the current record"
+      },
+      "category": "youth",
+      "tags": [
+        "يافعون",
+        "التوعية",
+        "الشباب",
+        "youth",
+        "awareness"
+      ],
+      "description": {
+        "ar": "محتوى تفاعلي مخصص لليافعين، محفوظ ضمن مكتبة Lifex-AI وقابل للتطوير بإصدارات ومواد جديدة.",
+        "en": "Interactive content for young people, preserved in the Lifex-AI library and ready for future editions and additions."
+      },
+      "routes": {
+        "ar": "يافعون.html"
+      },
+      "format": "HTML",
+      "languages": ["ar"],
+      "status": "available",
+      "cover": "✦",
+      "accent": "youth",
+      "order": 2
+    },
+    {
+      "id": "app-development-guide",
+      "title": {
+        "ar": "دليل برمجة وتطوير التطبيقات — من الصفر إلى الاحتراف",
+        "en": "App Development Guide — From Zero to Professional Practice"
+      },
+      "author": {
+        "ar": "غير مذكور في السجل الحالي",
+        "en": "Not specified in the current record"
+      },
+      "category": "technology",
+      "tags": [
+        "برمجة",
+        "تطوير التطبيقات",
+        "أندرويد",
+        "برمجيات",
+        "programming",
+        "app development",
+        "Android"
+      ],
+      "description": {
+        "ar": "دليل تعليمي تقني محفوظ ضمن مستودع المكتبة، مع نسختين عربيتين وإنكليزيتين مناسبتين للقراءة عبر المتصفح.",
+        "en": "A technical learning guide preserved in the library repository, with Arabic and English browser-ready editions."
+      },
+      "routes": {
+        "ar": "دليل-تطوير-التطبيقات.html",
+        "en": "app-development-guide.html"
+      },
+      "format": "HTML",
+      "languages": ["ar", "en"],
+      "status": "available",
+      "cover": "⌘",
+      "accent": "technology",
+      "order": 3
+    }
+  ]
+}
