@@ -213,6 +213,59 @@
       "cover": "🩺",
       "accent": "health",
       "order": 5
+    },
+    {
+      "id": "woman-makes-impact",
+      "title": {
+        "ar": "المرأة تصنع أثرها",
+        "en": "A Woman Creates Her Impact"
+      },
+      "author": {
+        "ar": "رباب محمود الحايك",
+        "en": "Rabab Mahmoud Elhaik"
+      },
+      "supervisor": {
+        "ar": "المهندس غازي سليم بكفلاوي",
+        "en": "Engineer Ghazi Salim Bakfalawi"
+      },
+      "category": "education",
+      "tags": [
+        "المرأة",
+        "الفتيات",
+        "المهارة",
+        "الإنتاج",
+        "الاستقلال",
+        "التمكين",
+        "المشاريع",
+        "العمل الرقمي",
+        "السلامة",
+        "women",
+        "skills",
+        "independence",
+        "empowerment",
+        "digital work"
+      ],
+      "description": {
+        "ar": "دليل عملي للفتاة والمرأة إلى اكتشاف المهارة والتعلم والإنتاج والاستقلال والتمكين، مع فصول عن الخياطة والتطريز والطعام وسلامة الغذاء والعمل الرقمي وإدارة المال والتسويق والحقوق والسلامة وخطة إطلاق مشروع خلال 30 يوماً.",
+        "en": "A practical guide for girls and women covering skills, learning, production, independence and empowerment, with chapters on crafts, food safety, digital work, money management, marketing, rights, safety and a 30-day project plan."
+      },
+      "routes": {
+        "ar": "المرأة-تصنع-أثرها.html",
+        "en": "المرأة-تصنع-أثرها.html"
+      },
+      "companionFiles": [
+        "المرأة-تصنع-أثرها-البيانات.json",
+        "المرأة-تصنع-أثرها-الكتاب-والكود.json"
+      ],
+      "format": "HTML + JSON",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "status": "available",
+      "cover": "🌱",
+      "accent": "education",
+      "order": 6
     }
   ]
 }
