@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="حقوق الطفل من الأسرة قبل الحمل حتى الشباب — AlrohAcademy999 / Lifex-AI Global Health Network">
+<title>حقوق الطفل — من التكوين إلى الشباب | AlrohAcademy999</title>
+
+<!-- استدعاء مكتبة html2canvas لالتقاط لقطات الشاشة الفعلية -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root{
+ --navy:#071827;--blue:#0b4968;--gold:#d6a437;--teal:#11a892;--cream:#f7f3ea;
+ --ink:#182533;--muted:#5d6975;--card:#fff;--line:#e5e9ee;--shadow:0 18px 50px rgba(7,24,39,.10);
+ --max:1180px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f4f7fa,#eef3f6);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.95}
+body.dark{--cream:#101923;--ink:#edf3f7;--muted:#b9c5cf;--card:#17232e;--line:#2b3b48;background:#0b1219}
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,#d9ae45,#f1d17a,#d9ae45);color:#101820;border-bottom:2px solid #9b741f;overflow:hidden;white-space:nowrap;font-weight:800}
+.marquee{display:inline-block;padding:9px 0;min-width:100%;animation:scroll 32s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.nav{position:sticky;top:41px;z-index:900;background:rgba(7,24,39,.96);backdrop-filter:blur(12px);color:#fff}
+.navin{max-width:var(--max);margin:auto;display:flex;gap:8px;align-items:center;padding:9px 16px;overflow:auto}
+.nav button,.nav a{border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;border-radius:10px;padding:8px 11px;cursor:pointer;text-decoration:none;white-space:nowrap;font-weight:700}
+.nav button:hover,.nav a:hover{background:rgba(255,255,255,.1)}
+.hero{background:radial-gradient(circle at 20% 20%,#1a6689 0,#0b4968 38%,#071827 100%);color:#fff;padding:74px 20px 64px;text-align:center;border-bottom:5px solid var(--gold)}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);padding:7px 16px;border-radius:999px;font-weight:800}
+.hero h1{font-size:clamp(2rem,5vw,4rem);margin:20px auto 8px;max-width:1000px;line-height:1.25}
+.hero h2{color:#ffe7a0;font-size:clamp(1rem,2.4vw,1.35rem);font-weight:600;margin:0 auto 22px;max-width:900px}
+.credits{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.credits span{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14)}
+.wrap{max-width:var(--max);margin:36px auto;padding:0 16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:28px}
+.tool{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;box-shadow:0 7px 20px rgba(0,0,0,.05)}
+.tool label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.tool input,.tool select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;padding-top:12px;border-top:1px dashed var(--line)}
+.actions button{padding:6px 12px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:0.85rem;cursor:pointer}
+.actions button.secondary{background:var(--gold);color:#17202a}
+.actions button:hover{opacity:0.9}
+.progress{height:6px;background:#dce4ea;border-radius:99px;overflow:hidden;margin-top:10px}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:28px}
+.toc h2{margin-top:0;color:var(--blue)}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.toc a{display:block;padding:9px 11px;border-radius:9px;text-decoration:none;color:var(--ink);background:rgba(11,73,104,.06);border-right:4px solid var(--gold)}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin:22px 0;box-shadow:var(--shadow);scroll-margin-top:105px;position:relative}
+.chapter.feature{background:linear-gradient(135deg,#0b4968,#07364e);color:#fff;border-color:#0b4968}
+.chapter.feature .muted,.chapter.feature .en{color:#e4eef4}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:900;letter-spacing:.2px}
+.chapter h2{margin:5px 0 15px;font-size:clamp(1.35rem,2.7vw,2rem);color:var(--blue)}
+.feature h2{color:#fff}
+.chapter h3{color:var(--teal);margin-bottom:8px}
+.chapter p{margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.panel{border:1px solid var(--line);border-radius:15px;padding:17px;background:rgba(255,255,255,.35)}
+body.dark .panel{background:rgba(255,255,255,.025)}
+.quote{margin:17px 0;padding:15px 18px;border-right:5px solid var(--gold);background:rgba(214,164,55,.10);border-radius:0 12px 12px 0;font-weight:800}
+ul{padding-right:22px}.check li{margin:7px 0}.check li::marker{color:var(--teal)}
+.en{direction:ltr;text-align:left;color:#53616d;border-top:1px dashed var(--line);margin-top:20px;padding-top:14px;font-size:.94rem}
+.en[hidden]{display:none}
+.verse{background:rgba(17,168,146,.08);border:1px solid rgba(17,168,146,.25);padding:15px;border-radius:14px;font-weight:700}
+.tablewrap{overflow:auto}.rights{width:100%;border-collapse:collapse;min-width:650px}.rights th,.rights td{border:1px solid var(--line);padding:11px;vertical-align:top}.rights th{background:rgba(11,73,104,.09)}
+.sources{font-size:.9rem;color:var(--muted)}.sources a{color:var(--blue)}
+.footer{background:#07101a;color:#dbe6ed;padding:45px 20px;margin-top:60px;text-align:center;border-top:4px solid var(--gold)}
+.footer strong{color:#f1cf72}.note{font-size:.86rem;color:var(--muted)}
+.no-print{}
+@media print{
+ .topbar,.nav,.tools,.toc,.no-print{display:none!important}.chapter{box-shadow:none;break-inside:avoid}.en{display:block!important}.hero{padding:35px}.footer{margin-top:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" aria-label="شريط الحقوق">
+  <div class="marquee">حقوق الطفل | AlrohAcademy999 | Lifex-AI Global Health Network | المخترع العالمي غازي سليم بكفلاوي | مساعدة وإشراف المرشدة رباب محمود الحايك | جميع الحقوق محفوظة © 2026</div>
+</div>
+
+<nav class="nav no-print">
+<div class="navin">
+<a href="#top">الرئيسية</a><a href="#toc">الفهرس</a><a href="#rights">مصفوفة الحقوق</a><a href="#sources">المراجع</a>
+<a href="https://github.com/g0955531388-collab/lifex-ai-child-rights-ebook/tree/main" target="_blank" style="background: var(--gold); color: #17202a;">📁 المستودع الأم</a>
+<button onclick="toggleGlobalLang()">🌐 ترجمة عامة</button>
+<button onclick="speakGlobal()">🔊 قراءة الكل</button>
+<button onclick="stopSpeak()">⏹ إيقاف</button>
+<button onclick="toggleDark()">◐ مظهر</button>
+<button onclick="window.print()">🖨 طباعة</button>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="badge">إصدار علمي توعوي — 2026</div>
+<h1>حقوق الطفل<br>من اختيار الأسرة إلى الشباب</h1>
+<h2>من التأسيس الأسري والحمل والولادة إلى الصحة والتعليم والأمان والكرامة والاستقلال التدريجي</h2>
+<div class="credits">
+<span>تأليف وإعداد: <strong>غازي سليم بكفلاوي</strong></span>
+<span>إشراف وتوجيه: <strong>المرشدة رباب محمود الحايك</strong></span>
+<span>AlrohAcademy999</span>
+<span>Lifex-AI Global Health Network</span>
+</div>
+</header>
+
+<main class="wrap">
+<section class="tools no-print">
+<div class="tool"><label>حجم الخط</label><input type="range" min="85" max="125" value="100" oninput="setFont(this.value)"></div>
+<div class="tool"><label>سرعة القراءة الصوتية</label><input type="range" min=".6" max="1.8" step=".1" value="1" id="globalRate" oninput="rate=this.value"></div>
+<div class="tool"><label>البحث داخل الكتاب</label><input id="search" placeholder="اكتب كلمة..." oninput="filterChapters(this.value)"></div>
+<div class="tool"><label>الصوت</label><select id="voiceSelect"><option>جاري تحميل الأصوات...</option></select></div>
+</section>
+
+<section class="toc" id="toc">
+<h2>فهرس الكتاب</h2>
+<div class="tocgrid">
+<a href="#intro">المقدمة والمنهج</a><a href="#ch1">1. قبل وجود الطفل: مسؤولية الاختيار</a>
+<a href="#ch2">2. تأسيس المنزل الآمن</a><a href="#ch3">3. ما قبل الحمل</a>
+<a href="#ch4">4. الحمل وحقوق الجنين</a><a href="#ch5">5. الولادة والتسجيل والهوية</a>
+<a href="#ch6">6. الرضاعة والتغذية والنمو</a><a href="#ch7">7. الصحة والوقاية والعلاج</a>
+<a href="#ch8">8. الأمان من العنف والإهمال والاستغلال</a><a href="#ch9">9. الحق النفسي والعاطفي</a>
+<a href="#ch10">10. الكرامة والخصوصية</a><a href="#ch11">11. التعليم والمعرفة</a>
+<a href="#ch12">12. الحقوق المادية والاقتصادية</a><a href="#ch13">13. الأسرة والهوية والعلاقات</a>
+<a href="#ch14">14. العالم الرقمي والإعلام</a><a href="#ch15">15. الإعاقة والاختلاف وعدم التمييز</a>
+<a href="#ch16">16. المراهقة والنمو</a><a href="#ch17">17. المشاركة واتخاذ القرار</a>
+<a href="#ch18">18. الاستقلال والانتقال إلى الشباب</a><a href="#rights">مصفوفة الحقوق</a>
+<a href="#conclusion">الخاتمة والميثاق الأسري</a><a href="#sources">المراجع والتوثيق</a>
+</div>
+</section>
+
+<!-- المقدمة والمنهج -->
+<section class="chapter feature" id="intro">
+<div class="kicker">✦ الرؤية</div><h2>المقدمة والمنهج</h2>
+<p>هذا الكتاب ينظر إلى الطفل بوصفه إنساناً كامل الكرامة، يحتاج إلى حماية ورعاية وفرص للنمو، لا بوصفه ملكاً للوالدين أو مشروعاً لتحقيق أحلامهما. وتبدأ مسؤولية الأسرة قبل الحمل بالتخطيط الواعي، واختيار شريك حياة صالح لبناء بيئة مستقرة، ثم تمتد عبر الحمل والولادة والطفولة والمراهقة إلى مرحلة الشباب.</p>
+<p>لا يخلط الكتاب بين <strong>الحق الأخلاقي</strong> و<strong>الحق القانوني</strong> و<strong>المعلومة الطبية</strong>. فالحقوق القانونية تختلف باختلاف الدولة، أما المبادئ الإنسانية العامة فتُعرض بوصفها إطاراً توعوياً. كما تُقرأ النصوص الدينية في سياقها، مع تجنب تحويل الروايات التاريخية أو الأعراف القديمة إلى مبررات لإيذاء الأطفال.</p>
+<div class="quote">القاعدة المركزية: مصلحة الطفل وسلامته وكرامته ليست تفاصيل ثانوية؛ بل هي معيار أساسي لأي قرار يمسه.</div>
+<p class="note">هذا الكتاب توعوي ولا يحل محل الطبيب أو المختص النفسي أو المستشار القانوني، ولا يقدم تشخيصاً أو فتوى ملزمة.</p>
+<div class="en" hidden> This book treats the child as a human being with inherent dignity, entitled to protection, care and opportunities to develop. Responsibility begins before pregnancy through thoughtful family planning and the creation of a safe home, and continues through pregnancy, birth, childhood, adolescence and the transition to youth. Legal rights vary by country; medical information should be interpreted by qualified professionals.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('intro')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('intro')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('intro', 'المقدمة_والمنهج')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 1 -->
+<section class="chapter" id="ch1">
+<div class="kicker">01 — الأسرة قبل الطفل</div><h2>قبل وجود الطفل: مسؤولية اختيار الزوجة والزوج</h2>
+<div class="grid2">
+<div class="panel"><h3>حق الطفل في أسرة مسؤولة</h3><p>حين يقرر شخصان تأسيس أسرة، فإن السؤال ليس فقط: «هل نحب بعضنا؟» بل أيضاً: هل نستطيع بناء بيت آمن؟ هل نعرف كيف ندير الخلاف؟ هل نحترم حدود بعضنا؟ وهل نملك استعداداً لتحمل مسؤولية طفل دون تحميله ثمن صراعات الكبار؟</p></div>
+<div class="panel"><h3>اختيار الأم والأب كشراكة</h3><p>لا توجد «مواصفات بشرية مثالية» للزوجة أو الزوج. المهم هو التوافق في القيم، والقدرة على الحوار، والرحمة، وتحمل المسؤولية، والابتعاد عن العنف والإذلال والإدمان والسلوكيات التي تهدد سلامة الأسرة.</p></div>
+</div>
+<ul class="check"><li>اتفاق مسبق على أسلوب التربية وحدود العقاب.</li><li>خطة واقعية للسكن والغذاء والرعاية الصحية والتعليم.</li><li>احترام استقلال كل طرف وعدم استخدام الطفل أداة للضغط أو الانتقام.</li><li>طلب مساعدة مختص عند وجود نزاع أسري مزمن أو خطر عنف.</li></ul>
+<div class="en" hidden>Before a child exists, prospective parents have a responsibility to assess whether they can create a safe, respectful and stable home. Compatibility includes communication, shared values, non-violence and realistic planning for health, housing, nutrition and education. A child must never be used as a tool in adult conflicts.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch1')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch1')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch1', 'الفصل_الأول')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 2 -->
+<section class="chapter" id="ch2">
+<div class="kicker">02 — البيت</div><h2>تأسيس المنزل الآمن</h2>
+<p>المنزل الأول للطفل ليس الجدران فقط؛ إنه شبكة الأمان التي تتكون من علاقة الوالدين، واللغة المستخدمة، ونمط حل النزاع، والنظافة، والغذاء، والنوم، والخصوصية، والحماية من المخاطر.</p>
+<div class="grid2">
+<div class="panel"><h3>الأمان الجسدي</h3><ul><li>منع مصادر الحريق والاختناق والسقوط والتسمم.</li><li>مياه آمنة وتهوية ونظافة مناسبة.</li><li>مكان نوم ملائم لعمر الطفل.</li></ul></div>
+<div class="panel"><h3>الأمان النفسي</h3><ul><li>لا ضرب ولا تهديد ولا إذلال.</li><li>عدم جعل الطفل شاهداً على صراعات الكبار قدر الإمكان.</li><li>إشعاره بأنه محبوب حتى عند تصحيح سلوكه.</li></ul></div>
+</div>
+<div class="en" hidden>A safe home is more than walls. It includes physical safety, clean water and air, appropriate sleep arrangements, emotional security, respectful communication, and protection from violence, humiliation and chronic conflict.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch2')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch2')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch2', 'الفصل_الثاني')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 3 -->
+<section class="chapter" id="ch3">
+<div class="kicker">03 — ما قبل الحمل</div><h2>الصحة قبل الحمل: بداية الوقاية</h2>
+<p>صحة الأم والأب قبل الحمل تؤثر في الاستعداد للحمل وفي البيئة التي سيبدأ فيها الطفل حياته. لذلك تشمل المسؤولية الاستشارة الطبية عند الحاجة، مراجعة الأدوية، التغذية المتوازنة، تجنب التدخين والمواد الضارة، والاستعداد النفسي والاجتماعي.</p>
+<ul class="check"><li>تقييم صحي مناسب قبل الحمل بحسب الحالة الفردية.</li><li>تجنب الأدوية والمكملات غير الموصوفة دون استشارة مختص.</li><li>الاهتمام بالصحة النفسية والعلاقة الزوجية.</li><li>تخطيط مالي وسكني واقعي بدل إنجاب طفل في بيئة غير آمنة عمداً.</li></ul>
+<div class="en" hidden>Preconception care is part of responsible family planning. Depending on individual circumstances, it may include medical review, medication review, balanced nutrition, avoiding tobacco and harmful substances, and preparation for the psychological, social and financial responsibilities of parenting.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch3')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch3')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch3', 'الفصل_الثالث')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 4 -->
+<section class="chapter" id="ch4">
+<div class="kicker">04 — الحمل</div><h2>الحمل وحقوق الجنين: الرعاية قبل الميلاد</h2>
+<p>خلال الحمل يصبح من الواجب العملي توفير رعاية حمل مناسبة، ومتابعة نمو الجنين، وتجنب المخاطر المعروفة، والانتباه لصحة الأم النفسية والجسدية. وتؤكد منظمة الصحة العالمية أن صحة الأم قبل الحمل والرعاية أثناء الحمل والولادة ترتبط بالنمو الصحي للجنين والدماغ.</p>
+<div class="verse">من المنظور الإسلامي: «وَلَا تَقْتُلُوا أَوْلَادَكُمْ مِنْ إِمْلَاقٍ» (الأنعام: 151)، و«وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ» (الإسراء: 31). وتُفهم هذه النصوص ضمن سياقها القرآني في حماية الحياة ورفض قتل الأطفال.</div>
+<p><strong>تنبيه منهجي:</strong> مسائل الوضع القانوني للجنين، والحقوق المدنية قبل الولادة، والحدود الشرعية التفصيلية لها اختلافات فقهية وقانونية؛ لذلك لا يصح تقديم حكم واحد بوصفه قانوناً عالمياً.</p>
+<div class="en" hidden>During pregnancy, responsible care includes appropriate antenatal care, monitoring maternal and fetal health, avoiding known risks, and supporting maternal mental health. WHO emphasizes maternal health before conception and quality antenatal and peripartum care as foundations for healthy growth and development. Legal status of the fetus varies across jurisdictions and legal traditions.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch4')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch4')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch4', 'الفصل_الرابع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 5 -->
+<section class="chapter" id="ch5">
+<div class="kicker">05 — الميلاد والهوية</div><h2>الولادة والتسجيل والهوية</h2>
+<p>بعد الولادة يحتاج الطفل إلى حماية هويته ووجوده القانوني بحسب النظام المعمول به: الاسم، وإثبات الميلاد، والجنسية أو الوضع القانوني حيث ينطبق، والسجلات الصحية، والوثائق الضرورية. كما يجب ألا يكون الفقر أو الخلاف بين الوالدين سبباً لتعطيل احتياجات الطفل الأساسية.</p>
+<ul class="check"><li>توثيق الميلاد وفق القانون المحلي.</li><li>حفظ السجلات الطبية والتطعيمات والفحوصات.</li><li>احترام اسم الطفل وهويته وعدم السخرية منها.</li><li>حماية الوثائق والمعلومات الشخصية.</li></ul>
+<div class="en" hidden>After birth, a child needs recognition and protection of identity through birth registration and other documents required by local law, alongside health records. Identity and documentation should never be used to punish a child for adult disputes.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch5')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch5')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch5', 'الفصل_الخامس')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 6 -->
+<section class="chapter" id="ch6">
+<div class="kicker">06 — الغذاء والنمو</div><h2>الرضاعة والتغذية والنمو</h2>
+<p>التغذية ليست رفاهية؛ إنها حق عملي مرتبط بالنمو والصحة والقدرة على التعلم. وتوصي الجهات الصحية بتوفير تغذية مناسبة للعمر، مع متابعة النمو والاستجابة المبكرة لمشكلات التغذية.</p>
+<p>وفي القرآن: «وَالْوَالِدَاتُ يُرْضِعْنَ أَوْلَادَهُنَّ حَوْلَيْنِ كَامِلَيْنِ لِمَنْ أَرَادَ أَنْ يُتِمَّ الرَّضَاعَةَ» (البقرة: 233). وتؤخذ مسائل الرضاعة والتغذية عملياً وفق صحة الأم والطفل وتوجيه الطبيب عند وجود مشكلة.</p>
+<div class="en" hidden>Nutrition is a foundational child right because it supports growth, health and learning. Feeding decisions should be age-appropriate and adapted to the health of the mother and child. Medical advice is important when feeding or growth problems arise.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch6')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch6')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch6', 'الفصل_السادس')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 7 -->
+<section class="chapter" id="ch7">
+<div class="kicker">07 — الصحة</div><h2>الحق في الصحة والوقاية والعلاج</h2>
+<div class="grid2">
+<div class="panel"><h3>الوقاية</h3><p>الرعاية الوقائية، التطعيمات وفق البرنامج الوطني، متابعة النمو والتطور، صحة الأسنان، التغذية، النوم والنشاط البدني عناصر مترابطة.</p></div>
+<div class="panel"><h3>العلاج</h3><p>عند المرض، يجب الوصول إلى رعاية مناسبة في الوقت المناسب، مع مراعاة عمر الطفل وقدرته على الفهم، وعدم استخدام التجارب أو العلاجات الخطرة بديلاً عن الرعاية الطبية.</p></div>
+</div>
+<p>تؤكد منظمة الصحة العالمية أن الأطفال يحتاجون إلى التغذية والصحة والشعور بالأمان وفرص التعلم منذ الولادة، وأن الرعاية الحانية المتكاملة تشمل الصحة والتغذية والأمان وفرص التعلم.</p>
+<div class="en" hidden>Children have a right to health care and prevention. This includes appropriate immunization, growth and developmental monitoring, nutrition, dental care, sleep and physical activity. When illness occurs, timely professional care matters; unsafe self-treatment should not replace medical care.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch7')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch7')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch7', 'الفصل_السابع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 8 -->
+<section class="chapter feature" id="ch8">
+<div class="kicker">08 — الحماية</div><h2>الحق في الأمان من العنف والإهمال والاستغلال</h2>
+<p>لا يصبح الإيذاء مقبولاً لأنه وقع داخل الأسرة. الحماية تشمل الضرب، والحرق، والخنق، والإيذاء الجنسي، والإذلال المنهجي، والتهديد، والإهمال الشديد، والاستغلال الاقتصادي، والاتجار، والاستغلال الرقمي.</p>
+<p>وتؤكد منظمة الصحة العالمية أن الأطفال والمراهقين يحتاجون إلى بيئات آمنة وداعمة، وأن العنف والتهديد ليسا مقبولين حتى عندما يصدران من أحد أفراد الأسرة أو من مقدم خدمة.</p>
+<div class="quote">التأديب لا يساوي الإيذاء. التصحيح التربوي يضع حدوداً للسلوك دون تحطيم كرامة الطفل.</div>
+<div class="en" hidden>Safety from violence, abuse, neglect and exploitation is fundamental. Family status does not make violence acceptable. Healthy discipline sets boundaries without humiliating or injuring the child. WHO explicitly recognizes adolescents' right to be free from threats and violence.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch8')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch8')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch8', 'الفصل_الثامن')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 9 -->
+<section class="chapter" id="ch9">
+<div class="kicker">09 — النفس والعاطفة</div><h2>الحق النفسي والعاطفي</h2>
+<p>للطفل حق في علاقة آمنة، وفي أن يُسمع، وأن يعبّر عن الخوف والحزن والغضب بطريقة مناسبة لعمره، وأن يجد بالغاً موثوقاً يلجأ إليه. الحب لا يعني التدليل المطلق، والانضباط لا يعني القسوة.</p>
+<ul class="check"><li>الاستماع قبل إصدار الحكم.</li><li>تسمية المشاعر وتعليم الطفل تنظيمها.</li><li>عدم مقارنته بإخوته أو أطفال آخرين بقصد الإهانة.</li><li>طلب مساعدة مختص عند استمرار القلق أو الحزن أو تغير السلوك بصورة مقلقة.</li></ul>
+<p>تشير منظمة الصحة العالمية إلى أن الطفولة والمراهقة مرحلتان حاسمتان للصحة النفسية، وأن البيئة والخبرات المبكرة تؤثر في الصحة النفسية والنمو اللاحق.</p>
+<div class="en" hidden>Children need secure relationships, emotional expression, attentive adults and support when distress persists. WHO describes childhood and adolescence as critical stages for mental health and notes that early environments and experiences shape later well-being.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch9')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch9')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch9', 'الفصل_التاسع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 10 -->
+<section class="chapter" id="ch10">
+<div class="kicker">10 — الكرامة والخصوصية</div><h2>الحق في الكرامة والخصوصية</h2>
+<p>لا يجوز تحويل الطفل إلى مادة للسخرية أو التشهير أو التصوير المهين. خصوصيته تشمل جسده، ومحادثاته، وملفاته الصحية، وصوره، وأسراره المدرسية والأسرية، مع مراعاة واجب الوالدين في الحماية بحسب العمر والخطر.</p>
+<div class="grid2">
+<div class="panel"><h3>الجسد</h3><p>تعليم الحدود الشخصية، احترام الرفض، وعدم إجبار الطفل على لمس أو احتضان أو كشف جسده بطريقة غير لازمة.</p></div>
+<div class="panel"><h3>المعلومات</h3><p>عدم نشر البيانات والصور الحساسة دون ضرورة، وتعليم الطفل الفرق بين الخصوصية والسرية الخطرة.</p></div>
+</div>
+<div class="en" hidden>Dignity includes bodily boundaries, privacy, health information and protection from humiliation. Parents may need oversight for safety, but supervision should become more respectful and autonomy-supportive as the child develops.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch10')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch10')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch10', 'الفصل_العاشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 11 -->
+<section class="chapter" id="ch11">
+<div class="kicker">11 — المعرفة</div><h2>الحق في التعليم والمعرفة والتفكير</h2>
+<p>التعليم حق وأداة للحرية. يشمل القراءة والكتابة والعلوم والفنون والمهارات الحياتية والتفكير النقدي والتربية الأخلاقية، مع حماية الطفل من التلقين الذي يمنع السؤال أو يبرر العنف.</p>
+<p>وفي التراث الإسلامي قيمة العلم مركزية، لكن التعليم النافع لا يقوم على الإذلال. ومن حق الطفل أن يتعلم كيف يميز بين الحقيقة والرأي والإشاعة، وأن يستخدم عقله ضمن إطار أخلاقي ومسؤول.</p>
+<div class="en" hidden>Education is both a right and a pathway to autonomy. It includes literacy, science, arts, life skills, ethics and critical thinking. A healthy learning environment allows questions and rejects humiliation as a teaching method.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch11')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch11')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch11', 'الفصل_الحادي_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 12 -->
+<section class="chapter" id="ch12">
+<div class="kicker">12 — الحقوق المادية</div><h2>الحقوق المادية والاقتصادية</h2>
+<p>للطفل احتياجات مادية أساسية: الغذاء، الملابس، السكن الآمن، الرعاية الصحية، التعليم، أدوات التعلم، والنقل الآمن بحسب الظروف. النفقة ليست «منة» على الطفل؛ إنها مسؤولية رعاية، وتفاصيلها القانونية تختلف بحسب البلد.</p>
+<div class="tablewrap"><table class="rights"><thead><tr><th>المجال</th><th>الحد الأدنى التربوي</th><th>المبدأ</th></tr></thead><tbody>
+<tr><td>الغذاء</td><td>غذاء كافٍ ومناسب للعمر</td><td>لا يُعاقب الطفل بحرمانه من الاحتياجات الأساسية</td></tr>
+<tr><td>السكن</td><td>أمان ونظافة وخصوصية مناسبة</td><td>البيت بيئة حماية لا ساحة أذى</td></tr>
+<tr><td>الصحة</td><td>رعاية ووقاية وعلاج مناسب</td><td>تُقدّم الحاجة الصحية على الكماليات</td></tr>
+<tr><td>التعليم</td><td>فرصة تعلم مناسبة</td><td>لا يُحرم الطفل تعسفاً من التعليم</td></tr>
+</tbody></table></div>
+<div class="en" hidden>Material rights include adequate food, safe housing, health care, education and other age-appropriate necessities. Financial obligations are governed by local law and family circumstances, but the child's basic needs should not be treated as optional favors.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch12')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch12')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch12', 'الفصل_الثاني_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 13 -->
+<section class="chapter" id="ch13">
+<div class="kicker">13 — الأسرة والهوية</div><h2>الحق في الأسرة والهوية والعلاقات الآمنة</h2>
+<p>يحتاج الطفل إلى روابط مستقرة مع مقدمي الرعاية والأقارب عندما تكون هذه الروابط آمنة ومفيدة. وفي حالات الانفصال أو الطلاق أو النزاع، ينبغي ألا يتحول الطفل إلى رسول بين الطرفين أو وسيلة انتقام.</p>
+<ul class="check"><li>عدم تشويه صورة أحد الوالدين أمام الطفل لأغراض الصراع.</li><li>إبعاد تفاصيل النزاع القضائي والمالي عن الطفل قدر الإمكان.</li><li>إعطاء الطفل لغة آمنة للتعبير عن الحنين والخوف والأسئلة.</li><li>تقديم الحماية أولاً إذا كانت هناك إساءة أو خطر حقيقي.</li></ul>
+<div class="en" hidden>Children benefit from stable, safe relationships with caregivers and family members. During separation or conflict, they should not be turned into messengers, weapons or witnesses to adult disputes. Protection takes priority where there is abuse or danger.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch13')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch13')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch13', 'الفصل_الثالث_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 14 -->
+<section class="chapter" id="ch14">
+<div class="kicker">14 — العالم الرقمي</div><h2>الطفل في الإنترنت والإعلام والذكاء الاصطناعي</h2>
+<p>توسعت حقوق الطفل إلى البيئة الرقمية: حماية البيانات، منع الاستغلال الجنسي والابتزاز والتنمر، ضبط المحتوى غير المناسب، وتعليم الأمن الرقمي. وفي الوقت نفسه، لا ينبغي أن تتحول الرقابة إلى تجسس دائم يهدم الثقة.</p>
+<div class="grid2">
+<div class="panel"><h3>قواعد الأسرة</h3><ul><li>لا مشاركة كلمات المرور أو الصور الحميمة.</li><li>تعلم الإبلاغ والحظر وحفظ الأدلة عند التهديد.</li><li>تحديد أوقات للشاشة والنوم والحركة.</li></ul></div>
+<div class="panel"><h3>الذكاء الاصطناعي</h3><ul><li>عدم إدخال بيانات الطفل الحساسة في أدوات غير موثوقة.</li><li>تعليم الطفل أن إجابة الذكاء الاصطناعي ليست حقيقة تلقائياً.</li><li>مراجعة المحتوى الذي قد يؤثر في الصحة أو السلامة مع مختص.</li></ul></div>
+</div>
+<div class="en" hidden>Digital rights include privacy, protection from exploitation, bullying and unsafe content, plus digital literacy. AI tools should not be treated as automatically truthful, and sensitive child data should be handled cautiously.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch14')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch14')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch14', 'الفصل_الرابع_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 15 -->
+<section class="chapter" id="ch15">
+<div class="kicker">15 — عدم التمييز</div><h2>حقوق الطفل ذي الإعاقة وحق الجميع في المساواة</h2>
+<p>الطفل لا يفقد كرامته أو حقه في التعليم والصحة والحماية بسبب الإعاقة أو المرض أو الفقر أو الجنس أو الأصل أو اللغة أو أي اختلاف شخصي. وقد يحتاج بعض الأطفال إلى تيسيرات إضافية لتحقيق تكافؤ الفرص.</p>
+<p>المساواة لا تعني تقديم الشيء نفسه للجميع دائماً؛ بل إزالة الحواجز التي تمنع الطفل من الوصول إلى حقه.</p>
+<div class="en" hidden>A child does not lose dignity or rights because of disability, illness, poverty, sex, origin, language or other personal differences. Equality may require reasonable accommodations and additional support to remove barriers.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch15')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch15')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch15', 'الفصل_الخامس_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 16 -->
+<section class="chapter" id="ch16">
+<div class="kicker">16 — المراهقة</div><h2>المراهقة والنمو الجسدي والنفسي والعقلي</h2>
+<p>المراهقة ليست «تمرداً» فحسب؛ إنها مرحلة نمو سريع في الجسد والدماغ والقدرات الاجتماعية والعاطفية. وتعرّف منظمة الصحة العالمية المراهقة بأنها من 10 إلى 19 عاماً، مع اختلافات فردية وثقافية كبيرة[span_0](start_span)[span_0](end_span).</p>
+<p>كما تتطور الوظائف التنفيذية في القشرة الجبهية خلال هذه السنوات، بالتزامن مع تغيرات في دوائر المكافأة والانفعال. وهذا يبرر حماية المراهق مع منحه مساحة متزايدة للتعلم واتخاذ القرار.</p>
+<div class="quote">الحماية الناضجة لا تعني السيطرة المطلقة؛ بل انتقالاً تدريجياً من «أفعل عنك» إلى «أعلمك كيف تفعل بأمان».</div>
+<div class="en" hidden>Adolescence is a period of rapid physical, cognitive, emotional and social development. WHO defines adolescence as ages 10–19. Executive functions continue developing during adolescence, supporting the case for protection combined with gradually increasing autonomy and decision-making opportunities.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch16')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch16')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch16', 'الفصل_السادس_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 17 -->
+<section class="chapter" id="ch17">
+<div class="kicker">17 — الصوت والمشاركة</div><h2>الحق في المشاركة وإبداء الرأي</h2>
+<p>من حقوق الطفل أن يُسمع رأيه بما يتناسب مع عمره ونضجه، خصوصاً في القرارات التي تمسه. الاستماع لا يعني أن يملك الطفل القرار النهائي في كل شيء؛ بل يعني ألا يُعامل كأنه بلا صوت.</p>
+<p>وتذكر منظمة الصحة العالمية أن للمراهقين حقاً في إبداء آرائهم وأن تؤخذ بجدية، كما تشمل حقوقهم الوصول إلى المعلومات المناسبة والتعليم والراحة والمشاركة.</p>
+<div class="en" hidden>Children should be heard in matters affecting them, with their views given appropriate weight according to age and maturity. Participation does not mean that a child makes every final decision; it means the child is treated as a person with a voice.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch17')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch17')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch17', 'الفصل_السابع_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 18 -->
+<section class="chapter" id="ch18">
+<div class="kicker">18 — الشباب</div><h2>الاستقلال والانتقال إلى الشباب</h2>
+<p>الغاية النهائية للتربية ليست صناعة طفل مطيع إلى الأبد، بل إنسان قادر على إدارة حياته بمسؤولية. لذلك ينبغي أن تنتقل التربية تدريجياً إلى تعليم إدارة المال، والوقت، والصحة، والعلاقات، والعمل، واتخاذ القرار، وطلب المساعدة.</p>
+<p>وتؤكد منظمة الصحة العالمية أن المراهقين يحتاجون إلى الحماية من الضرر من جهة، وإلى الدعم لاتخاذ قرارات مستقلة من جهة أخرى.</p>
+<div class="grid2">
+<div class="panel"><h3>قبل الاستقلال</h3><ul><li>تعليم الميزانية والادخار.</li><li>تعليم الإسعافات والسلامة.</li><li>معرفة الحقوق والواجبات.</li><li>التفكير النقدي والتحقق من المعلومات.</li></ul></div>
+<div class="panel"><h3>نحو الشباب</h3><ul><li>احترام الاختيارات المسؤولة.</li><li>دعم التعليم والعمل اللائق.</li><li>تقبل طلب المساعدة دون وصمة.</li><li>الحفاظ على العلاقة الأسرية دون إلغاء الاستقلال.</li></ul></div>
+</div>
+<div class="en" hidden>The goal of parenting is not lifelong obedience but responsible adulthood. Young people need skills in money, time, health, relationships, work, rights, responsibilities and decision-making, while maintaining a supportive connection with family.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch18')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch18')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch18', 'الفصل_الثامن_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المصفوفة -->
+<section class="chapter" id="rights">
+<div class="kicker">✦ الميثاق الشامل</div><h2>مصفوفة حقوق الطفل</h2>
+<div class="tablewrap"><table class="rights">
+<thead><tr><th>نوع الحق</th><th>أمثلة عملية</th><th>مسؤولية الأسرة</th></tr></thead>
+<tbody>
+<tr><td>النفسية</td><td>الأمان، الحب، الاستماع، الدعم، عدم الإذلال</td><td>بيئة مستقرة وطلب المساعدة عند الحاجة</td></tr>
+<tr><td>الجسدية</td><td>الغذاء، النوم، الصحة، الحركة، الحماية من العنف</td><td>وقاية ورعاية واستجابة سريعة للخطر</td></tr>
+<tr><td>المادية</td><td>السكن، الملابس، الغذاء، التعليم، العلاج</td><td>تأمين الأساسيات بحسب القدرة والقانون</td></tr>
+<tr><td>المعنوية</td><td>الكرامة، الاسم، الهوية، السمعة، عدم التحقير</td><td>حماية الطفل من التشهير والإهانة</td></tr>
+<tr><td>التعليمية</td><td>التعلم، المعرفة، السؤال، المهارات</td><td>توفير بيئة تعلم وتشجيع التفكير</td></tr>
+<tr><td>الاجتماعية</td><td>العلاقات الآمنة، اللعب، المشاركة</td><td>حماية العلاقات مع التوجيه المناسب</td></tr>
+<tr><td>الرقمية</td><td>الخصوصية والأمان ومحو الأمية الرقمية</td><td>إشراف متدرج لا تجسس مهين</td></tr>
+<tr><td>المشاركة</td><td>إبداء الرأي والاستماع</td><td>إشراك الطفل وفق العمر والنضج</td></tr>
+</tbody></table></div>
+<div class="actions no-print">
+  <button onclick="speakSection('rights')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('rights', 'مصفوفة_الحقوق')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الخاتمة -->
+<section class="chapter feature" id="conclusion">
+<div class="kicker">✦ الخاتمة</div><h2>الميثاق الأسري لحماية الطفل</h2>
+<p>نعد الطفل ألا نجعله ضحية لخلافاتنا، ولا وسيلة لفرض إرادتنا، ولا مصدراً لكرامتنا أمام الناس. نعده بالغذاء والرعاية والحماية والتعليم، وبأن نسمع صوته ونحترم جسده وخصوصيته، وأن نصحح أخطاءه دون تحطيمه.</p>
+<p>ونعترف بأن الطفل ينمو؛ لذلك تنمو معه طريقة حمايتنا له: من الرعاية المباشرة في سنواته الأولى، إلى الإرشاد، ثم المشاركة، ثم الاستقلال المسؤول. فنجاح الأسرة لا يقاس بمدى طاعة الطفل لها، بل بقدرتها على تخريج إنسان آمن، كريم، متعلم، رحيم، قادر على اتخاذ قرارات مسؤولة.</p>
+<div class="quote">«خيرُ ما نتركه للأجيال ليس ما نملكه لهم، بل ما نعلّمهم أن يكونوا عليه.»</div>
+<div class="en" hidden>We commit not to make the child a victim of adult conflict, a tool of control, or a source of social status. We commit to care, protection, education, dignity, privacy and a listening relationship. As the child grows, protection should evolve toward participation and responsible independence.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('conclusion')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('conclusion')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('conclusion', 'الخاتمة')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المراجع -->
+<section class="chapter" id="sources">
+<div class="kicker">✦ التوثيق</div><h2>المراجع والأدلة الأساسية</h2>
+<div class="sources">
+<p><strong>منظمة الصحة العالمية (WHO):</strong> نمو الطفل ورعايته الصحية، وصحة المراهقين، والصحة النفسية والعصبية، وحقوق المراهقين في الاحترام والحماية والمشاركة.</p>
+<p><strong>UNICEF:</strong> دعم الوالدين وتطور الطفل، وأطر دعم التربية القائمة على حقوق الطفل، وفكرة القدرات المتطورة للطفل.</p>
+<p><strong>المصادر القرآنية المستخدمة:</strong> الأنعام 151، الإسراء 31، البقرة 233. تُعرض الآيات في الكتاب في سياقها التربوي العام، ولا يُقصد بها تقديم فتوى فقهية تفصيلية.</p>
+<p><strong>ملاحظة قانونية:</strong> الحقوق القانونية التفصيلية المتعلقة بالنفقة، الحضانة، التسجيل، الرعاية الصحية، سنّ الأهلية وغيرها تختلف باختلاف الدولة. عند الحاجة إلى قرار قانوني محدد يجب الرجوع إلى التشريع المحلي ومحامٍ أو جهة مختصة.</p>
+</div>
+<div class="actions no-print">
+  <button onclick="speakSection('sources')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('sources', 'المراجع')">📸 لقطة شاشة</button>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<p><strong>حقوق الطفل — AlrohAcademy999</strong></p>
+<p>Lifex-AI Global Health Network</p>
+<p>المخترع العالمي <strong>غازي سليم بكفلاوي</strong> — تأليف وإعداد</p>
+<p>المرشدة <strong>رباب محمود الحايك</strong> — إشراف وتوجيه ومساعدة</p>
+<p>جميع الحقوق محفوظة © 2026</p>
+<p class="note">هذا العمل تثقيفي توعوي، ولا يُعد بديلاً عن الاستشارة الطبية أو النفسية أو القانونية أو الفقهية المتخصصة.</p>
+</footer>
+
+<script>
+let rate=1, speaking=false, currentUtterance=null;
+function setFont(v){document.body.style.fontSize=(v/100)+"em"}
+function toggleDark(){document.body.classList.toggle("dark")}
+
+function toggleGlobalLang(){
+  const showEnglish = document.documentElement.lang === "ar";
+  document.querySelectorAll(".en").forEach(e=>e.hidden=!showEnglish);
+  document.documentElement.lang = showEnglish ? "en" : "ar";
+  document.documentElement.dir = showEnglish ? "ltr" : "rtl";
+}
+
+function toggleSectionLang(id){
+  const sec = document.getElementById(id);
+  const enDiv = sec.querySelector(".en");
+  if(enDiv){
+    enDiv.hidden = !enDiv.hidden;
+  }
+}
+
+function loadVoices(){
+ const sel=document.getElementById("voiceSelect"); sel.innerHTML="";
+ const voices=speechSynthesis.getVoices();
+ voices.forEach((v,i)=>{const o=document.createElement("option");o.value=i;o.textContent=v.name+" — "+v.lang;sel.appendChild(o)});
+ if(!voices.length){sel.innerHTML="<option>الصوت الافتراضي للنظام</option>"}
+}
+speechSynthesis.onvoiceschanged=loadVoices; loadVoices();
+
+function speakGlobal(){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return}
+ stopSpeak();
+ const active=[...document.querySelectorAll(".chapter")].filter(x=>x.offsetParent!==null);
+ const text=active.map(x=>x.innerText).join(". ");
+ currentUtterance=new SpeechSynthesisUtterance(text);
+ currentUtterance.lang=document.documentElement.lang==="en"?"en-US":"ar-SA";
+ currentUtterance.rate=Number(document.getElementById('globalRate').value);
+ const voices=speechSynthesis.getVoices();
+ const sel=document.getElementById("voiceSelect");
+ if(voices[sel.value]) currentUtterance.voice=voices[sel.value];
+ speaking=true;speechSynthesis.speak(currentUtterance);
+}
+
+function speakSection(id){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return}
+ stopSpeak();
+ const sec = document.getElementById(id);
+ if(!sec) return;
+ const text = sec.innerText;
+ currentUtterance=new SpeechSynthesisUtterance(text);
+ currentUtterance.lang=document.documentElement.lang==="en"?"en-US":"ar-SA";
+ currentUtterance.rate=Number(document.getElementById('globalRate').value);
+ const voices=speechSynthesis.getVoices();
+ const sel=document.getElementById("voiceSelect");
+ if(voices[sel.value]) currentUtterance.voice=voices[sel.value];
+ speaking=true;speechSynthesis.speak(currentUtterance);
+}
+
+function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();speaking=false}
+
+function takeScreenshot(id, title){
+ const el = document.getElementById(id);
+ if(!el) return;
+ html2canvas(el, {scale: 2, useCORS: true}).then(canvas => {
+   const link = document.createElement('a');
+   link.download = title + '_لقطة_شاشة.png';
+   link.href = canvas.toDataURL('image/png');
+   link.click();
+ }).catch(err => {
+   alert("تعذر التقاط الشاشة: " + err);
+ });
+}
+
+function filterChapters(q){
+ q=q.trim().toLowerCase();
+ document.querySelectorAll(".chapter").forEach(c=>{
+   c.style.display=(!q||c.innerText.toLowerCase().includes(q))?"":"none";
+ });
+}
+
+window.addEventListener("scroll",()=>{
+ const h=document.documentElement.scrollHeight-innerHeight;
+ const p=h>0?(scrollY/h)*100:0;
+ document.getElementById("progressBar")?.style.setProperty("width",p+"%");
+});
+</script>
+<div class="no-print" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:800;pointer-events:none">
+ <div class="progress"><div id="progressBar"></div></div>
+</div>
+</body>
+</html>

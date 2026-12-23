@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="دليل تعلم البرمجة وتطوير التطبيقات من الصفر حتى الاحتراف — AlrohAcademy999 / Lifex-AI">
+<title>كتاب برمجة وتطوير التطبيقات — من الصفر إلى الاحتراف | AlrohAcademy999</title>
+
+<!-- استدعاء مكتبة html2canvas لالتقاط لقطات الشاشة الفعلية -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root{
+ --navy:#071827;--blue:#0b4968;--gold:#d6a437;--teal:#11a892;--cream:#f7f3ea;
+ --ink:#182533;--muted:#5d6975;--card:#fff;--line:#e5e9ee;--shadow:0 18px 50px rgba(7,24,39,.10);
+ --max:1180px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f4f7fa,#eef3f6);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.95}
+body.dark{--cream:#101923;--ink:#edf3f7;--muted:#b9c5cf;--card:#17232e;--line:#2b3b48;background:#0b1219}
+
+/* عكس حركة البانر العلوي هنا */
+.topbar{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,#d9ae45,#f1d17a,#d9ae45);color:#101820;border-bottom:2px solid #9b741f;overflow:hidden;white-space:nowrap;font-weight:800}
+.marquee{display:inline-block;padding:9px 0;min-width:100%;animation:scrollReverse 32s linear infinite}
+@keyframes scrollReverse{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+.nav{position:sticky;top:41px;z-index:900;background:rgba(7,24,39,.96);backdrop-filter:blur(12px);color:#fff}
+.navin{max-width:var(--max);margin:auto;display:flex;gap:8px;align-items:center;padding:9px 16px;overflow:auto}
+.nav button,.nav a{border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;border-radius:10px;padding:8px 11px;cursor:pointer;text-decoration:none;white-space:nowrap;font-weight:700}
+.nav button:hover,.nav a:hover{background:rgba(255,255,255,.1)}
+.hero{background:radial-gradient(circle at 20% 20%,#1a6689 0,#0b4968 38%,#071827 100%);color:#fff;padding:74px 20px 64px;text-align:center;border-bottom:5px solid var(--gold)}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);padding:7px 16px;border-radius:999px;font-weight:800}
+.hero h1{font-size:clamp(2rem,5vw,4rem);margin:20px auto 8px;max-width:1000px;line-height:1.25}
+.hero h2{color:#ffe7a0;font-size:clamp(1rem,2.4vw,1.35rem);font-weight:600;margin:0 auto 22px;max-width:900px}
+.credits{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.credits span{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14)}
+.wrap{max-width:var(--max);margin:36px auto;padding:0 16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:28px}
+.tool{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;box-shadow:0 7px 20px rgba(0,0,0,.05)}
+.tool label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.tool input,.tool select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;padding-top:12px;border-top:1px dashed var(--line)}
+.actions button{padding:6px 12px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:0.85rem;cursor:pointer}
+.actions button.secondary{background:var(--gold);color:#17202a}
+.actions button:hover{opacity:0.9}
+.progress{height:6px;background:#dce4ea;border-radius:99px;overflow:hidden;margin-top:10px}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:28px}
+.toc h2{margin-top:0;color:var(--blue)}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.toc a{display:block;padding:9px 11px;border-radius:9px;text-decoration:none;color:var(--ink);background:rgba(11,73,104,.06);border-right:4px solid var(--gold)}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin:22px 0;box-shadow:var(--shadow);scroll-margin-top:105px;position:relative}
+.chapter.feature{background:linear-gradient(135deg,#0b4968,#07364e);color:#fff;border-color:#0b4968}
+.chapter.feature .muted,.chapter.feature .en{color:#e4eef4}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:900;letter-spacing:.2px}
+.chapter h2{margin:5px 0 15px;font-size:clamp(1.35rem,2.7vw,2rem);color:var(--blue)}
+.feature h2{color:#fff}
+.chapter h3{color:var(--teal);margin-bottom:8px}
+.chapter p{margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.panel{border:1px solid var(--line);border-radius:15px;padding:17px;background:rgba(255,255,255,.35)}
+body.dark .panel{background:rgba(255,255,255,.025)}
+.quote{margin:17px 0;padding:15px 18px;border-right:5px solid var(--gold);background:rgba(214,164,55,.10);border-radius:0 12px 12px 0;font-weight:800}
+ul{padding-right:22px}.check li{margin:7px 0}.check li::marker{color:var(--teal)}
+.en{direction:ltr;text-align:left;color:#53616d;border-top:1px dashed var(--line);margin-top:20px;padding-top:14px;font-size:.94rem}
+.en[hidden]{display:none}
+pre{background:#071827;color:#5af78e;padding:15px;border-radius:12px;direction:ltr;text-align:left;overflow-x:auto;font-family:Consolas,monospace}
+.tablewrap{overflow:auto}.rights{width:100%;border-collapse:collapse;min-width:650px}.rights th,.rights td{border:1px solid var(--line);padding:11px;vertical-align:top}.rights th{background:rgba(11,73,104,.09)}
+.sources{font-size:.9rem;color:var(--muted)}.sources a{color:var(--blue)}
+.footer{background:#07101a;color:#dbe6ed;padding:45px 20px;margin-top:60px;text-align:center;border-top:4px solid var(--gold)}
+.footer strong{color:#f1cf72}.note{font-size:.86rem;color:var(--muted)}
+.no-print{}
+@media print{
+ .topbar,.nav,.tools,.toc,.no-print{display:none!important}.chapter{box-shadow:none;break-inside:avoid}.en{display:block!important}.hero{padding:35px}.footer{margin-top:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" aria-label="شريط الحقوق">
+  <div class="marquee">كتاب برمجة وتطوير التطبيقات | AlrohAcademy999 | Lifex-AI Global Health Network | المخترع العالمي غازي سليم بكفلاوي | إشراف وتوجيه المرشدة رباب محمود الحايك | جميع الحقوق محفوظة © 2026</div>
+</div>
+
+<nav class="nav no-print">
+<div class="navin">
+<a href="#top">الرئيسية</a><a href="#toc">الفهرس</a><a href="#rights">خارطة التقنيات</a><a href="#sources">المراجع</a>
+<button onclick="toggleGlobalLang()">🌐 ترجمة عامة</button>
+<button onclick="speakGlobal()">🔊 قراءة الكل</button>
+<button onclick="stopSpeak()">⏹ إيقاف</button>
+<button onclick="toggleDark()">◐ مظهر</button>
+<button onclick="window.print()">🖨 طباعة</button>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="badge">إصدار تقني هندسي — 2026</div>
+<h1>دليل برمجة وتطوير التطبيقات<br>من الصفر إلى الاحتراف</h1>
+<h2>من أساسيات الخوارزميات ولغة Dart وبناء الواجهات بـ Flutter حتى نشر التطبيقات الذكية</h2>
+<div class="credits">
+<span>تأليف وإعداد: <strong>غازي سليم بكفلاوي</strong></span>
+<span>إشراف وتوجيه: <strong>المرشدة رباب محمود الحايك</strong></span>
+<span>AlrohAcademy999</span>
+<span>Lifex-AI</span>
+</div>
+</header>
+
+<main class="wrap">
+<section class="tools no-print">
+<div class="tool"><label>حجم الخط</label><input type="range" min="85" max="125" value="100" oninput="setFont(this.value)"></div>
+<div class="tool"><label>سرعة القراءة الصوتية</label><input type="range" min=".6" max="1.8" step=".1" value="1" id="globalRate" oninput="rate=this.value"></div>
+<div class="tool"><label>البحث داخل الكتاب</label><input id="search" placeholder="اكتب كلمة..." oninput="filterChapters(this.value)"></div>
+<div class="tool"><label>الصوت</label><select id="voiceSelect"><option>جاري تحميل الأصوات...</option></select></div>
+</section>
+
+<section class="toc" id="toc">
+<h2>فهرس الكتاب</h2>
+<div class="tocgrid">
+<a href="#intro">المقدمة والمنهجية البرمجية</a>
+<a href="#ch1">1. مفاهيم البرمجة التأسيسية</a>
+<a href="#ch2">2. بيئة العمل وتثبيت الأدوات</a>
+<a href="#ch3">3. أساسيات لغة Dart</a>
+<a href="#ch4">4. البرمجة الكائنية (OOP) في Dart</a>
+<a href="#ch5">5. المدخل إلى إطار العمل Flutter</a>
+<a href="#ch6">6. بناء الواجهات والأزرار (Widgets)</a>
+<a href="#ch7">7. إدارة الحالة (State Management)</a>
+<a href="#ch8">8. ربط التطبيق بالبيانات APIs</a>
+<a href="#ch9">9. التخزين المحلي وإدارة الملفات</a>
+<a href="#ch10">10. جودة الأداء وتحسين السرعة</a>
+<a href="#ch11">11. دمج الذكاء الاصطناعي بالتطبيقات</a>
+<a href="#ch12">12. اختبار التطبيق واكتشاف الأخطاء</a>
+<a href="#ch13">13. نشر التطبيقات على المتاجر</a>
+<a href="#rights">خارطة التقنيات البرمجية</a>
+<a href="#conclusion">الخاتمة والعهد التقني</a>
+<a href="#sources">المراجع والمصادر</a>
+</div>
+</section>
+
+<!-- المقدمة -->
+<section class="chapter feature" id="intro">
+<div class="kicker">✦ الرؤية</div><h2>المقدمة والمنهجية البرمجية</h2>
+<p>هذا الكتاب مصمم خصيصاً ليأخذ يدك من الصفر المطلق نحو بناء وتطوير تطبيقات حديثة وعالية الأداء. البرمجة ليست مجرد كتابة أكواد معقدة، بل هي فن في حل المشكلات، وترتيب الأفكار، وهندسة الأنظمة الرقمية لتخدم البشرية بفاعلية وذكاء.</p>
+<p>نعتمد في هذا الدليل على أحدث التقنيات العالمية مثل إطار العمل Flutter ولغة Dart، مع التركيز على التطبيق العملي وبناء مشاريع حقيقية متكاملة (مثل أنظمة الصحة الذكية ومنصات الأكاديميات الرقمية).</p>
+<div class="quote">القاعدة المركزية: الكود النظيف والمبني على تخطيط هندسي صحيح هو أساس أي تطبيق ناجح ومستدام.</div>
+<p class="note">هذا الكتاب مرجع تعليمي وتطبيقي شامل، ويعتمد على الممارسات البرمجية القياسية المعتمدة عالمياً.</p>
+<div class="en" hidden>This book is designed to take you from absolute zero to building high-performance modern applications. Programming is not just about complex code; it's an art of problem-solving and system engineering.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('intro')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('intro')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('intro', 'المقدمة')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 1 -->
+<section class="chapter" id="ch1">
+<div class="kicker">01 — الأساسيات</div><h2>مفاهيم البرمجة والتفكير المنطقي</h2>
+<div class="grid2">
+<div class="panel"><h3>ما هي البرمجة؟</h3><p>هي إعطاء مجموعة من التعليمات والخطوات الواضحة للحاسوب أو الهاتف لتنفيذ مهمة محددة بدقة وسرعة فائقة.</p></div>
+<div class="panel"><h3>الخوارزميات (Algorithms)</h3><p>هي التسلسل المنطقي والمرتب للخطوات اللازمة لحل مشكلة معينة أو إنجاز عملية حسابية أو تشغيلية.</p></div>
+</div>
+<ul class="check"><li>تحديد المشكلة بدقة قبل كتابة أي كود.</li><li>تجزيء المشكلات الكبيرة إلى مهام صغيرة وسهلة المعالجة.</li><li>التفكير في المدخلات والمخرجات لكل دالة أو عملية.</li></ul>
+<div class="en" hidden>Programming is giving a computer clear instructions to execute specific tasks. Algorithms are logical sequences of steps required to solve problems.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch1')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch1')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch1', 'الفصل_الأول')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 2 -->
+<section class="chapter" id="ch2">
+<div class="kicker">02 — البيئة</div><h2>بيئة العمل وتثبيت الأدوات</h2>
+<p>لبدء رحلة التطوير، نحتاج إلى تجهيز بيئة العمل البرمجية المثالية على جهازك:</p>
+<div class="grid2">
+<div class="panel"><h3>أدوات التطوير (IDE)</h3><p>تثبيت برنامج Android Studio أو Visual Studio Code كبيئة كتابة وتطوير متكاملة ومستقرة.</p></div>
+<div class="panel"><h3>حزمة SDK ومحرك Flutter</h3><p>تحميل وتثبيت Flutter SDK وربطها بلغة Dart وإعداد المتسلقات البرمجية (Gradle و Gradle Wrapper).</p></div>
+</div>
+<div class="en" hidden>To start development, set up your IDE (Android Studio or VS Code), and install the Flutter SDK and Dart environment.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch2')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch2')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch2', 'الفصل_الثاني')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 3 -->
+<section class="chapter" id="ch3">
+<div class="kicker">03 — لغة Dart</div><h2>أساسيات لغة Dart البرمجية</h2>
+<p>لغة Dart هي اللغة الأساسية التي بنيت عليها تطبيقات Flutter، وهي لغة قوية وسهلة التعلم وتدعم البرمجة كائنية التوجه.</p>
+<pre>void main() {
+  String appName = "Lifex-AI";
+  print("مرحباً بك في عالم البرمجة مع $appName");
+}</pre>
+<ul class="check"><li>أنواع البيانات الأساسية: String, int, double, bool.</li><li>استخدام المتغيرات عبر var و final و const.</li><li>الجمل الشرطية (if / else) وحلقات التكرار (for / while).</li></ul>
+<div class="en" hidden>Dart is the core programming language for Flutter. It is strongly typed, object-oriented, and easy to learn.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch3')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch3')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch3', 'الفصل_الثالث')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 4 -->
+<section class="chapter" id="ch4">
+<div class="kicker">04 — الكائنات (OOP)</div><h2>البرمجة كائنية التوجه في Dart</h2>
+<p>تعتمد هندسة التطبيقات الحديثة على الكائنات والصفوف (Classes) لتنظيم الأكواد وجعلها قابلة لإعادة الاستخدام والصيانة بسهولة.</p>
+<pre>class Project {
+  String name;
+  String version;
+  Project(this.name, this.version);
+  
+  void info() {
+    print("Project: $name, Version: $version");
+  }
+}</pre>
+<div class="en" hidden>Object-oriented programming (OOP) in Dart helps organize code using classes and objects for maintainability and reusability.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch4')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch4')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch4', 'الفصل_الرابع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 5 -->
+<section class="chapter" id="ch5">
+<div class="kicker">05 — إطار العمل</div><h2>المدخل إلى إطار العمل Flutter</h2>
+<p>إطار العمل Flutter من جوجل يتيح لك كتابة كود واحد ليعمل بكفاءة عالية على منصات متعددة: Android, iOS, Web, Desktop.</p>
+<div class="grid2">
+<div class="panel"><h3>المميزات الكبرى</h3><p>سرعة الأداء، واجهات جاهزة وعالية الجودة (Material Design & Cupertino)، ومعاينة فورية للتعديلات (Hot Reload).</p></div>
+<div class="panel"><h3>هيكلية المشروع</h3><p>فهم مجلدات lib و assets و pubspec.yaml لإدارة الحزم والملفات بنجاح.</p></div>
+</div>
+<div class="en" hidden>Flutter allows developers to build multi-platform applications from a single codebase with high performance and Hot Reload.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch5')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch5')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch5', 'الفصل_الخامس')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 6 -->
+<section class="chapter" id="ch6">
+<div class="kicker">06 — الواجهات</div><h2>بناء الواجهات والأزرار (Widgets)</h2>
+<p>كل شيء في Flutter يعتبر Widget (عنصر مرئي). نبني الشاشات بترتيب العناصر فوق بعضها أو بجانبها باستخدام Column و Row و Container.</p>
+<pre>class MyHomeWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("تطبيقي الأول")),
+      body: Center(child: Text("أهلاً بك يا غازي بكفلاوي")),
+    );
+  }
+}</pre>
+<div class="en" hidden>Everything in Flutter is a widget. Screens are constructed by nesting layout widgets like Column, Row, and Container.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch6')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch6')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch6', 'الفصل_السادس')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 7 -->
+<section class="chapter" id="ch7">
+<div class="kicker">07 — إدارة الحالة</div><h2>إدارة الحالة (State Management)</h2>
+<p>كيف يتحدث التطبيق ويتغير عندما يضغط المستخدم على زر؟ هنا تأتي أهمية إدارة الحالة (مثل setState أو Provider أو Bloc) للتحكم بتحديث الواجهات.</p>
+<ul class="check"><li>الفرق بين Stateless Widget و Stateful Widget.</li><li>تحديث البيانات وإعادة رسم الشاشة بسلاسة.</li><li>حفظ حالة المستخدم عند التنقل بين الشاشات.</li></ul>
+<div class="en" hidden>State management dictates how the app updates and reacts to user inputs, using tools like setState, Provider, or Bloc.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch7')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch7')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch7', 'الفصل_السابع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 8 -->
+<section class="chapter" id="ch8">
+<div class="kicker">08 — الشبكات والبيانات</div><h2>ربط التطبيق بالبيانات و APIs</h2>
+<p>التطبيقات الحديثة تحتاج للاتصال بالإنترنت وجلب البيانات عبر RESTful APIs باستخدام مكتبات مثل http أو Dio.</p>
+<pre>Future&lt;void&gt; fetchData() async {
+  final response = await http.get(Uri.parse('https://api.example.com/data'));
+  if (response.statusCode == 200) {
+    print("تم جلب البيانات بنجاح");
+  }
+}</pre>
+<div class="en" hidden>Modern apps fetch data from servers using RESTful APIs with libraries like http or Dio.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch8')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch8')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch8', 'الفصل_الثامن')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 9 -->
+<section class="chapter" id="ch9">
+<div class="kicker">09 — التخزين المحلي</div><h2>التخزين المحلي وإدارة الملفات</h2>
+<p>لحفظ إعدادات المستخدم والبيانات دون الحاجة للاتترنت، نستخدم تقنيات التخزين المحلي مثل SharedPreferences أو قواعد بيانات SQLite و Hive.</p>
+<div class="en" hidden>Local storage allows saving user preferences and offline data using SharedPreferences, SQLite, or Hive.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch9')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch9')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch9', 'الفصل_التاسع')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 10 -->
+<section class="chapter" id="ch10">
+<div class="kicker">10 — الأداء</div><h2>جودة الأداء وتحسين السرعة</h2>
+<p>تحسين استهلاك الذاكرة، تقليل حجم الأكواد غير الضرورية، واختبار الأداء على الأجهزة الضعيفة والقوية لضمان تجربة مستخدم سلسة وخالية من التوقفات.</p>
+<div class="en" hidden>Performance optimization ensures low memory consumption, smooth rendering, and fast startup times across devices.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch10')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch10')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch10', 'الفصل_العاشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 11 -->
+<section class="chapter feature" id="ch11">
+<div class="kicker">11 — الذكاء الاصطناعي</div><h2>دمج الذكاء الاصطناعي بالتطبيقات</h2>
+<p>كيف تقوم بتضمين نماذج الذكاء الاصطناعي المتقدمة ومساعدات الصوت والبحث الذكي داخل تطبيقاتك البرمجية لتصبح أكثر تفاعلية وذكاءً (مثل تكاملات أنظمة Lifex-AI).</p>
+<div class="quote">التطبيقات الذكية المستقبلية تعتمد على دمج خوارزميات التعلم الآلي ومعالجة اللغات الطبيعية في صلب النظام.</div>
+<div class="en" hidden>Integrating AI models, voice assistants, and smart search features into mobile applications for enhanced interactivity.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch11')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch11')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch11', 'الفصل_الحادي_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 12 -->
+<section class="chapter" id="ch12">
+<div class="kicker">12 — الاختبار</div><h2>اختبار التطبيق واكتشاف الأخطاء (Debugging)</h2>
+<p>استخدام أدوات الفحص والتصحيح (Debugging tools)، كتابة اختبارات الوحدة (Unit Tests)، واختبار واجهات المستخدم لضمان خلو التطبيق من الأعطال قبل إطلاقه.</p>
+<div class="en" hidden>Testing and debugging ensure app stability through unit tests, widget tests, and systematic error tracking.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch12')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch12')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch12', 'الفصل_الثاني_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الفصل 13 -->
+<section class="chapter" id="ch13">
+<div class="kicker">13 — النشر</div><h2>نشر التطبيقات على متاجر Google Play و App Store</h2>
+<p>الخطوات النهائية لتجهيز ملفات التوقيع الرقمي (Keystore)، بناء نسختي AAB و APK، ورفع التطبيق للمتاجر الرسمية مع كتابة وصف تسويقي احترافي.</p>
+<div class="en" hidden>Publishing applications to Google Play and App Store involves generating signing keys, building production bundles, and store optimization.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('ch13')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('ch13')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('ch13', 'الفصل_الثالث_عشر')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المصفوفة -->
+<section class="chapter" id="rights">
+<div class="kicker">✦ الميثاق التقني</div><h2>خارطة التقنيات البرمجية</h2>
+<div class="tablewrap"><table class="rights">
+<thead><tr><th>المجال البرمجي</th><th>التقنية المستخدمة</th><th>الهدف الأساسي</th></tr></thead>
+<tbody>
+<tr><td>لغة البرمجة</td><td>Dart 3.x</td><td>كتابة منطق التطبيق والخوارزميات</td></tr>
+<tr><td>إطار العمل</td><td>Flutter</td><td>تصميم واجهات متعددة المنصات</td></tr>
+<tr><td>بيئة التطوير</td><td>Android Studio / VS Code</td><td>كتابة وتصحيح الأكواد البرمجية</td></tr>
+<tr><td>إدارة الحزم</td><td>Pub.dev Packages</td><td>إضافة ميزات جاهزة وسريعة</td></tr>
+<tr><td>إدارة الحالة</td><td>Provider / Bloc</td><td>تنظيم تدفق البيانات في الشاشات</td></tr>
+<tr><td>التخزين المحلي</td><td>Hive / SharedPreferences</td><td>حفظ البيانات دون إنترنت</td></tr>
+<tr><td>الربط الشبكي</td><td>HTTP / Dio / JSON</td><td>الاتصال بالسيرفرات وقواعد البيانات</td></tr>
+<tr><td>النشر والتوزيع</td><td>Gradle / App Bundle</td><td>إطلاق التطبيق للمستخدمين</td></tr>
+</tbody></table></div>
+<div class="actions no-print">
+  <button onclick="speakSection('rights')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('rights', 'خارطة_التقنيات')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- الخاتمة -->
+<section class="chapter feature" id="conclusion">
+<div class="kicker">✦ الخاتمة</div><h2>العهد التقني لبناء التطبيقات</h2>
+<p>لقد اجتزت معنا خارطة الطريق الشاملة لتعلم البرمجة وتطوير التطبيقات من الصفر حتى الاحتراف. تذكر دائماً أن المبرر الحقيقي لتطوير أي تطبيق هو حل مشكلة حقيقية وتسهيل حياة الناس.</p>
+<p>استمر في التجربة، ولا تهب الأخطاء البرمجية فهي المعلم الأول لكل مطور محترف.</p>
+<div class="quote">«البرمجة هي لغة المستقبل، وبأناملنا نصنع الأدوات التي تغير العالم نحو الأفضل.»</div>
+<div class="en" hidden>Programming is the language of the future. Keep building, testing, and creating tools that solve real-world problems.</div>
+<div class="actions no-print">
+  <button onclick="speakSection('conclusion')">🔊 قراءة هذا القسم</button>
+  <button class="secondary" onclick="toggleSectionLang('conclusion')">🌐 ترجمة / إخفاء الترجمة</button>
+  <button onclick="takeScreenshot('conclusion', 'الخاتمة')">📸 لقطة شاشة</button>
+</div>
+</section>
+
+<!-- المراجع -->
+<section class="chapter" id="sources">
+<div class="kicker">✦ التوثيق</div><h2>المراجع والأدلة الأساسية</h2>
+<div class="sources">
+<p><strong>وثائق Flutter الرسمية:</strong> flutter.dev (دليل تصميم الواجهات وإدارة الحالة).</p>
+<p><strong>وثائق لغة Dart:</strong> dart.dev (دليل الكائنات والخوارزميات).</p>
+<p><strong>AlrohAcademy999 & Lifex-AI:</strong> المنهجيات المعمارية الحديثة لتطوير تطبيقات الصحة والتعليم الذكية.</p>
+</div>
+<div class="actions no-print">
+  <button onclick="speakSection('sources')">🔊 قراءة هذا القسم</button>
+  <button onclick="takeScreenshot('sources', 'المراجع')">📸 لقطة شاشة</button>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<p><strong>كتاب برمجة وتطوير التطبيقات — AlrohAcademy999</strong></p>
+<p>Lifex-AI Global Health Network</p>
+<p>المخترع العالمي <strong>غازي سليم بكفلاوي</strong> — تأليف وإعداد</p>
+<p>المرشدة <strong>رباب محمود الحايك</strong> — إشراف وتوجيه ومساعدة</p>
+<p>جميع الحقوق محفوظة © 2026</p>
+<p class="note">هذا العمل تقني تعليمي هندسي متكامل.</p>
+</footer>
+
+<script>
+let rate=1, speaking=false, currentUtterance=null;
+function setFont(v){document.body.style.fontSize=(v/100)+"em"}
+function toggleDark(){document.body.classList.toggle("dark")}
+
+function toggleGlobalLang(){
+  const showEnglish = document.documentElement.lang === "ar";
+  document.querySelectorAll(".en").forEach(e=>e.hidden=!showEnglish);
+  document.documentElement.lang = showEnglish ? "en" : "ar";
+  document.documentElement.dir = showEnglish ? "ltr" : "rtl";
+}
+
+function toggleSectionLang(id){
+  const sec = document.getElementById(id);
+  const enDiv = sec.querySelector(".en");
+  if(enDiv){
+    enDiv.hidden = !enDiv.hidden;
+  }
+}
+
+function loadVoices(){
+ const sel=document.getElementById("voiceSelect"); sel.innerHTML="";
+ const voices=speechSynthesis.getVoices();
+ voices.forEach((v,i)=>{const o=document.createElement("option");o.value=i;o.textContent=v.name+" — "+v.lang;sel.appendChild(o)});
+ if(!voices.length){sel.innerHTML="<option>الصوت الافتراضي للنظام</option>"}
+}
+speechSynthesis.onvoiceschanged=loadVoices; loadVoices();
+
+function speakGlobal(){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return}
+ stopSpeak();
+ const active=[...document.querySelectorAll(".chapter")].filter(x=>x.offsetParent!==null);
+ const text=active.map(x=>x.innerText).join(". ");
+ currentUtterance=new SpeechSynthesisUtterance(text);
+ currentUtterance.lang=document.documentElement.lang==="en"?"en-US":"ar-SA";
+ currentUtterance.rate=Number(document.getElementById('globalRate').value);
+ const voices=speechSynthesis.getVoices();
+ const sel=document.getElementById("voiceSelect");
+ if(voices[sel.value]) currentUtterance.voice=voices[sel.value];
+ speaking=true;speechSynthesis.speak(currentUtterance);
+}
+
+function speakSection(id){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return}
+ stopSpeak();
+ const sec = document.getElementById(id);
+ if(!sec) return;
+ const text = sec.innerText;
+ currentUtterance=new SpeechSynthesisUtterance(text);
+ currentUtterance.lang=document.documentElement.lang==="en"?"en-US":"ar-SA";
+ currentUtterance.rate=Number(document.getElementById('globalRate').value);
+ const voices=speechSynthesis.getVoices();
+ const sel=document.getElementById("voiceSelect");
+ if(voices[sel.value]) currentUtterance.voice=voices[sel.value];
+ speaking=true;speechSynthesis.speak(currentUtterance);
+}
+
+function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();speaking=false}
+
+function takeScreenshot(id, title){
+ const el = document.getElementById(id);
+ if(!el) return;
+ html2canvas(el, {scale: 2, useCORS: true}).then(canvas => {
+   const link = document.createElement('a');
+   link.download = title + '_لقطة_شاشة.png';
+   link.href = canvas.toDataURL('image/png');
+   link.click();
+ }).catch(err => {
+   alert("تعذر التقاط الشاشة: " + err);
+ });
+}
+
+function filterChapters(q){
+ q=q.trim().toLowerCase();
+ document.querySelectorAll(".chapter").forEach(c=>{
+   c.style.display=(!q||c.innerText.toLowerCase().includes(q))?"":"none";
+ });
+}
+
+window.addEventListener("scroll",()=>{
+ const h=document.documentElement.scrollHeight-innerHeight;
+ const p=h>0?(scrollY/h)*100:0;
+ document.getElementById("progressBar")?.style.setProperty("width",p+"%");
+});
+</script>
+<div class="no-print" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:800;pointer-events:none">
+ <div class="progress"><div id="progressBar"></div></div>
+</div>
+</body>
+</html>
